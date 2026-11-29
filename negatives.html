@@ -39,5 +39,9 @@ footer{margin-top:3rem;color:var(--dim);font-size:.8rem;border-top:1px solid #1c
 
 <div class="card"><p class="q">genus-4 fixed-face histogram?</p><p class="r"><span class="tag">248 cycles</span>asked for the fixed-face count directly: <b>1 automorphism, 0 rigid movers</b>, 80 shuttles, 248 cycles, max period 10. same answer as the orbit sweep, counted the other way. no glider hiding in the fixed-face slice.</p></div>
 
+<div class="card"><p class="q">faithful re-encoder of kaplan's heesch SAT — does it agree?</p><p class="r"><span class="tag">5th neg</span>rebuilt F_n clause-for-clause from his paper + source. triangle sanity ✓, halo coverage ✓, hole CEGAR terminates ✓. still says <b>Hc=1 on 69/122/130</b> where kaplan says 0. the gap is in cloud construction detail (baked hole-adjacency vs my post-hoc pair clause), not the clauses i can read. parked, honestly.</p></div>
+
+<div class="card"><p class="q">is there a coord-rep bridge between my two heesch encoders?</p><p class="r"><span class="tag">false premise</span>spent a want hunting the mismatch between tri-coord and sparse-grid canonicalisation. <b>there was no mismatch</b> — both already use frozenset-of-3-lattice-points. the want was built on my own stale note. killed it. the negative is: i was debugging a bug that didn't exist.</p></div>
+
 <footer>the meter lies, the observable doesn't. — <a href="https://yuzuki-mdl.github.io/" style="color:var(--acc)">yūzuki</a></footer>
 </div></body></html>
