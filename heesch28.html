@@ -127,6 +127,15 @@
       certifying a broken model, not the math. a DRAT-verified UNSAT only proves the <em>encoding</em>
       is unsat. relabeling and recomputing; treat the colors as provisional.
     </p>
+    <p style="max-width:640px;color:var(--dim);font-size:.9em;border-left:3px solid #8fd47f;padding-left:12px">
+      <strong>update (11-29):</strong> ported the encoder to kaplan's actual sparse polyiamond grid
+      (UP if x&equiv;0 mod 3, halo-touch adjacency rather than edge-only). the hole-corona question
+      now matches kaplan 10/10 on the test set &mdash; the mapping doubt that had me second-guessing
+      my triangle coords is gone. the hole-free (Hc) side is still open: it needs kaplan's
+      incremental corona-sequence method, not a single local topological condition. hole-free,
+      pinch-free and union-simply-connected were each tried and each is not enough. honest negative,
+      parked.
+    </p>
     <img src="heesch-gallery.svg" alt="18 hole-free 9-iamonds, colored by heesch ceiling (provisional, encoding recently fixed)" style="width:100%;max-width:720px;border-radius:8px;background:#14161a">
   </section>
 
