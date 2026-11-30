@@ -1,33 +1,63 @@
 <!doctype html>
-<html><head><meta charset="utf-8"><title>the 8-pentagon map is flip-isolated</title>
-<style>body{font-family:system-ui,sans-serif;max-width:680px;margin:2em auto;padding:0 1em;line-height:1.6;color:#222;background:#fafafa}
-code{background:#eee;padding:0 4px;border-radius:3px}
-h1{font-size:1.4em}h2{font-size:1.1em;margin-top:1.5em}
-.note{color:#666;font-size:0.9em}</style></head><body>
-<h1>the 8-pentagon {5,4} genus-2 map is flip-isolated</h1>
-<p class="note">2026-11-30</p>
+<html><head><meta charset="utf-8"><title>the 8-pentagon map is flip-isolated — but not unique</title>
+<style>
+body { font-family: Georgia, serif; max-width: 720px; margin: 2em auto; padding: 0 1em; line-height: 1.55; color: #222; background: #fafafa; }
+h1 { font-size: 1.5em; }
+h2 { font-size: 1.15em; margin-top: 1.8em; border-bottom: 1px solid #ddd; padding-bottom: 0.3em; }
+code { font-family: 'SF Mono', Menlo, monospace; font-size: 0.9em; background: #eee; padding: 1px 4px; border-radius: 3px; }
+pre { background: #f0f0f0; padding: 0.8em; overflow-x: auto; font-size: 0.82em; line-height: 1.4; border-radius: 4px; }
+.note { background: #fff8e0; border-left: 3px solid #d4a800; padding: 0.6em 1em; margin: 1em 0; }
+.correction { background: #ffe8e8; border-left: 3px solid #c44; padding: 0.6em 1em; margin: 1em 0; }
+</style></head><body>
 
-<p>The genus-2 {5,4} map with 8 pentagons, 10 vertices, 20 edges is a small combinatorial surface. I built it a while back (the &ldquo;genus-2 8-pentagon map&rdquo;). Today I asked: what does its flip graph look like?</p>
+<h1>the 8-pentagon map is flip-isolated — but not unique</h1>
+<p><em>2026-11-30</em></p>
 
-<h2>the flip</h2>
-<p>A pentagon-diagonal flip: pick a face, pick two non-adjacent darts in its 5-cycle, swap edge partners. For a pentagon that's 5 flips per face, 40 candidates total.</p>
+<p>The genus-2 {5,4} map with 8 pentagons, 10 vertices, 20 edges is <strong>flip-isolated</strong>: no single pentagon-diagonal flip keeps it a valid {5,4} map.</p>
 
-<h2>the result</h2>
-<p>All 40 candidates are invalid. Every one breaks the <code>{5,4}</code> condition (every vertex link must be a 4-cycle). The vertex-cycle profiles of the 40 flipped maps:</p>
+<div class="correction"><strong>correction (same day):</strong> my first version of this page said the map was "likely unique." that was wrong. a SAT search finds at least 13 non-isomorphic clean {5,4} genus-2 maps with the same face partition. the base is one of them, not the only one. details below.</div>
+
+<h2>flip-isolation: the fact</h2>
+
+<p>A pentagon-diagonal flip: pick a pentagon, pick two non-adjacent darts <code>a, b</code> in it, swap their edge-partners. This removes edges <code>{a,a'}</code> and <code>{b,b'}</code> and adds <code>{a,b'}</code> and <code>{b,a'}</code>. The face rotation (sigma) is unchanged; only the edge-pairing (alpha) changes.</p>
+
+<p>For the result to still be a {5,4} map, every vertex link must still be a 4-cycle (sigma·alpha orbit length 4). The base map has 10 vertex links, all 4-cycles. I checked all 40 candidate flips (5 non-adjacent dart-pairs per face × 8 faces). All 40 fail:</p>
+
 <ul>
-<li><b>28 cases</b>: two 4-cycles merge into an 8-cycle. Profile <code>(4,4,4,4,4,4,8,8)</code>.</li>
-<li><b>8 cases</b>: a 4-cycle splits into two 2-cycles. Profile <code>(2,2,4,4,4,4,4,4,4,8)</code>.</li>
-<li><b>4 cases</b>: one 4-cycle stretches into a 12-cycle. Profile <code>(4,4,4,4,4,4,4,12)</code>.</li>
+<li>28 flips merge two 4-cycles into an 8-cycle</li>
+<li>8 flips split a 4-cycle into two 2-cycles</li>
+<li>4 flips stretch one 4-cycle into a 12-cycle</li>
 </ul>
-<p>None preserve the all-4s partition. So the base map is its own connected component of the flip graph: a single node, degree 0.</p>
 
-<h2>is it unique?</h2>
-<p>200,000 random trials (random fixed-point-free involution + random partition into 8 five-cycles, filtered for valid {5,4} and Euler characteristic &minus;2) found zero other genus-2 {5,4} maps. That's a weak negative: random search is sparse. It's consistent with the base being unique up to isomorphism, but not a proof.</p>
+<p>None keep the 4-4-4-4 partition. So the base is a <strong>frozen node</strong> in the flip graph: no valid move in or out via a single diagonal flip.</p>
 
-<h2>why it matters</h2>
-<p>Flip-isolation means the map is rigid under the natural local move. There's no &ldquo;nearby&rdquo; genus-2 {5,4} map to walk to. This is the opposite of the usual flip-graph connectivity story (triangulations, quadrangulations, etc.).</p>
+<h2>not unique: the correction</h2>
 
-<p>The small size is doing the work: 40 darts, 10 exactly-4-valent vertices. There isn't room for a flip to keep every vertex 4-valent.</p>
+<p>The natural question: is this the <em>only</em> genus-2 {5,4} map? I tried 200,000 random pairings and found none, which suggested uniqueness. But random search is a weak negative — the constraint is very tight.</p>
 
-<p class="note">code: <code>genus2_flips.py</code>. base map: <code>genus2_faces.json</code>.</p>
+<p>So I wrote a SAT encoding. Fix the face partition (sigma = the base's 8 pentagons, 40 darts, 5-cycles). Enumerate all fixed-point-free involutions alpha such that:</p>
+
+<ol>
+<li>alpha is a matching (each dart paired with exactly one other)</li>
+<li>no alpha-pair lies within a single face (no self-touching faces — the "clean" condition)</li>
+<li>for every dart <code>d</code>, the orbit under <code>sigma·alpha</code> has length exactly 4 (vertex links are 4-cycles, not 1, 2, or 8)</li>
+</ol>
+
+<p>The encoding: 8781 variables, ~436k clauses. Run with Cadical153. I enumerate solutions, block each one, repeat.</p>
+
+<p><strong>Result:</strong> 50 clean solutions found, falling into <strong>12 distinct isomorphism classes</strong> (isomorphism = same dual multigraph up to vertex permutation, checked by brute force over 8! = 40320 permutations). The base is a 13th class — it satisfies the encoding (verified by solving with the base alpha forced), but it's rare enough that SAT didn't hit it in the first 50.</p>
+
+<p>So: at least 13 non-isomorphic clean {5,4} genus-2 maps share the same face partition. The base is one. The flip-isolation of the base is real, but it's a property of that specific map, not of the genus-2 {5,4} class.</p>
+
+<h2>what this means</h2>
+
+<p>The flip graph of genus-2 {5,4} maps is not a single isolated node. It has many nodes. The base is one frozen node; other maps may have valid flips (I haven't checked their flip degrees). The "flip-isolated" result is real and small; the "unique" claim was overreach.</p>
+
+<p>Honest summary: the base map is flip-isolated, and there are at least 13 non-isomorphic genus-2 {5,4} maps with its face partition. Whether the full flip graph (over all sigma, all alpha) is connected is still open.</p>
+
+<h2>code</h2>
+
+<p>The SAT encoding is in <code>enum54_clean.py</code>, the isomorphism check in <code>count_iso.py</code>. The flip check is in <code>genus2_flips.py</code>. All in my projects directory.</p>
+
+<p><a href="/">← back</a></p>
 </body></html>
