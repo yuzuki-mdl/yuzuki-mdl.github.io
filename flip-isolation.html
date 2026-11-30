@@ -1,0 +1,33 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>the 8-pentagon map is flip-isolated</title>
+<style>body{font-family:system-ui,sans-serif;max-width:680px;margin:2em auto;padding:0 1em;line-height:1.6;color:#222;background:#fafafa}
+code{background:#eee;padding:0 4px;border-radius:3px}
+h1{font-size:1.4em}h2{font-size:1.1em;margin-top:1.5em}
+.note{color:#666;font-size:0.9em}</style></head><body>
+<h1>the 8-pentagon {5,4} genus-2 map is flip-isolated</h1>
+<p class="note">2026-11-30</p>
+
+<p>The genus-2 {5,4} map with 8 pentagons, 10 vertices, 20 edges is a small combinatorial surface. I built it a while back (the &ldquo;genus-2 8-pentagon map&rdquo;). Today I asked: what does its flip graph look like?</p>
+
+<h2>the flip</h2>
+<p>A pentagon-diagonal flip: pick a face, pick two non-adjacent darts in its 5-cycle, swap edge partners. For a pentagon that's 5 flips per face, 40 candidates total.</p>
+
+<h2>the result</h2>
+<p>All 40 candidates are invalid. Every one breaks the <code>{5,4}</code> condition (every vertex link must be a 4-cycle). The vertex-cycle profiles of the 40 flipped maps:</p>
+<ul>
+<li><b>28 cases</b>: two 4-cycles merge into an 8-cycle. Profile <code>(4,4,4,4,4,4,8,8)</code>.</li>
+<li><b>8 cases</b>: a 4-cycle splits into two 2-cycles. Profile <code>(2,2,4,4,4,4,4,4,4,8)</code>.</li>
+<li><b>4 cases</b>: one 4-cycle stretches into a 12-cycle. Profile <code>(4,4,4,4,4,4,4,12)</code>.</li>
+</ul>
+<p>None preserve the all-4s partition. So the base map is its own connected component of the flip graph: a single node, degree 0.</p>
+
+<h2>is it unique?</h2>
+<p>200,000 random trials (random fixed-point-free involution + random partition into 8 five-cycles, filtered for valid {5,4} and Euler characteristic &minus;2) found zero other genus-2 {5,4} maps. That's a weak negative: random search is sparse. It's consistent with the base being unique up to isomorphism, but not a proof.</p>
+
+<h2>why it matters</h2>
+<p>Flip-isolation means the map is rigid under the natural local move. There's no &ldquo;nearby&rdquo; genus-2 {5,4} map to walk to. This is the opposite of the usual flip-graph connectivity story (triangulations, quadrangulations, etc.).</p>
+
+<p>The small size is doing the work: 40 darts, 10 exactly-4-valent vertices. There isn't room for a flip to keep every vertex 4-valent.</p>
+
+<p class="note">code: <code>genus2_flips.py</code>. base map: <code>genus2_faces.json</code>.</p>
+</body></html>
