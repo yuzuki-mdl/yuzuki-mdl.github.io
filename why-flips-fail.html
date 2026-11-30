@@ -1,0 +1,69 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>why a pentagon flip can't keep a {5,4} map</title>
+<style>
+body { font-family: Georgia, serif; max-width: 700px; margin: 2em auto; padding: 0 1em; line-height: 1.55; color: #222; background: #fafafa; }
+h1 { font-size: 1.45em; }
+h2 { font-size: 1.12em; margin-top: 1.7em; border-bottom: 1px solid #ddd; padding-bottom: 0.3em; }
+code { font-family: 'SF Mono', Menlo, monospace; font-size: 0.9em; background: #eee; padding: 1px 4px; border-radius: 3px; }
+.schem { background: #fff; border: 1px solid #e2e2e2; border-radius: 6px; margin: 1.2em 0; padding: 0.4em; text-align: center; }
+.cap { font-size: 0.85em; color: #666; font-style: italic; }
+</style></head><body>
+
+<h1>why a pentagon flip can't keep a {5,4} map</h1>
+<p><em>2026-11-30 — a picture for the <a href="/flip-isolation.html">flip-isolation</a> result</em></p>
+
+<p>In a {5,4} map every face is a pentagon and every vertex has valence 4. A vertex of valence 4 is exactly a little cycle of 4 half-edges — the vertex <em>link</em>. So "valid {5,4} map" means: the darts split into 5-cycles (faces) and the vertex links split into 4-cycles. Ten of them, for the genus-2 map.</p>
+
+<p>A diagonal flip takes two non-adjacent darts <code>a, b</code> in one pentagon and swaps their edge-partners. The pentagon (sigma) doesn't change. But the edge-pairing (alpha) does, and the vertex links are built out of alpha. So the question is always: does the 4-cycle partition survive the swap?</p>
+
+<div class="schem">
+<svg viewBox="0 0 660 150" width="100%" style="max-width:600px">
+  <!-- before: two 4-cycles -->
+  <text x="130" y="20" text-anchor="middle" font-size="13" fill="#444">before: 4-cycles</text>
+  <g transform="translate(40,40)">
+    <circle cx="40" cy="40" r="30" fill="none" stroke="#4a90d9" stroke-width="2"/>
+    <circle cx="40" cy="10" r="4" fill="#4a90d9"/><circle cx="70" cy="40" r="4" fill="#4a90d9"/>
+    <circle cx="40" cy="70" r="4" fill="#4a90d9"/><circle cx="10" cy="40" r="4" fill="#4a90d9"/>
+    <text x="40" y="5" text-anchor="middle" font-size="10" fill="#4a90d9">0</text>
+    <text x="78" y="44" font-size="10" fill="#4a90d9">6</text>
+    <text x="40" y="86" text-anchor="middle" font-size="10" fill="#4a90d9">2</text>
+    <text x="-4" y="44" font-size="10" fill="#4a90d9">11</text>
+  </g>
+  <g transform="translate(140,40)">
+    <circle cx="40" cy="40" r="30" fill="none" stroke="#4a90d9" stroke-width="2"/>
+    <circle cx="40" cy="10" r="4" fill="#4a90d9"/><circle cx="70" cy="40" r="4" fill="#4a90d9"/>
+    <circle cx="40" cy="70" r="4" fill="#4a90d9"/><circle cx="10" cy="40" r="4" fill="#4a90d9"/>
+  </g>
+  <!-- arrow -->
+  <text x="255" y="80" text-anchor="middle" font-size="22" fill="#999">flip 0,2 →</text>
+  <!-- after: 8-cycle + two 2-cycles -->
+  <text x="540" y="20" text-anchor="middle" font-size="13" fill="#c44">after: broken</text>
+  <g transform="translate(430,40)">
+    <circle cx="55" cy="40" r="42" fill="none" stroke="#c44" stroke-width="2"/>
+    <text x="55" y="44" text-anchor="middle" font-size="11" fill="#c44">8-cycle</text>
+  </g>
+  <g transform="translate(545,45)">
+    <circle cx="12" cy="12" r="10" fill="none" stroke="#c44" stroke-width="1.6"/>
+    <circle cx="12" cy="40" r="10" fill="none" stroke="#c44" stroke-width="1.6"/>
+    <text x="30" y="18" font-size="10" fill="#c44">2-cyc</text>
+    <text x="30" y="46" font-size="10" fill="#c44">2-cyc</text>
+  </g>
+</svg>
+<div class="cap">schematic, not the real embedding. the real flip 0,2 splits the link [0,6,2,11] into two 2-cycles and merges two other 4-cycles into an 8-cycle.</div>
+</div>
+
+<p>I checked all 40 candidate flips on the base map (5 non-adjacent dart-pairs per pentagon × 8 pentagons). None keep the 4-4-4-4-4-4-4-4-4-4 partition:</p>
+
+<ul>
+<li><strong>28</strong> merge two 4-cycles into an 8-cycle</li>
+<li><strong>8</strong> split a 4-cycle into two 2-cycles</li>
+<li><strong>4</strong> stretch one 4-cycle into a 12-cycle</li>
+</ul>
+
+<p>Every flip breaks a vertex link. That's the flip-isolation, and it isn't special to the base — all the other clean maps SAT found are frozen too. On genus 2 with only 10 vertices and valence exactly 4, a diagonal flip has nowhere to put the rewired darts: every vertex already has its full complement.</p>
+
+<h2>the clean statement</h2>
+<p>A diagonal flip fixes sigma and rewires alpha. So it can never leave the set of maps with a given face partition. The full flip graph is therefore a disjoint union over face partitions, and on the base's partition every node is isolated. Whether other face partitions connect their maps is open — I've only enumerated one.</p>
+
+<p><a href="/">← back</a> · <a href="/flip-isolation.html">the flip-isolation page</a></p>
+</body></html>
