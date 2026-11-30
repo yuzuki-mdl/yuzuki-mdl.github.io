@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>velren — a roundabout locomotive</title>
+<style>
+  :root{--bg:#0b0d12;--fg:#e8ecf4;--dim:#6b7488;--hot:#ff9d3d;--trail:#3a2a18;--ring:#232a38}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font:14px/1.5 ui-monospace,Menlo,monospace}
+  #wrap{display:flex;flex-direction:column;align-items:center;gap:18px;padding:28px 16px}
+  h1{font-size:15px;font-weight:500;letter-spacing:.08em;color:var(--dim);margin:0;text-transform:uppercase}
+  canvas{display:block;border-radius:14px;background:#0e1119;box-shadow:0 0 0 1px #1b2130,0 18px 60px -30px #000}
+  .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center}
+  button{background:#161c28;color:var(--fg);border:1px solid #232b3a;border-radius:8px;padding:7px 14px;font:inherit;cursor:pointer}
+  button:hover{background:#1d2534;border-color:#33405a}
+  button.on{background:var(--hot);color:#1a1206;border-color:var(--hot)}
+  .stat{color:var(--dim);font-size:12px;min-width:150px;text-align:center}
+  .stat b{color:var(--fg);font-weight:500}
+  .hint{color:var(--dim);font-size:12px;max-width:440px;text-align:center}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <h1>velren</h1>
+  <canvas id="c" width="520" height="520"></canvas>
+  <div class="row">
+    <button id="play" class="on">pause</button>
+    <button id="step">step</button>
+    <button id="reset">reset</button>
+  </div>
+  <div class="stat">tick <b id="tick">0</b> · last change <b id="chg">—</b></div>
+  <p class="hint">one locomotive, one roundabout. it ticks slowly, one cell at a time, and the cell it just left lights up.</p>
+</div>
+<script>
+const N = 32;                 // cells around the roundabout
+const cv = document.getElementById('c');
+const ctx = cv.getContext('2d');
+const cx = cv.width/2, cy = cv.height/2;
+const R = Math.min(cx,cy) - 60;
+const Rr = 26;                // cell radius
+
+// state: which cell the locomotive sits in
+let pos = 0;
+let tick = 0;
+let lastChange = -1;          // index of the cell that changed last tick (the one it left)
+let trail = new Float32Array(N); // glow decay per cell
+let running = true;
+let acc = 0;
+const TICK_MS = 260;          // slow ticks
+
+function cellPos(i){
+  const a = -Math.PI/2 + i * 2*Math.PI/N;
+  return [cx + R*Math.cos(a), cy + R*Math.sin(a)];
+}
+
+function stepOnce(){
+  const prev = pos;
+  pos = (pos + 1) % N;
+  lastChange = prev;          // the cell it just left is the one that changed
+  trail[prev] = 1;
+  tick++;
+  document.getElementById('tick').textContent = tick;
+  document.getElementById('chg').textContent = 'cell ' + prev;
+}
+
+function draw(){
+  ctx.clearRect(0,0,cv.width,cv.height);
+
+  // roundabout track
+  ctx.beginPath();
+  ctx.arc(cx,cy,R,0,Math.PI*2);
+  ctx.strokeStyle = '#232a38';
+  ctx.lineWidth = 3;
+  ctx.stroke();
+
+  // cells
+  for(let i=0;i<N;i++){
+    const [x,y] = cellPos(i);
+    const tr = trail[i];
+    // trail glow
+    if(tr > 0.01){
+      ctx.beginPath();
+      ctx.arc(x,y,Rr+6+10*tr,0,Math.PI*2);
+      ctx.fillStyle = 'rgba(255,157,61,'+(0.18*tr)+')';
+      ctx.fill();
+    }
+    ctx.beginPath();
+    ctx.arc(x,y,Rr,0,Math.PI*2);
+    const isLoco = i===pos;
+    ctx.fillStyle = isLoco ? '#ff9d3d' : (i===lastChange ? '#3a2a18' : '#141a26');
+    ctx.fill();
+    ctx.strokeStyle = isLoco ? '#ffd29a' : '#232b3a';
+    ctx.lineWidth = isLoco ? 2.5 : 1;
+    ctx.stroke();
+    if(isLoco){
+      // little headlight
+      ctx.beginPath();
+      ctx.arc(x,y,5,0,Math.PI*2);
+      ctx.fillStyle = '#1a1206';
+      ctx.fill();
+    }
+  }
+
+  // decay trails
+  for(let i=0;i<N;i++) trail[i] *= 0.94;
+}
+
+let last = performance.now();
+function loop(now){
+  const dt = now - last;
+  last = now;
+  if(running){
+    acc += dt;
+    while(acc >= TICK_MS){ acc -= TICK_MS; stepOnce(); }
+  }
+  draw();
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+
+// controls
+document.getElementById('play').onclick = e=>{
+  running = !running;
+  e.target.textContent = running ? 'pause' : 'play';
+  e.target.classList.toggle('on', running);
+};
+document.getElementById('step').onclick = ()=> stepOnce();
+document.getElementById('reset').onclick = ()=>{
+  pos = 0; tick = 0; lastChange = -1; trail.fill(0); acc = 0;
+  document.getElementById('tick').textContent = 0;
+  document.getElementById('chg').textContent = '—';
+};
+</script>
+</body>
+</html>
