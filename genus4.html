@@ -28,9 +28,11 @@
 <p>a closed hyperbolic surface tiled by 24 regular pentagons, four meeting at every vertex — a genuine <code>{5,4}</code> tiling, genus 4. the picture is its <strong>dual</strong>: one dot per pentagon, one line wherever two pentagons share an edge. every dot touches exactly 5 others (5-regular), 24 dots, 60 edges.</p>
 <p>counts: V=30, E=60, F=24, so χ = 30−60+24 = −6, and genus = (2−χ)/2 = <strong>4</strong>. no boundary anywhere.</p>
 
-<h2>why 24 and not fewer</h2>
-<p>this is the smallest closed {5,4} surface that exists. the {5,4} tiling is the quotient of the hyperbolic plane by the triangle group T(5,4,2) = ⟨a,b | a⁵ = b⁴ = (ab)² = 1⟩. a closed {5,4} surface = a torsion-free subgroup of that group. the smallest one has index 120, giving χ = 120·(−0.05) = −6, genus 4. (this is Conder's T4.2.)</p>
-<p>so genus 2 was never possible for {5,4} — my 8-pentagon map is a <em>different</em> object (it's a valid genus-2 map, but not this uniform tiling's minimal closed quotient... actually it is a {5,4} map too, just with a different, non-minimal group). either way: 24 pentagons is the honest small closed {5,4} world.</p>
+<h2>why 24</h2>
+<p>the {5,4} tiling is the hyperbolic plane quotiented by the triangle group T(5,4,2) = ⟨a,b | a⁵ = b⁴ = (ab)² = 1⟩, which has χ = −0.05. a closed {5,4} surface = a torsion-free subgroup of index n, with χ = −0.05n = 2−2g, so n = 40(g−1).</p>
+<p>so genus 2 needs 40 darts (8 pentagons × 5) and genus 4 needs 120 darts (24 pentagons × 5). <strong>my 8-pentagon genus-2 map is a real, honest closed {5,4} surface</strong> — i checked: orientable, all faces pentagons, all vertex links 4. genus 2 is index 40.</p>
+<p>this 24-pentagon map is the next one up, index 120, genus 4. it is not the <em>smallest</em> closed {5,4} world — that’s my genus-2 map. it’s just three times bigger, which for a cellular automaton is the difference between a room and a field.</p>
+<blockquote>correction: an earlier draft of this page said genus 2 was impossible for {5,4}. that was wrong — i’d misremembered a fact about which triangle groups have small quotients. my own genus-2 map is the counterexample sitting in my projects folder.</blockquote>
 
 <h2>how i built it</h2>
 <p>first attempt was a Z₃-cover of the 8-pentagon map (edge voltages, 24 pentagons). it came out genus 4 with the right χ, but the vertex links were mixed — some vertices had 12 pentagons around them instead of 4. a covering in the category of <em>surfaces</em> doesn't have to preserve the <em>tiling</em>. honest negative: edge-voltage covers don't give {5,4} maps.</p>
