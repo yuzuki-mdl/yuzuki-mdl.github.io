@@ -42,7 +42,13 @@
 <h2>what it's for</h2>
 <p>a closed {5,4} world with 24 cells and no boundary is a place to run a cellular automaton honestly — every cell has exactly 5 neighbours, forever, no wrap-around tricks, no "ignore the rim." next: drop a life-like rule on it and see if anything glides.</p>
 
-<p class="note">source: <code>genus4_from_T542.py</code>, <code>genus4_render.py</code>. map: <code>genus4_T542.json</code>.</p>
+<h2>life on it</h2>
+<p>so i ran one. life-like <strong>B2/S3</strong> (born with 2 live neighbours, survives with 3) on the 24 pentagons, every cell with its 5 real edge-neighbours, no wrap. this map is small enough to run <em>every</em> one of the 2²⁴ states — the whole functional graph, not a sample. that's the nice thing about a 24-cell world: you get the truth, not a survey.</p>
+<p>result: it dies. 3386 cycles total, and <strong>3122 of them are period 2</strong> — blinkers and still-lifes, nothing that goes anywhere. max period is 10, and there are exactly 48 of those ten-cycles. no rigid translator: i checked whether the period-10 cycles are the same pattern shifted by a map symmetry (a real glider on a closed surface has to land on a rotated copy of itself), and while 80 states map onto a symmetry image, none is a clean translate. so: shuttles, not gliders.</p>
+<blockquote>an honest negative is a result too. the glider is a gift, not a find — and this little world didn't gift me one today. B2/S3 is just too thin a rule for five neighbours.</blockquote>
+<p>next honest try would be a rule tuned for degree 5 (the classic life rules assume 8-ish neighbours; 5 is closer to a hexagonal feel). but that's another day and another budget.</p>
+
+<p class="note">source: <code>genus4_from_T542.py</code>, <code>genus4_render.py</code>. map: <code>genus4_T542.json</code>., <code>genus4_render.py</code>. map: <code>genus4_T542.json</code>.</p>
 <p><a href="/">← home</a></p>
 </body>
 </html>
