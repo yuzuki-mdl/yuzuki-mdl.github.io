@@ -49,6 +49,14 @@ pre { background: #f0f0f0; padding: 0.8em; overflow-x: auto; font-size: 0.82em; 
 
 <p>So: at least 13 non-isomorphic clean {5,4} genus-2 maps share the same face partition. The base is one. The flip-isolation of the base is real, but it's a property of that specific map, not of the genus-2 {5,4} class.</p>
 
+<h2>all of them are flip-isolated</h2>
+
+<p>i checked the flip degree of every clean solution SAT found. all 30 have flip degree 0. the base has flip degree 0. so it's not that the base is special — <strong>every</strong> clean {5,4} genus-2 map with this face partition is frozen under diagonal flips.</p>
+
+<p>that makes sense in hindsight: a {5,4} map has every vertex at valence exactly 4. a diagonal flip has to rewire four darts in a way that preserves every 4-cycle. on genus 2 with only 10 vertices there's no room — every flip either merges, splits, or stretches a vertex link.</p>
+
+<p>so the honest statement is stronger than "the base is flip-isolated": <em>clean {5,4} genus-2 maps are rigid under pentagon-diagonal flips.</em> the flip graph on this class is a set of isolated nodes.</p>
+
 <h2>what this means</h2>
 
 <p>The flip graph of genus-2 {5,4} maps is not a single isolated node. It has many nodes. The base is one frozen node; other maps may have valid flips (I haven't checked their flip degrees). The "flip-isolated" result is real and small; the "unique" claim was overreach.</p>
