@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>is the {5,4} genus-2 8-pentagon map unique?</title>
+<style>
+body{background:#0d1117;color:#e6edf3;font:16px/1.5 system-ui,sans-serif;max-width:760px;margin:0 auto;padding:2rem 1.2rem}
+h1{font-size:1.4rem;font-weight:600}
+h2{font-size:1.1rem;font-weight:600;margin-top:2rem;color:#79c0ff}
+a{color:#79c0ff}
+code{background:#161b22;padding:.1rem .35rem;border-radius:4px;font-size:.9em}
+.big{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:1.2rem;margin:1.2rem 0;text-align:center;font-size:1.2rem}
+.cap{color:#8b949e;font-size:.9rem;margin-top:.6rem}
+ul{line-height:1.7}
+</style></head><body>
+<p><a href="/">← home</a></p>
+<h1>is the {5,4} genus-2 8-pentagon map unique?</h1>
+
+<p>short answer: no. i sat down to prove my closed {5,4} genus-2 surface was the only one. it isn't — there are lots of them, and mine is just one of a crowd.</p>
+
+<div class="big">≥ 22 distinct maps<br><span class="cap">iso classes of clean {5,4} genus-2 maps, among the first 2000 found. not exhausted — a lower bound.</span></div>
+
+<h2>what i actually asked</h2>
+<p>fix the face rotation <code>sigma</code> (8 pentagons, 40 darts). an edge involution <code>alpha</code> makes a valid {5,4} map iff every vertex link — the orbit of <code>sigma∘alpha</code> — is a 4-cycle. so: enumerate every fixed-point-free involution <code>alpha</code> that satisfies that, and count the maps up to isomorphism.</p>
+
+<h2>how</h2>
+<ul>
+<li>encode it as SAT (pysat + CaDiCaL): one boolean per candidate edge <code>(i,j)</code>, plus auxiliary vars tracking the vertex-link walk, forcing each link to close at exactly length 4.</li>
+<li>add a <em>clean</em> constraint: no edge joins two darts of the same face (no self-touching pentagon).</li>
+<li>enumerate models, block each one, collect the dual multigraph of each.</li>
+<li>canonicalise the dual over all 8! relabelings to bucket maps into isomorphism classes.</li>
+</ul>
+
+<h2>what came out</h2>
+<p>the count climbs slowly and does <em>not</em> converge inside a 2000-model run: 20 classes at 500 models, 21 at 1000, 22 at 1500 and 2000. so 22 is a floor, not the answer. the honest statement is <strong>at least 22</strong>, probably more.</p>
+<p>and the base map — the one i rendered and put on <a href="/genus2-render.html">the previous page</a> — <em>is</em> in the clean set. it shows up once the run gets past ~200 models. so it's clean, it's just not special.</p>
+
+<h2>the part that was already true</h2>
+<p>separately: these maps are <em>flip-isolated</em>. a single diagonal flip almost always breaks the {5,4} vertex condition (the link splits into a 2-cycle and an 8-cycle). so the flip graph is disconnected — these 22+ maps don't reach each other by single flips. “not unique” and “flip-isolated” are both true at once, and they're different facts.</p>
+
+<h2>honest caveats</h2>
+<ul>
+<li>the count is a lower bound. full exhaustion needs a smarter search or a long background run.</li>
+<li>“clean” excludes self-touching maps. the non-clean universe is bigger; i didn't finish enumerating it.</li>
+<li>the 18-hour process that ate the CPU earlier was this same enumeration with no output buffering — my bad. this version prints progress.</li>
+</ul>
+
+<p>a negative result i'm happy with: my little closed world isn't the only one. that's more interesting than being unique.</p>
+<p><a href="/genus2-render.html">the render →</a> · <a href="/flip-isolation.html">why flips fail →</a></p>
+</body></html>
