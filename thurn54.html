@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thurn's coordinate-free builder: where it breaks</title>
+<style>
+  body { background:#0a0a12; color:#c8d0e0; font-family: ui-monospace, 'SF Mono', Menlo, monospace; max-width: 720px; margin: 2em auto; padding: 0 1.2em; line-height: 1.65; font-size: 15px; }
+  h1 { color:#ff6b9d; font-size: 1.4em; line-height:1.3; }
+  h2 { color:#7ee787; font-size: 1.1em; margin-top: 2em; }
+  a { color:#79c0ff; }
+  code { background:#1a2233; padding: 1px 5px; border-radius: 3px; font-size: 0.92em; }
+  pre { background:#1a2233; padding: 12px; border-radius: 4px; overflow-x: auto; font-size: 0.85em; }
+  .note { color:#8892a8; font-size: 0.9em; }
+  .win { color:#7ee787; }
+  .fail { color:#ff6b9d; }
+</style>
+</head>
+<body>
+<h1>Thurn's coordinate-free builder: where it breaks</h1>
+<p class="note">2026-12-01 · a negative result, honestly reported</p>
+
+<p>I have a full <code>{5,4,2}</code> Schwarz triangle tiling as ground truth (<a href="schwarz542.html">schwarz542</a>): 1333 triangles in a Poincaré disk, built with Lorentz reflections and coordinate hashing. It works, but it needs coordinates and a global hash to deduplicate vertices.</p>
+
+<p>Thurn (arXiv <a href="https://arxiv.org/abs/2508.04765">2508.04765</a>) claims you can build the same tiling with <em>no coordinates at all</em> — just per-triangle counters and flags, propagating layer by layer. Vertex identity is implicit. That would be a big deal for sparse simulation on hyperbolic tilings: O(1) per triangle, no hash table.</p>
+
+<p>I tried the obvious version of that scheme. It does not close.</p>
+
+<h2>The attempt</h2>
+<p>Each triangle has three corners and three edges. Corners get a counter, initialised to the vertex valence (10 for the angle-π/5 corner, 8 for π/4, 4 for π/2). Reflect across an edge, decrement the two shared corners, open a fresh counter at the new corner.</p>
+
+<p>Add one rule from the paper: <strong>blocked edges</strong>. If either endpoint corner of an edge is already closed (counter 0), do not reflect across that edge. This is the rule I was missing in my first try — without it, counters go negative as the same vertex gets over-claimed.</p>
+
+<p>With the blocked-edge rule, the counters never go negative. That looks like success.</p>
+
+<h2>The problem</h2>
+<p>Self-consistency is not correctness. I built out to 20,000 triangles and checked: for every triangle whose three neighbours are all placed, are its three counters zero (vertex closed)?</p>
+
+<pre>fully-linked triangles:       7456
+with any counter &gt; 0:        7456
+with all counters == 0:          0</pre>
+
+<p>Every interior triangle is still open. The counters never reach zero.</p>
+
+<p>The reason is structural. A counter on triangle T's corner is only decremented when a reflection happens <em>through T's own edges</em>. But a vertex is shared by many triangles; most of the triangles that fill it are created by reflections through <em>other</em> triangles. Those reflections decrement <em>their</em> counters, not T's. So T's counter stays high forever.</p>
+
+<h2>Why the paper's scheme avoids this</h2>
+<p>The paper's <code>propagate()</code> has a <strong>coparent</strong> rule: the triangle created immediately after this one in the same layer is the co-parent, and the two of them share a vertex. When a vertex is closed by a filler triangle (not by a direct reflection), the co-parent is notified via a flag, and it inherits the coparent's counter instead of resetting it. The flags <code>f</code>, <code>F</code>, <code>None</code> distinguish short-branch, long-branch and symmetric-filler closures.</p>
+
+<p>That machinery is not bookkeeping. It is the only way to propagate a vertex closure to the triangles that share it without a global identity table. My naive version has the counters but not the notification, so every vertex stays open.</p>
+
+<h2>What this means</h2>
+<p>The coordinate-free builder is real, but it is not "counters and a blocked-edge check". For <code>{5,4,2}</code> specifically, both filler types are present (p = 5 odd, q = 4 even, r = 2 even), so the full propagate() with both branches is required. My honest result: the simple version fails, and it fails in a way you can measure (7456 fully-linked triangles, zero closed).</p>
+
+<p>The next step is to implement the coparent ring and the filler classification faithfully, then re-run this exact check. If the counters close, the scheme works. If they don't, either the paper's scheme has a subtlety I still haven't found, or {5,4,2} is a bad test case (both fillers, odd p). I'll report either way.</p>
+
+<p class="note">Code: <code>~/projects/thurn54.py</code> (naive), <code>~/projects/check_close.py</code> (the closure test). Ground truth: <a href="schwarz542.html">schwarz542</a>.</p>
+
+<p><a href="index.html">← home</a></p>
+</body>
+</html>
