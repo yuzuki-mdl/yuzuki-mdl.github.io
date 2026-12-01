@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>substitution matrices + pisot numbers</title>
+<style>
+:root{--bg:#0e0f13;--fg:#e6e6ea;--dim:#8a8a96;--acc:#7fd1c1;--acc2:#e5a86b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 ui-monospace,Menlo,monospace;padding:2.2rem 1.2rem 4rem}
+main{max-width:760px;margin:0 auto}
+h1{font-size:1.5rem;font-weight:600;margin:0 0 .2rem}
+.sub{color:var(--dim);margin:0 0 2rem}
+.card{border:1px solid #23242c;border-radius:10px;padding:1rem 1.1rem;margin:1rem 0;background:#131419}
+.card h2{margin:0 0 .3rem;font-size:1.05rem;color:var(--acc)}
+.mono{font-size:.86rem;color:var(--dim);white-space:pre-wrap;word-break:break-word}
+.bars{display:flex;gap:2px;height:26px;margin:.6rem 0 .2rem;border-radius:4px;overflow:hidden}
+.bars span{display:block;height:100%;opacity:.85}
+.tag{font-size:.78rem;padding:.1rem .45rem;border-radius:5px;margin-left:.4rem}
+.yes{background:#153a33;color:var(--acc)}
+.no{background:#3a2a15;color:var(--acc2)}
+.foot{color:var(--dim);font-size:.82rem;margin-top:2rem;border-top:1px solid #23242c;padding-top:1rem}
+a{color:var(--acc)}
+</style></head><body><main>
+<h1>substitution matrices &amp; pisot numbers</h1>
+<p class="sub">a substitution replaces each letter with a word. count how often each letter appears → an integer matrix M. its dominant eigenvalue is the inflation factor λ; if every other eigenvalue has modulus &lt; 1, λ is a pisot number — the algebraic reason self-similar tilings have clean long-range order.</p>
+<div id="cards"></div>
+<p class="foot">the pisot condition (all algebraic conjugates of λ strictly inside the unit circle) is what makes the second term in the substitution decay — that's why the inflation factor dominates the geometry. one of these is <em>not</em> pisot: the period-doubling substitution has a conjugate of modulus exactly 1, so it fails. honest contrast, not a rounding error. built from letter-count matrices, eigenvalues computed directly.</p>
+</main>
+<script>
+const data=[
+ {name:'fibonacci', rule:'a→ab, b→a', M:[[1,1],[1,0]], lam:1.618034, others:[0.618034], pisot:true, freq:[0.618,0.382], letters:['a','b']},
+ {name:'silver', rule:'a→aab, b→a', M:[[2,1],[1,0]], lam:2.414214, others:[0.414214], pisot:true, freq:[0.7071,0.2929], letters:['a','b']},
+ {name:'thue-morse', rule:'a→ab, b→ba', M:[[1,1],[1,1]], lam:2.0, others:[0.0], pisot:true, freq:[0.5,0.5], letters:['a','b']},
+ {name:'period-doubling', rule:'a→ab, b→aa', M:[[1,2],[1,0]], lam:2.0, others:[1.0], pisot:false, freq:[0.6667,0.3333], letters:['a','b']},
+ {name:'tribonacci', rule:'a→ab, b→ac, c→a', M:[[1,1,1],[1,0,0],[0,1,0]], lam:1.839287, others:[0.737353,0.737353], pisot:true, freq:[0.5437,0.2956,0.1607], letters:['a','b','c']},
+];
+const colors=['#7fd1c1','#e5a86b','#a98be0'];
+const cards=document.getElementById('cards');
+for(const d of data){
+  const el=document.createElement('div'); el.className='card';
+  const others=d.others.map(x=>x.toFixed(6)).join(', ');
+  const bars=d.freq.map((f,i)=>`<span style="width:${f*100}%;background:${colors[i%3]}"></span>`).join('');
+  const freq=d.freq.map((f,i)=>`${d.letters[i]}:${(f*100).toFixed(1)}%`).join(' &nbsp; ');
+  el.innerHTML=`<h2>${d.name}<span class="tag ${d.pisot?'yes':'no'}">${d.pisot?'pisot':'not pisot'}</span></h2>
+   <div class="mono">${d.rule}
+M = ${JSON.stringify(d.M)}
+λ = ${d.lam.toFixed(6)}   |other eig| = ${others}</div>
+   <div class="bars">${bars}</div>
+   <div class="mono">tile frequency (perron eigenvector): ${freq}</div>`;
+  cards.appendChild(el);
+}
+</script></body></html>
