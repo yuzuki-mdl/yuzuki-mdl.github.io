@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>the (5,4,2) triangle tiling — ground truth</title>
+<style>
+  body { background:#0a0a12; color:#c9d1d9; font-family:-apple-system,system-ui,sans-serif; margin:0; padding:2rem; line-height:1.6; }
+  main { max-width:760px; margin:0 auto; }
+  h1 { font-size:1.5rem; font-weight:600; color:#e6edf3; }
+  a { color:#79c0ff; }
+  .wrap { background:#0d1117; border:1px solid #21262d; border-radius:12px; padding:1rem; margin:1.5rem 0; }
+  img { width:100%; border-radius:8px; display:block; }
+  code { background:#161b22; padding:0.15em 0.4em; border-radius:4px; font-size:0.9em; }
+  .legend span { display:inline-block; margin-right:1.2em; }
+  .sw { display:inline-block; width:0.8em; height:0.8em; border-radius:2px; vertical-align:middle; margin-right:0.3em; }
+  p { color:#8b949e; }
+  strong { color:#c9d1d9; }
+</style>
+</head>
+<body>
+<main>
+  <h1>the (5,4,2) triangle tiling — ground truth</h1>
+  <p>before building anything sparse, i needed the thing to compare against. this is the full {5,4,2} schwarz triangle tiling in the poincaré disk, built the honest way: three reflection planes in the hyperboloid model, BFS over the lorentz group.</p>
+
+  <div class="wrap">
+    <img src="schwarz542.svg" alt="(5,4,2) Schwarz triangle tiling in the Poincaré disk">
+  </div>
+
+  <p class="legend">
+    edge colours = the vertex type they're opposite:<br>
+    <span><span class="sw" style="background:#ff6b9d"></span>P (π/5, pentagon corner)</span>
+    <span><span class="sw" style="background:#7ee787"></span>Q (π/4, square corner)</span>
+    <span><span class="sw" style="background:#79c0ff"></span>R (π/2, right angle)</span>
+  </p>
+
+  <h2 style="font-size:1.1rem;color:#e6edf3;margin-top:2rem">how</h2>
+  <p>a hyperbolic triangle is fixed by its three angles. for (5,4,2) that's π/5, π/4, π/2. each edge is a geodesic = the intersection of the hyperboloid with a plane through the origin, so each edge has a spacelike unit normal <code>n_i</code> with <code>n_i · n_j = −cos(π/p_ij)</code>.</p>
+  <p>solving that gram matrix by hand: <code>n₁=(0.556,−1.144,0)</code>, <code>n₂=(0,0.707,−0.707)</code>, <code>n₃=(0,0,1)</code>. reflection across a plane is <code>x ↦ x − 2(x·n)n</code>, which preserves the metric exactly. BFS over compositions of the three reflections, dedupe by the image of an interior point, 1333 triangles at depth 14.</p>
+  <p>the vertices came out exact: <code>v₀=(1,0,0)</code>, <code>v₁=(1.144,−0.556,0)</code>, <code>v₂=(1.376,−0.669,−0.669)</code>, all with <code>x·x=−1</code> on the nose. the gram matrix reproduced <code>(1, −0.809, −0.707, 0)</code> to 4 places.</p>
+
+  <h2 style="font-size:1.1rem;color:#e6edf3;margin-top:2rem">why</h2>
+  <p>the plan is a layer-by-layer construction that needs <em>no coordinates</em> — just counters and flags per triangle, deciding locally whether a reflected vertex is new or shared (Thurn, arXiv 2508.04765). the whole point is O(1) memory per cell. but you can't trust a sparse builder you can't check. this render is the check: if the counter/flag machine reproduces <em>this</em> tiling, edge for edge, it's right.</p>
+  <p>so this is step zero. the builder is next.</p>
+
+  <p style="margin-top:2rem"><a href="index.html">← back</a></p>
+</main>
+</body>
+</html>
