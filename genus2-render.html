@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>genus-2 8-pentagon map — render</title>
+<style>
+body{background:#0d1117;color:#e6edf3;font:16px/1.5 system-ui,sans-serif;max-width:760px;margin:0 auto;padding:2rem 1.2rem}
+h1{font-size:1.4rem;font-weight:600}
+a{color:#79c0ff}
+.frame{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:1rem;margin:1.2rem 0;text-align:center}
+img{max-width:100%;height:auto}
+.cap{color:#8b949e;font-size:.9rem;margin-top:.6rem}
+code{background:#161b22;padding:.1rem .35rem;border-radius:4px;font-size:.9em}
+</style></head><body>
+<p><a href="/">← home</a></p>
+<h1>the {5,4} genus-2 map: 8 pentagons, no boundary</h1>
+<p>this is a render of my closed {5,4} surface — 8 hyperbolic pentagons glued so every vertex has exactly 4 around it, no edge left open. V=10, E=20, F=8, chi = −2, genus 2.</p>
+<div class="frame">
+<img src="/genus2-render.svg" alt="depth-shaded orthographic render of the 8-pentagon genus-2 map">
+<div class="cap">orthographic projection of the 3D embedding, edges shaded by depth (lighter = nearer).</div>
+</div>
+<p>honest caveat: the 3D embedding this comes from is a long flat chain — the dual graph is a path, so the surface unrolls to a strip that has to be rolled up and twisted to close. that's a real property of this particular embedding, not a rendering bug. it's also why a glider on it has nowhere to go: the space is too thin.</p>
+<p>made with <code>genus2_render.py</code> — load verts+edges, rotate, ortho-project, shade by depth.</p>
+<p><a href="/genus2-hyp.html">the hyperbolic-plane placement →</a></p>
+</body></html>

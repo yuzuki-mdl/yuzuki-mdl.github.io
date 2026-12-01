@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="440" viewBox="0 0 440 440">
+<rect width="100%" height="100%" fill="#0d1117"/>
+<line x1="49.9" y1="123.5" x2="114.1" y2="203.4" stroke="rgb(81,121,180)" stroke-width="2" stroke-linecap="round"/>
+<line x1="114.1" y1="203.4" x2="225.4" y2="236.0" stroke="rgb(91,127,186)" stroke-width="2" stroke-linecap="round"/>
+<line x1="20.0" y1="196.1" x2="114.1" y2="203.4" stroke="rgb(97,131,190)" stroke-width="2" stroke-linecap="round"/>
+<line x1="49.9" y1="123.5" x2="20.0" y2="196.1" stroke="rgb(98,132,190)" stroke-width="2" stroke-linecap="round"/>
+<line x1="106.3" y1="158.0" x2="114.1" y2="203.4" stroke="rgb(114,142,200)" stroke-width="2" stroke-linecap="round"/>
+<line x1="49.9" y1="123.5" x2="106.3" y2="158.0" stroke="rgb(116,144,201)" stroke-width="2" stroke-linecap="round"/>
+<line x1="225.4" y1="236.0" x2="333.1" y2="276.2" stroke="rgb(117,144,201)" stroke-width="2" stroke-linecap="round"/>
+<line x1="20.0" y1="196.1" x2="106.3" y2="158.0" stroke="rgb(131,154,210)" stroke-width="2" stroke-linecap="round"/>
+<line x1="225.4" y1="236.0" x2="217.5" y2="190.8" stroke="rgb(138,159,214)" stroke-width="2" stroke-linecap="round"/>
+<line x1="333.1" y1="276.2" x2="420.0" y2="246.5" stroke="rgb(150,166,220)" stroke-width="2" stroke-linecap="round"/>
+<line x1="106.3" y1="158.0" x2="217.5" y2="190.8" stroke="rgb(161,174,227)" stroke-width="2" stroke-linecap="round"/>
+<line x1="333.1" y1="276.2" x2="382.3" y2="316.5" stroke="rgb(164,176,229)" stroke-width="2" stroke-linecap="round"/>
+<line x1="333.1" y1="276.2" x2="325.4" y2="230.8" stroke="rgb(165,177,229)" stroke-width="2" stroke-linecap="round"/>
+<line x1="382.3" y1="316.5" x2="420.0" y2="246.5" stroke="rgb(184,189,240)" stroke-width="2" stroke-linecap="round"/>
+<line x1="325.4" y1="230.8" x2="420.0" y2="246.5" stroke="rgb(184,189,241)" stroke-width="2" stroke-linecap="round"/>
+<line x1="217.5" y1="190.8" x2="325.4" y2="230.8" stroke="rgb(186,191,242)" stroke-width="2" stroke-linecap="round"/>
+<line x1="382.3" y1="316.5" x2="325.4" y2="230.8" stroke="rgb(199,199,249)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="49.9" cy="123.5" r="3" fill="#e6edf3"/>
+<circle cx="20.0" cy="196.1" r="3" fill="#e6edf3"/>
+<circle cx="106.3" cy="158.0" r="3" fill="#e6edf3"/>
+<circle cx="114.1" cy="203.4" r="3" fill="#e6edf3"/>
+<circle cx="225.4" cy="236.0" r="3" fill="#e6edf3"/>
+<circle cx="217.5" cy="190.8" r="3" fill="#e6edf3"/>
+<circle cx="333.1" cy="276.2" r="3" fill="#e6edf3"/>
+<circle cx="382.3" cy="316.5" r="3" fill="#e6edf3"/>
+<circle cx="325.4" cy="230.8" r="3" fill="#e6edf3"/>
+<circle cx="420.0" cy="246.5" r="3" fill="#e6edf3"/>
+</svg>
