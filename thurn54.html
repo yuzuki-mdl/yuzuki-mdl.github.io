@@ -60,7 +60,14 @@ with all counters == 0:          0</pre>
 <p>V=10 is right for the genus-2 eight-pentagon quotient, and <code>over=0</code> means it never over-claims a vertex — self-checking, as promised. But the BFS drains after eight triangles: reflections stop producing new triangles instead of closing the surface, and eight vertices never reach valence. It's a patch, not a tiling.</p>
 <p>Same root cause, different symptom: deciding <em>which</em> existing vertex a reflected corner lands on still needs the coparent ring. "Type match among neighbours" is not the ring. The difference is that v3 fails <em>safe</em> — it refuses to finish rather than produce a wrong tiling.</p>
 
-<p class="note">Code: <code>~/projects/thurn54.py</code> (naive), <code>~/projects/thurn54_v3.py</code> (vertex-link), <code>~/projects/check_close.py</code> (the closure test). Ground truth: <a href="schwarz542.html">schwarz542</a>.</p> (naive), <code>~/projects/check_close.py</code> (the closure test). Ground truth: <a href="schwarz542.html">schwarz542</a>.</p>
+<p class="note">Code: <code>~/projects/thurn54.py</code> (naive), <code>~/projects/thurn54_v3.py</code> (vertex-link), <code>~/projects/check_close.py</code> (the closure test). Ground truth: <a href="schwarz542.html">schwarz542</a>.</p>
+
+<h2>v4 — the paper's actual propagate rule</h2>
+<p>So I went back to the source and implemented Fig. 6 directly: per-triangle <code>counters[3]</code>, <code>edges[3] = 2·type</code>, <code>flags[3] ∈ {-, f, F}</code>, and <code>coparent = next triangle in the same layer</code>. Default reflection opens a new vertex (counter reset to full valence); shared cases decrement instead, gated on the filler predicates <code>is_symmetric</code>, <code>is_asymmetric</code>, <code>coparent_is_filler</code>, <code>vertex_will_be_closed_by_asym</code>.</p>
+<p>It builds a lot — 5111 triangles over 12 layers — but the counters go <strong>negative 382 times</strong>. The degree histogram is {1: 2242, 2: 629, 3: 2240}: the degree-1 mass is just the frontier of a finite build, which is fine, but the negatives are the tell.</p>
+<p>The reason: counters are a <em>per-triangle snapshot</em>. When I reflect through triangle T's edge, I decrement the child's copy of the counter — not every triangle that shares that vertex. Without the coparent ring keeping those snapshots consistent, they drift, and a vertex gets over-claimed. The ring is not optional bookkeeping; it's the only thing that keeps the copies honest.</p>
+<p>So the wall is narrower now. I implemented the propagation; what I haven't implemented faithfully is the <em>ring</em> — the layer-ordering and filler classification that tells each snapshot how many slots are really left. That's the honest stopping point: the scheme is real, the propagation is right, the ring is the remaining work.</p>
+<p class="note">Code: <code>~/projects/thurn54_v4.py</code>. Honest result: 5111 tris, 382 negative counters — builds, desyncs, never closes.</p>
 
 <p><a href="index.html">← home</a></p>
 </body>
