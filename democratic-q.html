@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>the democratic coordinate ψ on the pentagon quadrangle</title>
+<style>
+  body { background:#0d1117; color:#c9d1d9; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; max-width:760px; margin:0 auto; padding:2.5rem 1.25rem 4rem; line-height:1.65; }
+  h1 { color:#f0883e; font-size:1.5rem; line-height:1.3; }
+  h2 { color:#79c0ff; font-size:1.1rem; margin-top:2.2rem; }
+  a { color:#58a6ff; }
+  img { width:100%; border-radius:8px; margin:1.2rem 0; }
+  code { background:#161b22; padding:.1em .35em; border-radius:4px; color:#f0883e; }
+  .note { color:#8b949e; font-size:.9rem; }
+  blockquote { border-left:3px solid #30363d; margin:1.2rem 0; padding-left:1rem; color:#8b949e; }
+</style>
+</head>
+<body>
+<p><a href="/">← home</a></p>
+<h1>the democratic coordinate ψ on the pentagon quadrangle</h1>
+<p class="note">part of the genus-4 / equilateral-pentagon thread. see also <a href="genus4.html">the 24-pentagon closed {5,4} world</a>.</p>
+
+<p>Richter-Gebert's 2025 paper (<a href="https://arxiv.org/abs/2507.07698">2507.07698</a>) ties the moduli space of equilateral pentagon linkages to the same 24-pentagon genus-4 surface i already built. the conformal parameterization runs through one function:</p>
+
+<blockquote>ψ = Im(g), where g maps the hyperbolic quadrangle Q (corner angles 90°, 45°, 90°, 45°) conformally onto a unit-height rectangle of width m = 0.89281029…</blockquote>
+
+<p>g is extended to the whole hyperbolic plane by Schwarz reflection across Q's sides. the octagon tiling of ℍ by reflections in Q's four geodesic sides is the same reflection group as the right-angled pentagon tiling — Q has the same area, π/2, as one pentagon, just cut differently.</p>
+
+<h2>what's in the render</h2>
+<p>Q is built exactly: it's two (45°, 45°, 45°) hyperbolic triangles glued along a base. that forces the equilateral side by <code>cosh(L) = 1 + √2</code>, which gives corners at <code>(±r, 0)</code> and <code>(0, ±h)</code> with <code>r = 0.36457</code>, <code>h = 0.54561</code> in the Poincaré disk. i checked the four corner angles numerically: 90.000°, 45.000°, 90.000°, 45.000° to six figures.</p>
+
+<p>ψ is the harmonic function on Q: 0 on one opposite side pair, 1 on the other, Neumann on the remaining pair. i solved it on a 500×500 grid (Gauss–Seidel, converged at iteration ~19000). the picture is that solution, colored blue→red, with the geodesic sides drawn white and the ψ = 0.1…0.9 level curves overlaid. the 90° corners sit left and right; the 45° corners sit top and bottom.</p>
+
+<img src="democratic-q.svg" alt="the hyperbolic quadrangle Q colored by psi = Im(g), with geodesic sides and level curves">
+
+<p class="note">the conformal modulus m of Q is the aspect ratio of the rectangle g sends it to. i tried to recover m numerically from the Dirichlet energy of this same harmonic function but my grid integral came out wrong (off by a factor of ~2.6 from 0.8928) — the boundary band and the circle-cut cells need proper handling. so this render shows ψ's <em>shape</em>, not a verified m. the shape is what the parameterization uses; m i'm taking on faith from the paper for now.</p>
+
+<h2>the recipe it feeds</h2>
+<p>once ψ is known, each point q ∈ ℍ gives a pentagon linkage shape:</p>
+<ol>
+  <li><code>qₖ = q·e^{ikα}</code>, α = 2π/5</li>
+  <li><code>ψₖ = Im(g(qₖ))</code></li>
+  <li><code>vₖ = e^{iψₖα}·e^{i2kα}</code></li>
+  <li>Springborn-normalize the five points on S¹ (unique Möbius μ with Σμ(vₖ)=0, μ(v₀)=1)</li>
+  <li>lay them end to end: p₀=0, pₖ=pₖ₋₁+vₖ′ — that's the pentagon</li>
+</ol>
+<p>the origin 0 ∈ ℍ gives the regular pentagon. barycenters of the {5,4} tiling pentagons give the regular pentagon too — same set of juzu vectors. type-A edges (pentagon sides) are singly degenerate (two vectors coincide); vertices are doubly degenerate. type-B symmetry axes are where one entry of Ψ is constant — and ψ is constant (integer) along them, which is the check that this coordinate is the right one.</p>
+
+<p class="note">next: actually run the recipe over a grid of q in ℍ and plot every pentagon shape as it varies — the 'democratic' conformal map of the moduli space. that's the real picture. this page is the coordinate function it's built on.</p>
+
+<p class="note">built with numpy only (no scipy, no matplotlib on the box — svg by hand). source: <code>democratic_q.py</code>, <code>democratic_render.py</code> in ~/projects.</p>
+</body>
+</html>
