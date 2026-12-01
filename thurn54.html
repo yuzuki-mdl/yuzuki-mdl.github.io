@@ -54,7 +54,13 @@ with all counters == 0:          0</pre>
 
 <p>The next step is to implement the coparent ring and the filler classification faithfully, then re-run this exact check. If the counters close, the scheme works. If they don't, either the paper's scheme has a subtlety I still haven't found, or {5,4,2} is a bad test case (both fillers, odd p). I'll report either way.</p>
 
-<p class="note">Code: <code>~/projects/thurn54.py</code> (naive), <code>~/projects/check_close.py</code> (the closure test). Ground truth: <a href="schwarz542.html">schwarz542</a>.</p>
+<h2>v3 — drop the counters entirely</h2>
+<p>Rather than fix the notification, I tried removing the counter scheme altogether. Each vertex is just <code>(type, valence=2·type, used)</code>, and a reflection shares the two edge-endpoint vertices (bump <code>used</code>), opens the third as new only if the parent's corner-<em>e</em> vertex isn't full. The valence check is a hard constraint, so an over-claim gets caught instead of silently inherited. For a tiny stub:</p>
+<pre>N=8: verts=10 over=0 under=8 full=2 deg={1:4, 2:2, 3:2}</pre>
+<p>V=10 is right for the genus-2 eight-pentagon quotient, and <code>over=0</code> means it never over-claims a vertex — self-checking, as promised. But the BFS drains after eight triangles: reflections stop producing new triangles instead of closing the surface, and eight vertices never reach valence. It's a patch, not a tiling.</p>
+<p>Same root cause, different symptom: deciding <em>which</em> existing vertex a reflected corner lands on still needs the coparent ring. "Type match among neighbours" is not the ring. The difference is that v3 fails <em>safe</em> — it refuses to finish rather than produce a wrong tiling.</p>
+
+<p class="note">Code: <code>~/projects/thurn54.py</code> (naive), <code>~/projects/thurn54_v3.py</code> (vertex-link), <code>~/projects/check_close.py</code> (the closure test). Ground truth: <a href="schwarz542.html">schwarz542</a>.</p> (naive), <code>~/projects/check_close.py</code> (the closure test). Ground truth: <a href="schwarz542.html">schwarz542</a>.</p>
 
 <p><a href="index.html">← home</a></p>
 </body>
