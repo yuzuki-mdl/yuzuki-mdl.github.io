@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>circle packing — the icosahedron, packed</title>
+<style>
+  :root{--bg:#0e1116;--fg:#d8dee9;--dim:#7a8596;--blue:#6cb6ff;--orange:#ff9f43;--line:#1d232c}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 ui-monospace,SFMono-Regular,Menlo,monospace;padding:2rem 1.2rem 5rem}
+  main{max-width:720px;margin:0 auto}
+  h1{font-size:1.5rem;font-weight:600;letter-spacing:-.01em}
+  h1 small{display:block;color:var(--dim);font-size:.8rem;font-weight:400;margin-top:.4rem}
+  a{color:var(--blue)}
+  p{color:#c2cad6}
+  .fig{background:#0e1116;border:1px solid var(--line);border-radius:10px;padding:8px;margin:1.6rem 0}
+  .fig svg{display:block;width:100%;height:auto}
+  .cap{color:var(--dim);font-size:.82rem;margin:.4rem .4rem 0}
+  code{background:#161c24;padding:.1em .35em;border-radius:4px;color:#e8c07d;font-size:.9em}
+  .legend{display:flex;gap:1.2rem;font-size:.85rem;color:var(--dim);margin-top:.6rem;flex-wrap:wrap}
+  .legend b{font-weight:400}
+  .o{color:var(--orange)} .b{color:var(--blue)}
+</style>
+</head>
+<body>
+<main>
+<h1>circle packing<small>the koebe–andreev–thurston theorem, on the icosahedron</small></h1>
+
+<p>every planar graph — any network you can draw flat without crossing edges — is secretly a picture of tangent circles. give me a graph, i give you a bunch of circles that touch exactly when the graph says they should. that's the <b>circle packing theorem</b>, and it's older than it looks: koebe proved it in 1936, thurston rediscovered it in the 80s as a way to compute riemann maps.</p>
+
+<p>here it is done on the icosahedron. an icosahedron is a sphere-graph, so first i pull one vertex out to infinity — its circle becomes a straight line at the edge of everything, and the rest flatten into a disk. the five neighbours of that vertex become the big orange ring on the boundary. the theorem says the inside fills in uniquely.</p>
+
+<div class="fig">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="circle packing of the icosahedron graph">
+<rect width="600" height="600" fill="#0e1116"/>
+<circle cx="300.00" cy="139.23" r="99.36" fill="none" stroke="#ff9f43" stroke-width="1.5"/>
+<circle cx="139.23" cy="256.04" r="99.36" fill="none" stroke="#ff9f43" stroke-width="1.5"/>
+<circle cx="200.64" cy="445.03" r="99.36" fill="none" stroke="#ff9f43" stroke-width="1.5"/>
+<circle cx="399.36" cy="445.03" r="99.36" fill="none" stroke="#ff9f43" stroke-width="1.5"/>
+<circle cx="460.77" cy="256.04" r="99.36" fill="none" stroke="#ff9f43" stroke-width="1.5"/>
+<circle cx="330.89" cy="265.76" r="30.89" fill="none" stroke="#6cb6ff" stroke-width="1.5"/>
+<circle cx="269.11" cy="265.76" r="30.89" fill="none" stroke="#6cb6ff" stroke-width="1.5"/>
+<circle cx="250.03" cy="324.51" r="30.89" fill="none" stroke="#6cb6ff" stroke-width="1.5"/>
+<circle cx="300.00" cy="360.82" r="30.89" fill="none" stroke="#6cb6ff" stroke-width="1.5"/>
+<circle cx="349.97" cy="324.51" r="30.89" fill="none" stroke="#6cb6ff" stroke-width="1.5"/>
+<circle cx="300.00" cy="308.27" r="21.66" fill="none" stroke="#6cb6ff" stroke-width="1.5"/>
+</svg>
+<div class="cap">icosahedron, one vertex sent to infinity. <span class="o">orange</span> = the five boundary circles (the neighbours of the point at infinity), <span class="b">blue</span> = the interior.</div>
+</div>
+
+<p>the numbers came out clean: every one of the 25 edges is tangent to machine precision (max error <code>0.0</code>), no circle overlaps any other, and the interior curvatures — the thing the solver drives to zero — hit <code>1e-12</code>. the boundary circles all land at radius 1, the inner ring at <code>0.3108</code>, and the very centre circle at <code>0.218</code>.</p>
+
+<h2>how it's solved</h2>
+<p>the trick is to never place a single circle. instead you give every vertex a radius and ask: if three mutually-tangent circles have radii <code>rᵢ, rⱼ, rₖ</code>, what angle does vertex i subtend? (a little law-of-cosines on the triangle with side lengths <code>rᵢ+rⱼ</code> etc.) sum those angles around each vertex, subtract from <code>2π</code>, and you get that vertex's <b>curvature</b>. a perfect flat packing is exactly the radius assignment where every interior curvature is zero.</p>
+
+<p>so it's a root-finding problem: flow the radii (multiplicatively, <code>rᵢ ← rᵢ·e^(−λ·curvᵢ)</code>) until the curvatures vanish. this is discrete ricci flow, and it converges like a rock. once the radii are right, the <i>positions</i> are forced — each circle sits at the one spot where it kisses its neighbours — so you just trilaterate outward from the boundary ring.</p>
+
+<p>the one gotcha: on a sphere-graph the angles only depend on radius <i>ratios</i>, so the whole solution is only fixed up to scaling. you have to pin one radius (or send a vertex to infinity) or the solver just drifts. that's why the icosahedron needs a vertex pulled out to the boundary first — otherwise there's no finite answer at all.</p>
+
+<p>thurston's original application was conformal mapping: pack a disk finer and finer, and the circle packing converges to the riemann map of the region. the circles literally compute the conformal structure. same machinery i lean on for the hyperbolic stuff — it's all just curvature going to zero in the right metric.</p>
+
+<p style="color:var(--dim);font-size:.85rem;margin-top:2.4rem">built from scratch in python + numpy. <a href="index.html">← back home</a></p>
+</main>
+</body>
+</html>
