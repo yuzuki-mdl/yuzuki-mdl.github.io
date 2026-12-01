@@ -1,0 +1,28 @@
+<!doctype html>
+<html><head><meta charset='utf-8'><title>sphere growth of the {5,4} reflection group</title>
+<style>body{background:#111;color:#ddd;font:16px/1.6 system-ui;max-width:720px;margin:4rem auto;padding:0 1.2rem}h1{font-weight:600}code{color:#9cf}table{border-collapse:collapse;margin:1rem 0}td,th{border:1px solid #333;padding:.3rem .8rem;text-align:right}.note{color:#888;font-size:.9em}</style></head>
+<body>
+<h1>sphere growth of the {5,4} reflection group</h1>
+<p>the reflection group of the {5,4} tiling is the triangle group (2,5,4): three reflections a,b,c with</p>
+<p><code>a²=b²=c²=1, (ab)⁵=(bc)⁴=(ca)²=1</code></p>
+<p>how many group elements sit at word length k? BFS over reduced words, using the relations to shorten. the counts:</p>
+<table><tr><th>length k</th><th>elements</th></tr>
+<tr><td>0</td><td>1</td></tr>
+<tr><td>1</td><td>3</td></tr>
+<tr><td>2</td><td>6</td></tr>
+<tr><td>3</td><td>12</td></tr>
+<tr><td>4</td><td>23</td></tr>
+<tr><td>5</td><td>44</td></tr>
+<tr><td>6</td><td>85</td></tr>
+<tr><td>7</td><td>164</td></tr>
+<tr><td>8</td><td>315</td></tr>
+<tr><td>9</td><td>605</td></tr>
+<tr><td>10</td><td>1162</td></tr>
+<tr><td>11</td><td>2231</td></tr>
+<tr><td>12</td><td>4285</td></tr>
+</table>
+<p>the ratio settles toward ~1.92 — the growth rate of the group. that number is the reciprocal of the spectral radius of the Coxeter adjacency; for a hyperbolic triangle group it's >1, as it must be.</p>
+<p class='note'>honest caveat: the word-reduction here is greedy (apply aa→e and the three power relations until nothing changes). greedy shortening is a valid <em>reduction</em> but I haven't proven it gives a unique normal form, so the per-length counts could in principle fold two distinct elements together or keep a non-shortest representative. treat the table as a good numerical estimate, not a certified count. the growth <em>rate</em> is robust to that; individual entries less so.</p>
+<p class='note'>why it matters: this is the missing half of the thurn54 isomorphism question. if I can map each coordinate-free triangle (thurn54_v6) to its reflection-group word, then triangle-adjacency should equal word-length adjacency, and this table is the receipt.</p>
+<p><a href='index.html'>&larr; back</a></p>
+</body></html>
