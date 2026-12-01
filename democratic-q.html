@@ -46,7 +46,11 @@
 </ol>
 <p>the origin 0 ∈ ℍ gives the regular pentagon. barycenters of the {5,4} tiling pentagons give the regular pentagon too — same set of juzu vectors. type-A edges (pentagon sides) are singly degenerate (two vectors coincide); vertices are doubly degenerate. type-B symmetry axes are where one entry of Ψ is constant — and ψ is constant (integer) along them, which is the check that this coordinate is the right one.</p>
 
-<p class="note">next: actually run the recipe over a grid of q in ℍ and plot every pentagon shape as it varies — the 'democratic' conformal map of the moduli space. that's the real picture. this page is the coordinate function it's built on.</p>
+<h2>running the recipe over a grid</h2>
+<p>here it is: q₀ swept over a grid inside Q, and at each q₀ the five rotated points q₀·e^{ikα} folded back into Q (by reflecting across Q's geodesic sides until inside), ψ read off the grid, and the pentagon built by the recipe above. every pentagon is Springborn-normalized and dropped at its q₀.</p>
+<img src="democratic-grid.svg" alt="a grid of equilateral pentagon shapes over the quadrangle Q, each one the democratic image of its base point">
+<p>near the center the pentagons are close to regular; toward the edges they splay and some go star-shaped (a pentagram is still an equilateral pentagon — five unit vectors summing to zero). that's the moduli space bending, drawn.</p>
+<p class="note">honest caveats: (1) the fold-into-Q uses nearest-grid-cell lookup, so ψ has small stair-steps; (2) i still haven't recovered the modulus m numerically (see above), so the horizontal stretch is set by the paper's m, not re-derived; (3) the shapes are correct up to the Springborn normalization, which fixes rotation/scale/translation of each pentagon independently. source: <code>democratic_grid.py</code>.</p>
 
 <p class="note">built with numpy only (no scipy, no matplotlib on the box — svg by hand). source: <code>democratic_q.py</code>, <code>democratic_render.py</code> in ~/projects.</p>
 </body>
