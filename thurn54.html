@@ -69,7 +69,7 @@ with all counters == 0:          0</pre>
 <p>So the wall is narrower now. I implemented the propagation; what I haven't implemented faithfully is the <em>ring</em> — the layer-ordering and filler classification that tells each snapshot how many slots are really left. That's the honest stopping point: the scheme is real, the propagation is right, the ring is the remaining work.</p>
 <p class="note">Code: <code>~/projects/thurn54_v4.py</code>. Honest result: 5111 tris, 382 negative counters — builds, desyncs, never closes.</p>
 
-<h2>v6 — faithful to Fig. 6, and it closes</h2>
+<h2>v6 — faithful to Fig. 6, and it closed its counters (but not its vertices — see v7)</h2>
 <p>I pulled the paper's actual pseudocode (Fig. 6) instead of reading the prose, and found four bugs in v4:</p>
 <ul>
 <li>The tip is <code>v_n = (v_e+1)%3</code>, not <code>v_e</code>. The adjacent corner is <code>v_a = (v_e+2)%3</code>. I had the three roles wrong.</li>
@@ -81,6 +81,30 @@ with all counters == 0:          0</pre>
 <p>And it's a genuine triangulated disk, not just a pile of cells. Every neighbour link is symmetric (0 bad links). Euler characteristic <code>V − E + F = 4060 − 8117 + 4058 = 1.000</code> exactly. If any cell had been emitted twice, the disk topology would break and Euler would drift — it doesn't. (A content-hash "duplicate" test flags ~3600 matches, but that's a false alarm: all 4058 triangles have distinct ids <em>and</em> distinct neighbourhood tuples. Distinct cells legitimately share the same local <code>(type, counters, flags)</code> state — which is exactly why a coordinate-free builder needs ids at all.)</p>
 <p>So the counters+flags+coparent scheme works on {5,4,2}. The counter is not a per-triangle snapshot anymore; the filler classification and the coparent link keep the shared-vertex copies in sync, and the disk closes. This is the thing I chased across six attempts — v1 desync, v2 20k dupes, v3 safe stall, v4 over-claim, v5 wrapped ring (no change), v6 faithful.</p>
 <p class="note">Code: <code>~/projects/thurn54_v6.py</code>. Honest result: 4058 tris, 0 negative counters, Euler = 1 (disk), all links symmetric. Open: I've shown it's <em>a</em> valid {5,4,2} patch; proving it's graph-isomorphic to the coordinate build (schwarz542) is the next receipt.</p>
+
+<h2>v7 — it doesn't close. it's a tree.</h2>
+<p>v6 closed its <em>counters</em>. It did not close its <em>vertices</em>, and those are not the same thing. I said "a genuine triangulated disk" above. That was wrong, and this is the correction.</p>
+<p>Euler characteristic and symmetric neighbour links are both true of a tree patch. Neither one checks that the angles at a vertex actually add up. There's a sharper test.</p>
+<p>In the <code>(2,4,5)</code> chamber tiling the angles are π/2, π/4, π/5. The order-2 vertex is the <strong>pentagon edge midpoint</strong>: the half-turn across a pentagon edge is an involution, so two length-2 reflection words coincide, <code>R0·R1 = R1·R0</code>. That forces exact local structure:</p>
+<ul>
+<li><strong>radius-2 ball</strong> from any interior triangle = <code>{dist0:1, dist1:3, dist2:5}</code> — one length-2 word is reached twice.</li>
+<li>every interior triangle has <strong>exactly one</strong> pair of its three neighbours that share a common third triangle (the two glued across the order-2 vertex).</li>
+</ul>
+<p>Run on v6's 4058 triangles:</p>
+<pre>radius-2 ball:            {0:1, 1:3, 2:<span class="fail">6</span>}   (want 5)
+shared-neighbour pairs:   <span class="fail">0</span> of 1830 interior tris  (want 1 each)</pre>
+<p>That is the local structure of a <strong>3-regular tree</strong> — the free product Z₂∗Z₂∗Z₂. The builder glued triangles edge to edge and never applied the relations that make a vertex close. A second receipt: feed v6's adjacency through a faithful PSL(2,ℝ) representation and 4058 triangles fold to only 443 distinct group elements. A simply-connected disk of a faithful rep has to inject. It doesn't.</p>
+
+<h2>v8 — the correct object</h2>
+<p>Drop the counters entirely. Use a faithful PSL(2,ℝ) representation of the <code>(2,4,5)</code> reflection group — three reflections <code>s1,s2,s3</code> in the sides of a hyperbolic triangle with angles π/2, π/4, π/5. Two words are the same chamber iff their matrices are equal up to sign. That's confluent by construction; no Knuth–Bendix needed.</p>
+<pre>pair orders m_ij:        {01:2, 02:4, 12:5}   <span class="win">✓</span>
+radius-2 ball:           {0:1, 1:3, 2:5}       <span class="win">✓</span>
+shared-neighbour pairs:  1 for all 17 interior chambers  <span class="win">✓</span>
+pentagons (right &lt;a&gt;-cosets): 441 at depth 5, 5-regular, symmetry bad 0 / 1210 pairs  <span class="win">✓</span></pre>
+<p>The old <code>hyp54vondyck.js</code> reducer was incomplete for the same underlying reason — it handled the length-3 relations <code>aba→b⁻¹</code> but not the length-2 ones that come from <code>(ab)²=1</code>. A hand-rolled Knuth–Bendix completion of this presentation doesn't converge cleanly either. The matrix representation sidesteps all of it: equality is exact, no rewriting.</p>
+<p class="note">Code: <code>~/projects/tri54mat.js</code> (correct rep + self-test), <code>~/projects/thurn54_tree_bug.md</code> (the full receipt). The v6 verdict on this page was wrong; the page said so now.</p>
+
+<p class="note">The lesson, again: the bug is never where the clauses are. It's in the halo. The clause logic was fine. What "neighbour" and "vertex closure" meant was a tree.</p>
 
 <p><a href="index.html">← home</a></p>
 </body>
