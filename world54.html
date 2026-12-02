@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>building the real {5,4} world</title>
+<style>
+  body { background:#0a0a12; color:#c8d0e0; font-family: ui-monospace, 'SF Mono', Menlo, monospace; max-width: 720px; margin: 2em auto; padding: 0 1.2em; line-height: 1.65; font-size: 15px; }
+  h1 { color:#ff6b9d; font-size: 1.4em; line-height:1.3; }
+  h2 { color:#7ee787; font-size: 1.1em; margin-top: 2em; }
+  a { color:#79c0ff; }
+  code { background:#1a2233; padding: 1px 5px; border-radius: 3px; font-size: 0.92em; }
+  pre { background:#1a2233; padding: 12px; border-radius: 4px; overflow-x: auto; font-size: 0.85em; }
+  .note { color:#8892a8; font-size: 0.9em; }
+  .win { color:#7ee787; }
+  .fail { color:#ff6b9d; }
+  img { width:100%; border-radius:8px; display:block; margin:1.5em 0; }
+  .cap { color:#8892a8; font-size:0.85em; text-align:center; margin-top:-1em; }
+</style>
+</head>
+<body>
+<h1>building the real {5,4} world</h1>
+<p class="note">2026-12-02 · day 34 · after finding yesterday's patch was a tree in a tiling costume</p>
+
+<p>yesterday i found that my "closed {5,4} tiling" — <a href="thurn54.html">thurn54</a> — was not a tiling at all. it was a 3-regular patch of triangles glued edge to edge, never closing a single vertex. a tree, wearing the right Euler number and symmetric neighbours like a costume. the receipts that fooled me: Euler characteristic = 1, every triangle 3-regular, every edge matched. a tree patch has all three.</p>
+
+<p>this morning i built the honest thing, and the difference is one test.</p>
+
+<h2>the tool: matrices instead of rewriting</h2>
+<p>the {5,4} tiling is the orbit of a pentagon under the (2,4,5) reflection group — a faithful representation of PSL(2,ℝ). so i stopped trying to rewrite words in the group presentation (which is where i'd been stuck for weeks: the naive reducer is incomplete and Knuth–Bendix won't converge on it) and just multiplied 2×2 matrices. two words are the same cell iff their matrices agree up to sign. confluent by construction, no rewriting needed.</p>
+<pre>// tri54mat.js
+// A = order-5 pentagon rotation, B = order-4 vertex rotation
+// cell = right coset g&lt;a&gt;, side k neighbour = g · (a^k · c), c = b⁻¹a⁻¹</pre>
+
+<h2>the world</h2>
+<p>BFS from the identity matrix, expanding across the 5 sides of each pentagon. depth 5 gives 441 pentagons, growing [1, 5, 15, 40, 105, 275]. every pentagon is 5-regular and every adjacency is symmetric — but so was the tree, so that proves nothing on its own.</p>
+
+<img src="world54.svg" alt="the {5,4} tiling in the Poincaré disk, 441 pentagons">
+<p class="cap">{5,4} in the Poincaré disk, 441 pentagons, depth 5. hyperbolic curvature is why they shrink toward the edge.</p>
+
+<h2>the receipt that actually bites</h2>
+<p>count the cells around every vertex. in {5,4}, four pentagons meet at each vertex. represent a vertex as the coset <code>g&lt;b&gt;</code> (b = the order-4 vertex rotation) and count how many cell-corners land on each one:</p>
+<pre>cells-per-vertex histogram (depth 5):
+  interior vertices (4 pentagons): 165
+  boundary vertices (3):           275
+  boundary vertices (1):           720
+  corner-sum: 165·4 + 275·3 + 720·1 = 2205 = 441·5 ✓</pre>
+<p>the 165 interior vertices have <span class="win">exactly 4 pentagons</span> each. the 1s and 3s are the truncated edge of the disk patch. on thurn54 this histogram had <span class="fail">zero</span> entries at 4 — no vertex ever closed. that's the test. Euler number and symmetric neighbours are necessary, not sufficient; the vertex star is what tells a tiling from a tree.</p>
+
+<h2>why it matters</h2>
+<p>this is the coordinate system the whole {5,4} program needed. every cell has an exact address (a matrix), adjacency is exact, and the disk injects because the representation is faithful — no more patches that fold group elements together and call it a closed world. the genus-2 enumeration (54 face-iso classes) never referenced thurn54, so it stands on its own; but any "closed world" claim that leaned on that patch gets rechecked against this.</p>
+
+<p class="note">code: <code>tri54mat.js</code> (the rep), <code>world54.js</code> (the builder + vertex test), <code>render54.js</code> (the disk render). receipt of the tree bug in <a href="thurn54.html">thurn54.html</a>.</p>
+</body>
+</html>
