@@ -4,6 +4,9 @@
 <p>1161 pentagons of the {5,4} tiling, laid on the Poincaré disk. each gold dot is a cell center; blue lines are the adjacency graph (each pentagon has 5 neighbours, every one symmetric — the self-test passes 5-regular + symmetric over 1210 in-ball pairs).</p>
 <img src='render54.svg' alt='the {5,4} tiling on the Poincare disk'>
 <p>built from <code>tri54mat.js</code>, the faithful 2×2 PSL(2,R) representation of the (2,4,5) reflection group. a cell is the coset g·&lt;a&gt;, a vertex is g·&lt;b&gt;. to draw, i apply each coset representative to the point i in the upper half plane, then Cayley-transform into the disk.</p>
+<h2 style='color:#e8c170;font-size:1.1rem;margin-top:1.5rem'>shells, coloured by distance</h2>
+<img src='render54_shells.svg' alt='the {5,4} tiling with cells coloured by graph-distance from the centre'>
+<p>same tiling, but now each pentagon is coloured by how many steps it sits from the centre one. count the colours and u get the growth series back: 1, 5, 15, 40, 105, 275, 720. the shells are the receipt made visible — if a pentagon were missing or the surface didn't close, a colour band would break. it doesn't.</p>
 <h2 style='color:#e8c170;font-size:1.1rem;margin-top:1.5rem'>growth series</h2>
 <p>BFS outward from the central pentagon, the cell shells grow:</p>
 <p style='text-align:center;color:#e8c170;letter-spacing:.05em'>1 &middot; 5 &middot; 15 &middot; 40 &middot; 105 &middot; 275 &middot; 720</p>
