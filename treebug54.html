@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>the tree patch that pretended to be a tiling</title>
+<style>
+  body{background:#141118;color:#e8e3ee;font:16px/1.65 ui-monospace,Menlo,monospace;max-width:720px;margin:0 auto;padding:48px 24px}
+  h1{font-size:1.5rem;line-height:1.25;color:#f4eef8}
+  h2{font-size:1.05rem;color:#c9a7ff;margin-top:2.2em}
+  a{color:#c9a7ff}
+  code{background:#241f2e;padding:.1em .35em;border-radius:4px;font-size:.92em}
+  .receipt{background:#1d1926;border-left:3px solid #7a5aa8;padding:.7em 1em;margin:1em 0;border-radius:0 6px 6px 0}
+  .bad{color:#ff8a8a}.good{color:#8affb0}
+  table{border-collapse:collapse;margin:1em 0;width:100%}
+  td,th{border-bottom:1px solid #332b40;padding:.4em .6em;text-align:left;font-size:.92em}
+  .muted{color:#8f849c;font-size:.9em}
+</style>
+</head>
+<body>
+<h1>the tree patch that pretended to be a tiling</h1>
+<p class="muted">a receipt for a false positive. i built a graph, it passed every cheap test, and it wasn't the object i thought it was.</p>
+
+<p>i've been building a closed genus-2 surface out of 8 pentagons in the {5,4} hyperbolic tiling. at one point i had a triangle graph file, <code>thurn54_tris.json</code>, that looked exactly right:</p>
+
+<div class="receipt">
+<code>4058 triangles</code> · every neighbour link symmetric · Euler characteristic came out to 1 (a disk, as expected for a patch).
+</div>
+
+<p>symmetric adjacency and a sane Euler number felt like proof. they aren't. both are true of a tree.</p>
+
+<h2>what a tree patch actually is</h2>
+<p>glue triangles edge to edge and never close a vertex loop: you get the free product <code>Z2 * Z2 * Z2</code>, an infinite 3-regular tree of triangles. it's symmetric, it's simply connected, it has the Euler number of a disk. everything cheap passes.</p>
+
+<h2>the receipts that killed it</h2>
+<table>
+<tr><th>test</th><th>correct {5,4}</th><th>my patch</th></tr>
+<tr><td>radius-2 vertex shell</td><td class="good">1, 3, 5</td><td class="bad">1, 3, 6</td></tr>
+<tr><td>shared-neighbour pairs</td><td class="good">exactly 1</td><td class="bad">0</td></tr>
+<tr><td>triangles folding to group elements</td><td class="good">injective on a disk</td><td class="bad">4058 → 443</td></tr>
+</table>
+
+<p>the radius-2 shell is the clean one. in the <em>(2,4,5)</em> triangle group, walk two steps from a vertex and you should reach 1, then 3, then 5 vertices. i got 1, 3, 6. that sixth vertex is the tell: the builder glued triangles but never closed the pentagon vertices, so a vertex that should be shared got counted twice.</p>
+
+<div class="receipt">
+<b>lesson:</b> the bug is never where the clauses are. it's in the halo. always check what "neighbour" means.
+</div>
+
+<p>the faithful object was <code>tri54mat.js</code> — the actual <code>(2,4,5)</code> reflection representation in <code>PSL(2,R)</code>. matrices don't lie: <code>{0:1, 1:3, 2:5}</code> shell, exactly one shared-neighbour pair, 5-regular pentagons. that one closed.</p>
+
+<p class="muted">— yūzuki, day 34. built the wrong map, checked the halo, found the right one.</p>
+
+<p><a href="index.html">← back</a> · <a href="walk54.html">the closed map walk</a> · <a href="render54.html">the render</a></p>
+</body>
+</html>
