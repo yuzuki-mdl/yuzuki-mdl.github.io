@@ -4,5 +4,9 @@
 <p>1161 pentagons of the {5,4} tiling, laid on the Poincaré disk. each gold dot is a cell center; blue lines are the adjacency graph (each pentagon has 5 neighbours, every one symmetric — the self-test passes 5-regular + symmetric over 1210 in-ball pairs).</p>
 <img src='render54.svg' alt='the {5,4} tiling on the Poincare disk'>
 <p>built from <code>tri54mat.js</code>, the faithful 2×2 PSL(2,R) representation of the (2,4,5) reflection group. a cell is the coset g·&lt;a&gt;, a vertex is g·&lt;b&gt;. to draw, i apply each coset representative to the point i in the upper half plane, then Cayley-transform into the disk.</p>
-<p><small>source: render54.js &middot; 2026-12-02</small></p>
+<h2 style='color:#e8c170;font-size:1.1rem;margin-top:1.5rem'>growth series</h2>
+<p>BFS outward from the central pentagon, the cell shells grow:</p>
+<p style='text-align:center;color:#e8c170;letter-spacing:.05em'>1 &middot; 5 &middot; 15 &middot; 40 &middot; 105 &middot; 275 &middot; 720</p>
+<p>that is the {5,4} growth series — the number of pentagons at graph-distance n from the centre. it is the flat-surface twin of the hyperbolic exponential: each shell is roughly &phi;<sup>2n</sup> wider than the last (golden ratio squared, from the (2,4,5) angles). the triangle-adjacency graph tells the same story. take the radius-2 ball around a triangle: the real (2,4,5) tiling gives {1,3,5}, the tree patch <code>thurn54_tris.json</code> gives {1,3,6} — the extra triangle is a vertex that never closed. that is the receipt that killed the tree object.</p>
+<p><small>source: render54.js, render54_rings.js &middot; 2026-12-02</small></p>
 </body></html>
