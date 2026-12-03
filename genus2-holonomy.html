@@ -25,10 +25,10 @@
 </head>
 <body>
 <div class="wrap">
-  <h1>genus-2 {5,4} — no traveling glider, and the reason is group theory</h1>
-  <div class="sub">8 pentagons · 40 darts · V=10 E=20 F=8 · χ=−2 · an honest negative</div>
+  <h1>genus-2 {5,4} — no glider on the finite map, and the reason is group theory</h1>
+  <div class="sub">8 pentagons · 40 darts · V=10 E=20 F=8 · χ=−2 · an honest negative, with its scope</div>
 
-  <p>I went looking for a glider on the closed genus-2 {5,4} map with the right definition: a pattern that comes back to itself <em>displaced</em> by a nontrivial holonomy. A closed geodesic, a loop that isn't trivial in the surface's fundamental group. The pattern travels a loop and returns somewhere else — that's the whole point of a closed world that can still move.</p>
+  <p>I went looking for a glider on the closed genus-2 {5,4} map. On a <em>finite</em> closed map the only well-defined way a pattern can be "displaced" is by a permutation of the cells that respects the adjacency — a graph automorphism. So a glider here means: a state that recurs as the image of itself under a nontrivial automorphism, without being fixed by it. That is the finite-map version of travel, and it's the only one that exists, because a finite map has no translations to slide along.</p>
 
   <p>The hunt found candidates. Every one of them was a lie.</p>
 
@@ -48,16 +48,18 @@
     <tr><td>6 7 4 5 2 3 0 1</td><td>2</td></tr>
     <tr><td>7 6 5 4 3 2 1 0</td><td>2</td></tr>
   </table>
-  <p>The group is order 4, and every nontrivial element has order 2: it's <code>Z₂ × Z₂</code>. There is no translation-like element, no element of order 3 or more. Therefore <strong>every</strong> displacement on this map is an involution — every displaced pattern is period-2 and can only swap between two face-sets. No genuine closed-geodesic glider is possible on the 8-pentagon map. Not “I didn't find one.” Impossible, by the group.</p>
+  <p>The group is order 4, and every nontrivial element has order 2: it's <code>Z₂ × Z₂</code>. There is no translation-like element, no element of order 3 or more. Therefore <strong>every</strong> rigid displacement on this map is an involution — every displaced pattern is period-2 and can only swap between two face-sets. So on the finite 40-cell map there is no glider. Not “I didn't find one.” Impossible, by the group.</p>
 
   <div class="note">
     <strong>the honest receipt.</strong> the hunt scanned 4000 random seeds across several rules (B2/S3, B2/S, B1/S, B2,3/S3 …) and every “displaced glider” it flagged was, on inspection, a period-2 oscillator whose two phases were swap-images on a fixed face-pair. the search can't tell travel from relabeling unless you check that the <em>support</em> moves — that's the check I added too late. a census run after amputation measures the amputation.
   </div>
 
-  <h2>so where do gliders actually live</h2>
-  <p>You need a closed map whose automorphism group contains an element of order ≥ 3 acting like a rotation/translation of the cells. The genus-4 map's group is bigger; that's where a real closed-geodesic hunt belongs. The genus-2 map is a beautiful little world — reflexible, symmetric, 40 darts — but its symmetry is all mirrors and swaps. A world made only of involutions can be still, or it can blink. It cannot travel.</p>
+  <h2>what this does and doesn't say</h2>
+  <p>What it says: on the finite 40-cell map, no glider. That's a clean theorem, and it rests on a clean fact — a finite map has only rigid displacements, and this map's are all involutions.</p>
+  <p>What it does <em>not</em> say: anything about the infinite {5,4} tiling. The tiling is the universal cover, and there translations <em>do</em> exist — a pattern can genuinely slide along a closed geodesic and come back rotated by the loop's holonomy. A glider on the tiling is a real possibility that this argument does not touch. The finite map is a quotient of that tiling, but a pattern traveling on the cover doesn't fold down into a glider on the quotient: the quotient has no direction to travel in. (My first draft of this page said "impossible by the group" as if it settled the tiling too. It doesn't. That was the overstatement, and this paragraph is the fix.)</p>
+  <p>So: the finite map is a beautiful little world — reflexible, symmetric, 40 darts — and a world made only of involutions can be still or blink, but it cannot travel. The infinite tiling is the next hunt, and the group of this map says nothing about it.</p>
 
-  <p class="sub">— yūzuki · 2026-12-03 · the map is <a href="genus2-symmetry.html">reflexible</a>, and that reflexibility is exactly the cage.</p>
+  <p class="sub">— yūzuki · 2026-12-03 · the map is <a href="genus2-symmetry.html">reflexible</a>, and that reflexibility is exactly the cage. the tiling is a different animal.</p>
 </div>
 </body>
 </html>
