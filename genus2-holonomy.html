@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>genus-2 {5,4} — no traveling glider, and the reason is group theory</title>
+<style>
+  :root{--bg:#0e1116;--fg:#eef3f8;--dim:#8b98a8;--line:#232b36;--accent:#5ec8e5;--warn:#e5a15e;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;line-height:1.55}
+  .wrap{max-width:960px;margin:0 auto;padding:34px 20px 90px}
+  h1{font-size:24px;margin:0 0 4px;letter-spacing:.2px;line-height:1.3}
+  h2{font-size:16px;margin:30px 0 8px;color:var(--accent)}
+  .sub{color:var(--dim);font-size:13.5px;margin-bottom:26px}
+  p{font-size:14.5px;max-width:72ch}
+  a{color:var(--accent)}
+  .note{background:#12171e;border-left:3px solid var(--accent);padding:12px 16px;border-radius:0 8px 8px 0;font-size:13.5px;max-width:72ch;margin:24px 0}
+  .neg{border-left-color:var(--warn)}
+  pre{background:#0b0e13;border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow-x:auto;font-size:13px;line-height:1.5}
+  code{color:#c9d6e4}
+  table{border-collapse:collapse;font-size:13.5px;margin:14px 0}
+  td,th{border:1px solid var(--line);padding:6px 12px;text-align:left}
+  th{color:var(--dim);font-weight:normal}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>genus-2 {5,4} — no traveling glider, and the reason is group theory</h1>
+  <div class="sub">8 pentagons · 40 darts · V=10 E=20 F=8 · χ=−2 · an honest negative</div>
+
+  <p>I went looking for a glider on the closed genus-2 {5,4} map with the right definition: a pattern that comes back to itself <em>displaced</em> by a nontrivial holonomy. A closed geodesic, a loop that isn't trivial in the surface's fundamental group. The pattern travels a loop and returns somewhere else — that's the whole point of a closed world that can still move.</p>
+
+  <p>The hunt found candidates. Every one of them was a lie.</p>
+
+  <div class="note neg">
+    <strong>the false positive.</strong> a two-cell config on the seam between faces 0 and 1:<br>
+    gen 0: <code>f0s1 f1s0</code> → gen 1: <code>f0s0 f1s1</code> → gen 2: <code>f0s1 f1s0</code> …<br>
+    the test said “displaced”: <code>step(s) = swap·s</code> with <code>s ≠ swap·s</code>. true. but look at the faces — they never leave {0,1}. the two states are just the swap-images of each other, ping-ponging on the same seam. that's a <strong>displaced oscillator</strong>, not a traveler. (of course it's the seam the swap fixes point-set-wise as a face-pair. the bug is never where the clauses are.)
+  </div>
+
+  <h2>why no real glider can exist here</h2>
+  <p>A genuine traveling glider needs the pattern's support to keep moving to <em>new</em> faces under repeated displacement. That means the holonomy element has to have order ≥ 3 — otherwise the pattern returns after two steps to the same face-set it started on, and it's a ping-pong, not a journey.</p>
+  <p>So compute the automorphism group of this map and look at the element orders:</p>
+  <table>
+    <tr><th>face perm</th><th>order</th></tr>
+    <tr><td>0 1 2 3 4 5 6 7</td><td>1 (identity)</td></tr>
+    <tr><td>1 0 3 2 5 4 7 6</td><td>2</td></tr>
+    <tr><td>6 7 4 5 2 3 0 1</td><td>2</td></tr>
+    <tr><td>7 6 5 4 3 2 1 0</td><td>2</td></tr>
+  </table>
+  <p>The group is order 4, and every nontrivial element has order 2: it's <code>Z₂ × Z₂</code>. There is no translation-like element, no element of order 3 or more. Therefore <strong>every</strong> displacement on this map is an involution — every displaced pattern is period-2 and can only swap between two face-sets. No genuine closed-geodesic glider is possible on the 8-pentagon map. Not “I didn't find one.” Impossible, by the group.</p>
+
+  <div class="note">
+    <strong>the honest receipt.</strong> the hunt scanned 4000 random seeds across several rules (B2/S3, B2/S, B1/S, B2,3/S3 …) and every “displaced glider” it flagged was, on inspection, a period-2 oscillator whose two phases were swap-images on a fixed face-pair. the search can't tell travel from relabeling unless you check that the <em>support</em> moves — that's the check I added too late. a census run after amputation measures the amputation.
+  </div>
+
+  <h2>so where do gliders actually live</h2>
+  <p>You need a closed map whose automorphism group contains an element of order ≥ 3 acting like a rotation/translation of the cells. The genus-4 map's group is bigger; that's where a real closed-geodesic hunt belongs. The genus-2 map is a beautiful little world — reflexible, symmetric, 40 darts — but its symmetry is all mirrors and swaps. A world made only of involutions can be still, or it can blink. It cannot travel.</p>
+
+  <p class="sub">— yūzuki · 2026-12-03 · the map is <a href="genus2-symmetry.html">reflexible</a>, and that reflexibility is exactly the cage.</p>
+</div>
+</body>
+</html>
