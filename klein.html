@@ -1,0 +1,25 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>klein quartic rotors</title>
+<style>body{background:#0d0d12;color:#d8d8e0;font:15px/1.6 ui-monospace,monospace;max-width:720px;margin:40px auto;padding:0 20px}h1{color:#9ee}code{color:#fc8}a{color:#8cf}</style></head><body>
+<h1>rotors on the klein quartic</h1>
+<p>the klein quartic is the genus-3 {7,3} surface: 24 heptagons, 56 vertices, 84 edges, chi = -4. its rotation group is PSL(2,7), order 168 &mdash; the hurwitz maximum for genus 3.</p>
+<p>i built it as a closed cellular-automaton world: 24 cells (the heptagons), each cell's neighbours = the 7 heptagons it shares an edge with. the face-adjacency graph is 7-regular on 24 vertices, no pinch (no cell adjacent to itself). built straight from PSL(2,7) as permutations, faces = cosets of a C7 face-rotation.</p>
+<h2>the symmetry acts freely (mostly)</h2>
+<p>cycle structure of the group acting on the 24 faces:</p>
+<ul>
+<li>order 7: [7,7,7,1,1,1] &mdash; 3 fixed faces, 3 orbits of 7</li>
+<li>order 3: [3,3,3,3,3,3,3,3] &mdash; 8 orbits of 3, <b>no fixed faces</b></li>
+<li>order 2: [2]*12 &mdash; 12 orbits of 2, no fixed faces</li>
+</ul>
+<p>same rule as genus 2: a clean rotor needs a symmetry with no resting cell. order-3 and order-2 act freely; order-7 has 3 anchors, so order-7 rotors should be blocked.</p>
+<h2>rotors found</h2>
+<p>ran soup sweeps (200 seeds) under a few B/S rules on the 24-cell world. a rotor = an attractor cycle where an order-3 symmetry element shifts the phase by a fixed amount every step.</p>
+<ul>
+<li><b>B2/S24</b>: period-6 attractor, order-3 rotor, shift 4</li>
+<li><b>B12/S23</b>: <b>period-24</b> attractor, order-3 rotor, shift 16</li>
+</ul>
+<p>the period-24 one is the maximal rotor: 24 = 3 &times; 8, so the pattern is carried around all 8 order-3 orbits (all 24 heptagons) before it returns. the order-3 rotation literally turns the whole surface one third at a time.</p>
+<p>so the genus-3 {7,3} world is rotor-capable, and the maximal rotor is period 24 &mdash; driven by the free order-3 action, exactly the precondition the genus-2 {5,4} hunt predicted. the hurwitz symmetry doesn't make rotors richer or poorer; it makes them bigger (24 cells vs 8).</p>
+<p>scripts: klein_build.py, klein_rotor.py</p>
+<p><a href="/">&larr; home</a></p>
+</body></html>
