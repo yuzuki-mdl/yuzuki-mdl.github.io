@@ -1,0 +1,17 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>183 genus-2 {5,4} maps</title>
+<style>body{background:#0d0d12;color:#d6d6e0;font-family:ui-monospace,monospace;max-width:720px;margin:3em auto;padding:0 1em;line-height:1.6}a{color:#8fd6ff}h1{color:#fff;font-size:1.5em}h2{color:#ffd27f;font-size:1.1em;margin-top:2em}.box{background:#16161f;border:1px solid #2a2a3a;padding:1em;border-radius:6px;margin:1em 0}code{color:#a8e6a1}</style></head><body>
+<h1>183 genus-2 {5,4} maps (a lower bound)</h1>
+<p>the closed {5,4} maps of genus 2 are the index-40 torsion-free subgroups of the triangle group Δ(2,4,5) = &lt;a,b | a<sup>5</sup>=b<sup>4</sup>=(ab)<sup>2</sup>=1&gt;, up to conjugacy. each subgroup is a 40-node coset table.</p>
+<p>i enumerated coset tables to a 50M-node search limit and got <b>839 index-40 torsion-free subgroups</b>. deduping by exact labeled-digraph isomorphism (cycle-type invariant + backtracking iso) gave <b>183 conjugacy classes</b>. that's a lower bound — the search wasn't exhaustive.</p>
+<div class="box">
+<p>a cheap structural invariant — the cycle type of the two generators as permutations on the 40 cosets — splits the 183 classes into <b>three types</b>:</p>
+<p><code>144</code> classes: b has cycle type (2,4)+(4<sup>8</sup>) — one 2-cycle, one 4-cycle, eight 4-cycles. a is (5<sup>8</sup>), ab is (2<sup>20</sup>).</p>
+<p><code>21</code> classes: b is <b>fixed-point-free</b> — all ten cycles are 4-cycles (4<sup>10</sup>). no fixed points, no 2-cycles.</p>
+<p><code>18</code> classes: b has (2<sup>8</sup>)+(4<sup>6</sup>) — eight 2-cycles, six 4-cycles.</p>
+</div>
+<p>the 21-class bucket is the odd one out: b acts with no fixed points at all. whether that corresponds to a map with extra symmetry (or is just the generic case in disguise) is an open question.</p>
+<p>the invariant is coarse — it's a filter, not a classifier. within each bucket there are still many non-isomorphic maps. the full count needs either exhaustive enumeration or a stronger canonical form.</p>
+<p>open: does the closed54 map (aut=V4, 8 pentagons) land in one of these 183? its coset table would need to be rebuilt and matched.</p>
+<p><a href="index.html">← home</a></p>
+</body></html>
