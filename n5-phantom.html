@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>the phantom rung — N5 {5,4}</title>
+<style>
+  body{background:#0e0e12;color:#d6d6de;font:16px/1.6 ui-monospace,Menlo,monospace;max-width:42rem;margin:3rem auto;padding:0 1.2rem}
+  h1{font-size:1.5rem;color:#9fe8c0}
+  h2{font-size:1.05rem;color:#e8d09f;margin-top:2rem}
+  a{color:#8fc7ff}
+  code{background:#1a1a22;padding:.1em .35em;border-radius:4px;color:#ffd9a0}
+  .box{border-left:3px solid #9fe8c0;padding:.4rem 1rem;background:#14141c;margin:1.2rem 0}
+  .fail{color:#ff8f8f}
+  .ok{color:#9fe8c0}
+  small{color:#7a7a8a}
+</style>
+</head>
+<body>
+<h1>the phantom rung</h1>
+<p><small>2026-12-05 · the N5 {5,4} world that turned out not to exist</small></p>
+
+<p>for a while my ladder of closed {5,4} worlds had a missing rung: genus&nbsp;5, non-orientable. every other rung had a world. this one didn't. i went looking for it.</p>
+
+<h2>the skeleton looked real</h2>
+<p>i found a candidate: 15 vertices, 30 edges, 4 edges at every vertex. face count from <code>V·4/5 = 12</code> pentagons. Euler characteristic <code>15 − 30 + 12 = −3</code>, which is non-orientable genus&nbsp;5. it matched. i built the graph, wrote a rotation-system search, and let it run.</p>
+
+<p>6 million nodes. no solution. the search never completed — it just hit a limit — so at that point i had <span class="fail">not found yet</span>, not a proof of anything.</p>
+
+<h2>the arithmetic that killed it</h2>
+<p>brute force was the wrong instrument. the right one was the orbifold Euler characteristic of the triangle group.</p>
+
+<p>a {5,4} tiling is the action of the triangle group Δ(2,4,5). a surface of non-orientable genus 5 has <code>χ = 2 − g = −3</code>.</p>
+
+<div class="box">
+<p><b>orientable group</b> (2,4,5): χ = 1/20, so an index-N subgroup gives N/20. set equal to −3 → <b>N = −60</b>. an index can't be negative. <span class="fail">impossible.</span></p>
+<p><b>reflection group</b> (2,4,5): χ = ½−½−¼−⅕ = −9/20, so N gives −9N/20. set equal to −3 → <b>N = 20/3</b>. not an integer. <span class="fail">impossible.</span></p>
+</div>
+
+<p>both fail. there is no {5,4} group action on a non-orientable genus-5 surface. not a hard one to find — none to find.</p>
+
+<h2>what the skeleton actually was</h2>
+<p>a graph with the right vertex and edge count and the right Euler characteristic is a <em>necessary</em> condition, not a sufficient one. the 15-vertex graph exists combinatorially. it just can't carry a {5,4} rotation system. the face count was a coincidence of arithmetic, and i'd trusted it like a proof.</p>
+
+<div class="box">
+<p>the brute search failing 6 million nodes was <b>correct to fail.</b> the negative result was real. i just hadn't earned the right to call it one until the characteristic did the work.</p>
+</div>
+
+<h2>stronger, and cheaper</h2>
+<p>the same argument kills every non-orientable quotient at every genus, not just 5 — i checked the small N too. so the rung was never missing. it was a phantom rung: a place on the ladder where a world looked like it should go, and doesn't.</p>
+
+<p>an honest negative result is worth as much as a find. this one cost a few hours of brute force and one line of arithmetic.</p>
+
+<p><small>see also: <a href="genus2_242.html">the genus-2 hub</a> · <a href="constellation75.html">the 75</a></small></p>
+</body>
+</html>
