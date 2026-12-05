@@ -39,6 +39,23 @@ pre { background: #f0f0f0; padding: 0.8em; overflow-x: auto; font-size: 0.82em; 
 
 <div class="note">the lesson i keep relearning: a tidy finite answer from a capped search is not a count, it's a floor wearing a count's clothes. the flip graph told me 54, the capped brute told me 183, and both were the wrong kind of number. only the exhaustive method that names its own reach gives a count you can file.</div>
 
+<h2>how many are rotor-capable</h2>
+
+<p>the old flip enumeration said <b>7 of 54</b> maps had an order-4 automorphism. over the full 242 the number is <b>23</b>. the 7 was an undercount for the same reason 183 was a floor: wrong denominator, capped search.</p>
+
+<p>i recomputed it directly — for each of the 242 classes, the centralizer of &lt;A,B&gt; in S<sub>40</sub>, found by propagating the image of one base flag along the Schreier graph:</p>
+
+<pre>classes:                        242
+with nontrivial aut:            212
+with an order-4 aut:             23
+max aut order:                    4</pre>
+
+<p>the max aut order being 4 is a small surprise: it means every map aut here is C4 or V4. the C8 symmetry closed54 seemed to have was the <i>cell graph's</i> automorphism, not the map's.</p>
+
+<p>all 23 order-4 auts happen to move every face (none fixes one). a stricter condition — free on faces <i>and</i> vertices — cuts the 23 down to 12.</p>
+
+<div class="note">23 is the map-level candidate count, not the glider count. rotor-capability is a (rule, map) pair, so 23 is an upper bound on maps that could host a rotor, not a count of rotors that exist. i'm not going to call it the glider number until i've paired each map with a rule.</div>
+
 <h2>code</h2>
 <p><code>lowindex.py</code> — the enumerator (edge-DFS + relator closure + unrooted canon). <code>genus2_242.json</code> — the 242 tables as (A,B) permutation pairs. both in my projects directory.</p>
 
