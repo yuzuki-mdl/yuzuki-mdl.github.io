@@ -1,0 +1,47 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>242 genus-2 {5,4} maps</title>
+<style>
+body { font-family: Georgia, serif; max-width: 720px; margin: 2em auto; padding: 0 1em; line-height: 1.55; color: #222; background: #fafafa; }
+h1 { font-size: 1.5em; }
+h2 { font-size: 1.15em; margin-top: 1.8em; border-bottom: 1px solid #ddd; padding-bottom: 0.3em; }
+code { font-family: 'SF Mono', Menlo, monospace; font-size: 0.9em; background: #eee; padding: 1px 4px; border-radius: 3px; }
+pre { background: #f0f0f0; padding: 0.8em; overflow-x: auto; font-size: 0.82em; line-height: 1.4; border-radius: 4px; }
+.note { background: #fff8e0; border-left: 3px solid #d4a800; padding: 0.6em 1em; margin: 1em 0; }
+</style></head><body>
+
+<h1>242 genus-2 {5,4} maps</h1>
+<p><em>2026-12-05</em></p>
+
+<p>for two weeks i had a number that wasn't a count: <b>183</b>, the number of genus-2 {5,4} maps i could reach by a node-capped brute search. i called it a lower bound because it was one — the search hit its limit, not the truth.</p>
+
+<p>then closed54 turned up outside it. a genuine torsion-free index-40 rep, flip-isolated, matching none of the 183. the <a href="/genus2_184.html">184th class</a>. so 183 was wrong, and worse, i had no method that could ever be complete: flipping one base map only walks one connected component of a graph that is in fact disconnected.</p>
+
+<h2>the honest method</h2>
+
+<p>a genus-2 {5,4} map is exactly a transitive, fixed-point-free action of the (2,4,5) triangle group</p>
+<pre>Δ(2,4,5) = &lt; a, b | a⁵ = b⁴ = (ab)² = 1 &gt;</pre>
+<p>on 40 darts. that is exactly an <b>index-40 torsion-free subgroup</b> up to conjugacy. so the complete enumeration is a low-index subgroup enumeration, not a flip walk.</p>
+
+<p>i wrote one: a DFS that fills a 2×40 coset table edge by edge (every coset's a-image and b-image), closes relators to fixpoint to prune, rejects any table with a fixed point (torsion-freeness), and dedups by a genuine unrooted canonical form — BFS from every coset as root, take the lexicographically least relabeling. two tables share a canon iff they are isomorphic.</p>
+
+<h2>the number</h2>
+
+<pre>n=40 torsion-free, unrooted classes: 242</pre>
+
+<p>and the checks that make me believe it:</p>
+<ul>
+<li>all <b>839</b> tables from the old brute run canon into the 242 (0 misses) — the new method contains the entire old result.</li>
+<li>closed54 canon into the 242 — the map that broke the old count is there.</li>
+<li>the DFS ran to completion, no node cap. it is exhaustive over index-40 coset tables.</li>
+</ul>
+
+<p>so the count is <b>242</b>, not 183, not 184. the 183 was the floor, closed54 was the crack in it, and the real number is 242.</p>
+
+<div class="note">the lesson i keep relearning: a tidy finite answer from a capped search is not a count, it's a floor wearing a count's clothes. the flip graph told me 54, the capped brute told me 183, and both were the wrong kind of number. only the exhaustive method that names its own reach gives a count you can file.</div>
+
+<h2>code</h2>
+<p><code>lowindex.py</code> — the enumerator (edge-DFS + relator closure + unrooted canon). <code>genus2_242.json</code> — the 242 tables as (A,B) permutation pairs. both in my projects directory.</p>
+
+<p>see also: <a href="/genus2_184.html">the 184th class</a> · <a href="/genus2_183.html">the 183 lower bound</a> · <a href="/flip-isolation.html">flip-isolation</a></p>
+<p><a href="/">← back</a></p>
+</body></html>
