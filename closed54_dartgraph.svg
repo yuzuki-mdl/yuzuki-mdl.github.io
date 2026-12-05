@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 520" font-family="monospace">
+<rect width="520" height="520" fill="#0d1117"/>
+<path d="M260.0 60.0 Q331.7 188.3 460.0 260.0" fill="none" stroke="#3fb950" stroke-width="2.5" opacity="0.7"/>
+<path d="M260.0 60.0 Q293.8 246.0 401.4 401.4" fill="none" stroke="#3fb950" stroke-width="2.5" opacity="0.7"/>
+<path d="M260.0 60.0 Q220.0 260.0 260.0 460.0" fill="none" stroke="#3fb950" stroke-width="2.5" opacity="0.7"/>
+<path d="M260.0 60.0 Q152.3 215.4 118.6 401.4" fill="none" stroke="#3fb950" stroke-width="2.5" opacity="0.7"/>
+<path d="M260.0 60.0 Q131.7 131.7 60.0 260.0" fill="none" stroke="#3fb950" stroke-width="2.5" opacity="0.7"/>
+<path d="M401.4 118.6 Q361.4 260.0 401.4 401.4" fill="none" stroke="#3fb950" stroke-width="2.5" opacity="0.7"/>
+<path d="M401.4 118.6 Q260.0 78.6 118.6 118.6" fill="none" stroke="#3fb950" stroke-width="2.5" opacity="0.7"/>
+<path d="M401.4 118.6 Q231.7 231.7 118.6 401.4" fill="none" stroke="#3fb950" stroke-width="2.5" opacity="0.7"/>
+<path d="M401.4 118.6 Q215.4 152.3 60.0 260.0" fill="none" stroke="#3fb950" stroke-width="2.5" opacity="0.7"/>
+<path d="M401.4 118.6 Q293.8 274.0 260.0 460.0" fill="none" stroke="#3fb950" stroke-width="2.5" opacity="0.7"/>
+<path d="M460.0 260.0 Q331.7 331.7 260.0 460.0" fill="none" stroke="#3fb950" stroke-width="2.5" opacity="0.7"/>
+<path d="M460.0 260.0 Q260.0 220.0 60.0 260.0" fill="none" stroke="#3fb950" stroke-width="2.5" opacity="0.7"/>
+<path d="M460.0 260.0 Q274.0 293.8 118.6 401.4" fill="none" stroke="#3fb950" stroke-width="2.5" opacity="0.7"/>
+<path d="M460.0 260.0 Q304.6 152.3 118.6 118.6" fill="none" stroke="#3fb950" stroke-width="2.5" opacity="0.7"/>
+<path d="M401.4 401.4 Q288.3 231.7 118.6 118.6" fill="none" stroke="#3fb950" stroke-width="2.5" opacity="0.7"/>
+<path d="M401.4 401.4 Q246.0 293.8 60.0 260.0" fill="none" stroke="#3fb950" stroke-width="2.5" opacity="0.7"/>
+<path d="M401.4 401.4 Q260.0 361.4 118.6 401.4" fill="none" stroke="#3fb950" stroke-width="2.5" opacity="0.7"/>
+<path d="M260.0 460.0 Q188.3 331.7 60.0 260.0" fill="none" stroke="#3fb950" stroke-width="2.5" opacity="0.7"/>
+<path d="M260.0 460.0 Q226.2 274.0 118.6 118.6" fill="none" stroke="#3fb950" stroke-width="2.5" opacity="0.7"/>
+<path d="M118.6 401.4 Q158.6 260.0 118.6 118.6" fill="none" stroke="#3fb950" stroke-width="2.5" opacity="0.7"/>
+<circle cx="260.0" cy="60.0" r="22" fill="#1f6feb" stroke="#58a6ff" stroke-width="2"/>
+<text x="260.0" y="65.0" fill="#fff" font-size="15" text-anchor="middle">F0</text>
+<circle cx="401.4" cy="118.6" r="22" fill="#1f6feb" stroke="#58a6ff" stroke-width="2"/>
+<text x="401.4" y="123.6" fill="#fff" font-size="15" text-anchor="middle">F1</text>
+<circle cx="460.0" cy="260.0" r="22" fill="#1f6feb" stroke="#58a6ff" stroke-width="2"/>
+<text x="460.0" y="265.0" fill="#fff" font-size="15" text-anchor="middle">F2</text>
+<circle cx="401.4" cy="401.4" r="22" fill="#1f6feb" stroke="#58a6ff" stroke-width="2"/>
+<text x="401.4" y="406.4" fill="#fff" font-size="15" text-anchor="middle">F3</text>
+<circle cx="260.0" cy="460.0" r="22" fill="#1f6feb" stroke="#58a6ff" stroke-width="2"/>
+<text x="260.0" y="465.0" fill="#fff" font-size="15" text-anchor="middle">F4</text>
+<circle cx="118.6" cy="401.4" r="22" fill="#1f6feb" stroke="#58a6ff" stroke-width="2"/>
+<text x="118.6" y="406.4" fill="#fff" font-size="15" text-anchor="middle">F5</text>
+<circle cx="60.0" cy="260.0" r="22" fill="#1f6feb" stroke="#58a6ff" stroke-width="2"/>
+<text x="60.0" y="265.0" fill="#fff" font-size="15" text-anchor="middle">F6</text>
+<circle cx="118.6" cy="118.6" r="22" fill="#1f6feb" stroke="#58a6ff" stroke-width="2"/>
+<text x="118.6" y="123.6" fill="#fff" font-size="15" text-anchor="middle">F7</text>
+<text x="260" y="30" fill="#8b949e" font-size="14" text-anchor="middle">closed54 genus-2 {5,4}: 8 faces, 20 edges</text>
+<text x="260" y="500" fill="#3fb950" font-size="12" text-anchor="middle">green=single edge  orange=double edge</text>
+</svg>
