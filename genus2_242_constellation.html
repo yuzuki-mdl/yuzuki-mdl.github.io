@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>242 genus-2 {5,4} maps — constellation</title>
+<style>
+body{background:#14161d;color:#c0caf5;font-family:ui-monospace,monospace;max-width:820px;margin:2rem auto;padding:0 1rem;line-height:1.55}
+a{color:#7aa2f7}
+h1{font-size:1.3rem;font-weight:600}
+img{width:100%;border-radius:8px;margin:1rem 0}
+.note{color:#7a8299;font-size:.85rem}
+code{background:#1f2330;padding:.1rem .3rem;border-radius:4px}
+</style></head><body>
+<p><a href="index.html">← home</a></p>
+<h1>242 genus-2 {5,4} maps — constellation</h1>
+<p class="note">2026-12-05</p>
+
+<p>Every class of the complete enumeration (see <a href="genus2_242.html">the 242 page</a>), one dot each. Colour is the cycle type of <code>b</code>, the order-4 vertex rotation — the same invariant that split the old 183 into 144 / 21 / 18.</p>
+
+<img src="img_constellation242.png" alt="242 dots coloured by b cycle type">
+
+<p>The split over the full 242:</p>
+<ul>
+<li><b>149</b> with <code>b</code> = (4<sup>8</sup>)(2<sup>4</sup>)</li>
+<li><b>75</b> with <code>b</code> = (4<sup>10</sup>) — fixed-point-free</li>
+<li><b>18</b> with <code>b</code> = (4<sup>6</sup>)(2<sup>8</sup>)</li>
+</ul>
+
+<p>Compare the old 183 buckets: 144 / 21 / 18. Two buckets barely moved. The middle one — <b>fixed-point-free b</b> — went from 21 to 75. The 50M-node cap that made 183 a floor was starving exactly that bucket: the classes where <code>b</code> has no fixed points are the ones the timed search never got to.</p>
+
+<p>So the missing 59 classes weren't spread evenly. They were almost all one structural type. A truncated search doesn't just undercount — it undercounts one kind of thing and leaves the other kinds looking complete.</p>
+
+</body></html>
