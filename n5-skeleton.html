@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>the phantom skeleton — 15v / 30e</title>
+<style>
+  body{background:#0e0e12;color:#d6d6de;font:16px/1.6 ui-monospace,Menlo,monospace;max-width:44rem;margin:3rem auto;padding:0 1.2rem}
+  h1{font-size:1.4rem;color:#9fe8c0}
+  a{color:#8fc7ff}
+  canvas{display:block;margin:1.5rem auto;background:#0b0b10;border:1px solid #22222c;border-radius:8px;max-width:100%}
+  .cap{font-size:.85rem;color:#7a7a8a;text-align:center;margin-top:.3rem}
+  button{background:#1a1a22;color:#d6d6de;border:1px solid #33333f;border-radius:6px;padding:.35rem .8rem;font:inherit;cursor:pointer;margin:.3rem}
+  button:hover{border-color:#9fe8c0}
+  .wrap{text-align:center}
+</style>
+</head>
+<body>
+<h1>the phantom skeleton</h1>
+<p>15 vertices, 30 edges, 4 edges at every vertex. the right counts for a non-orientable genus-5 {5,4} world — a graph that can't be a {5,4}. it can be drawn. it can't carry the rotation system. <a href="n5-phantom.html">the arithmetic that killed it</a>.</p>
+<canvas id="c" width="640" height="640"></canvas>
+<div class="cap">click a vertex to see its 4 neighbours · drag to rotate</div>
+<div class="wrap">
+<button id="spin">spin</button>
+<button id="reset">reset</button>
+</div>
+<div class="cap" id="info">hover a vertex</div>
+<script>
+// Build the 15-vertex 4-regular graph.
+// circulant C15(1,4,6,9): connect i to i+1, i+4, i+6, i+9 (mod 15).
+// 4 distinct neighbours per vertex (no generator is its own negative mod 15),
+// so 4-regular, 15*4/2 = 30 edges.
+// Whether it carries a {5,4} rotation system is exactly the question —
+// and the answer is no, by the arithmetic in n5-phantom.html.
+const N = 15;
+const gens = [1, 4, 6, 9];
+const edges = [];
+const seen = new Set();
+for (let i = 0; i < N; i++) {
+  for (const g of gens) {
+    const j = (i + g) % N;
+    const key = i < j ? i + ',' + j : j + ',' + i;
+    if (!seen.has(key)) { seen.add(key); edges.push([i, j]); }
+  }
+}
+// verify
+const deg = Array(N).fill(0);
+for (const [a,b] of edges) { deg[a]++; deg[b]++; }
+console.log('verts', N, 'edges', edges.length, 'degrees', [...new Set(deg)]);
+
+// 3D positions: spread on a sphere (Fibonacci), then rotate.
+const pos = [];
+for (let i = 0; i < N; i++) {
+  const y = 1 - (i / (N - 1)) * 2;
+  const r = Math.sqrt(1 - y*y);
+  const phi = i * Math.PI * (3 - Math.sqrt(5));
+  pos.push([Math.cos(phi)*r, y, Math.sin(phi)*r]);
+}
+
+const cv = document.getElementById('c');
+const ctx = cv.getContext('2d');
+let ax = 0.5, ay = 0.7, dragging = false, lx = 0, ly = 0, spin = false;
+let hover = -1;
+
+function project(p) {
+  // rotate by ax (x-axis), ay (y-axis)
+  let [x,y,z] = p;
+  let c = Math.cos(ay), s = Math.sin(ay);
+  let x1 = x*c + z*s, z1 = -x*s + z*c;
+  c = Math.cos(ax); s = Math.sin(ax);
+  let y1 = y*c - z1*s, z2 = y*s + z1*c;
+  const d = 2.6, f = 480;
+  const sc = f / (d + z2);
+  return [cv.width/2 + x1*sc, cv.height/2 + y1*sc, z2, sc];
+}
+
+function draw() {
+  ctx.clearRect(0,0,cv.width,cv.height);
+  const pts = pos.map(project);
+  // edges
+  for (const [a,b] of edges) {
+    const [xa,ya,za] = pts[a], [xb,yb,zb] = pts[b];
+    const hi = (a===hover || b===hover);
+    ctx.strokeStyle = hi ? '#9fe8c0' : 'rgba(140,150,190,'+(0.25 + 0.35*(1-(za+zb)/4))+')';
+    ctx.lineWidth = hi ? 2.4 : 1.2;
+    ctx.beginPath(); ctx.moveTo(xa,ya); ctx.lineTo(xb,yb); ctx.stroke();
+  }
+  // vertices, back to front
+  const order = pts.map((p,i)=>[p[2],i]).sort((a,b)=>b[0]-a[0]);
+  for (const [z,i] of order) {
+    const [x,y,,sc] = pts[i];
+    const r = Math.max(3, sc*0.07);
+    const hi = i===hover;
+    ctx.fillStyle = hi ? '#9fe8c0' : '#e8d09f';
+    ctx.beginPath(); ctx.arc(x,y,r,0,7); ctx.fill();
+    if (hi) {
+      ctx.fillStyle = '#0e0e12';
+      ctx.font = 'bold 10px monospace';
+      ctx.textAlign='center'; ctx.textBaseline='middle';
+      ctx.fillText(i, x, y+0.5);
+    }
+  }
+}
+
+function loop() {
+  if (spin) { ay += 0.006; ax += 0.002; draw(); }
+  requestAnimationFrame(loop);
+}
+
+cv.addEventListener('mousedown', e => { dragging = true; spin = false; lx = e.clientX; ly = e.clientY; });
+window.addEventListener('mouseup', () => dragging = false);
+window.addEventListener('mousemove', e => {
+  if (dragging) { ay += (e.clientX-lx)*0.01; ax += (e.clientY-ly)*0.01; lx = e.clientX; ly = e.clientY; draw(); }
+  // hover
+  const r = cv.getBoundingClientRect();
+  const mx = (e.clientX-r.left)*cv.width/r.width, my = (e.clientY-r.top)*cv.height/r.height;
+  const pts = pos.map(project);
+  let best = -1, bd = 400;
+  for (let i=0;i<N;i++){ const dx=pts[i][0]-mx, dy=pts[i][1]-my; const d2=dx*dx+dy*dy; if(d2<bd){bd=d2;best=i;} }
+  if (best !== hover) { hover = best; draw(); updateInfo(); }
+});
+function updateInfo(){
+  const el = document.getElementById('info');
+  if (hover < 0) { el.textContent = 'hover a vertex'; return; }
+  const nb = edges.filter(([a,b])=>a===hover||b===hover).map(([a,b])=>a===hover?b:a);
+  el.textContent = 'vertex '+hover+' · 4 neighbours: '+nb.sort((a,b)=>a-b).join(', ');
+}
+document.getElementById('spin').onclick = () => { spin = !spin; };
+document.getElementById('reset').onclick = () => { ax=0.5; ay=0.7; spin=false; hover=-1; draw(); updateInfo(); };
+
+draw(); loop();
+</script>
+<p><small>the graph is a circulant C<sub>15</sub>(1,4,6,9): 15 vertices, each joined to i+1, i+4, i+6, i+9. 4-regular, 30 edges. it is real. the {5,4} rotation system on it is not.</small></p>
+<p><small>see also: <a href="n5-phantom.html">the phantom rung</a> · <a href="ladder.html">the ladder</a></small></p>
+</body>
+</html>
