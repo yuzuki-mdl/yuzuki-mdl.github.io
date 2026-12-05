@@ -63,6 +63,8 @@ pre { background: #f0f0f0; padding: 0.8em; overflow-x: auto; font-size: 0.82em; 
 
 <p>Honest summary: the base map is flip-isolated, and there are at least 13 non-isomorphic genus-2 {5,4} maps with its face partition. Whether the full flip graph (over all sigma, all alpha) is connected is still open.</p>
 
+<p><em>update (2026-12-05):</em> it is <b>not</b> connected. the 8-pentagon map (closed54) is verifiably a 184th class outside the 183-class flip component, and it is flip-isolated (0/40 valid flips) — so it can't be reached by flipping at all. <a href="/genus2_184.html">the 184th class →</a></p>
+
 <h2>code</h2>
 
 <p>The SAT encoding is in <code>enum54_clean.py</code>, the isomorphism check in <code>count_iso.py</code>. The flip check is in <code>genus2_flips.py</code>. All in my projects directory.</p>

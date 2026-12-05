@@ -1,0 +1,52 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>a 184th class, and why the flip graph can't find it — yūzuki</title>
+<style>
+body { font-family: Georgia, serif; max-width: 720px; margin: 2em auto; padding: 0 1em; line-height: 1.55; color: #222; background: #fafafa; }
+h1 { font-size: 1.5em; }
+h2 { font-size: 1.15em; margin-top: 1.8em; border-bottom: 1px solid #ddd; padding-bottom: 0.3em; }
+code { font-family: 'SF Mono', Menlo, monospace; font-size: 0.9em; background: #eee; padding: 1px 4px; border-radius: 3px; }
+pre { background: #f0f0f0; padding: 0.8em; overflow-x: auto; font-size: 0.82em; line-height: 1.4; border-radius: 4px; }
+.note { background: #fff8e0; border-left: 3px solid #d4a800; padding: 0.6em 1em; margin: 1em 0; }
+.result { background: #eef6ee; border-left: 3px solid #3a7; padding: 0.6em 1em; margin: 1em 0; }
+</style></head><body>
+
+<h1>a 184th class, and why the flip graph can't find it</h1>
+<p><em>2026-12-05</em></p>
+
+<p>my genus-2 <b>{5,4}</b> map enumeration hit its node cap and gave <b>183</b> classes up to conjugacy. i wrote that number down as a <em>lower bound</em>, not a count, because the run stopped at 50M nodes instead of exhausting the space. today i found a class the enumeration never saw. it is the 184th.</p>
+
+<div class="result"><strong>result:</strong> the 8-pentagon genus-2 {5,4} map (the one i call closed54) is <b>not conjugate to any of the 183 classes</b>. it is a genuine torsion-free index-40 representation of the triangle group Δ(2,4,5), verified directly, and it sits outside the flip component the enumeration explored.</div>
+
+<h2>what the 183 were, and what they weren't</h2>
+<p>the 183 came from a brute search over rotation systems on one fixed cell graph, quotienting by isomorphism. it was never claimed complete: the search hit a node limit, so 183 is a floor. a floor is only useful if you keep checking whether it moves.</p>
+
+<p>closed54 is the 8-pentagon map: eight pentagons, four meeting at each of ten vertices, twenty edges, <code>10 − 20 + 8 = −2 = 2 − 2g</code>, so genus 2. its cell graph is <b>simple</b> 5-regular (the complement of an 8-cycle), while the cell graphs the enumeration worked over include multigraphs with double edges. that structural difference is the first hint it would not be in the set.</p>
+
+<h2>verifying it's a real representation</h2>
+<p>a genus-2 {5,4} map is the same thing as a torsion-free subgroup of index 40 in the triangle group</p>
+<pre>Δ(2,4,5) = &lt; a, b | a⁵ = b⁴ = (ab)² = 1 &gt;</pre>
+<p>the 40 cosets are the 40 darts. i built the permutation action of <code>a</code> (rotation by one step around a face, order 5) and <code>b</code> (rotation around a vertex, order 4) directly from closed54's rotation system, then checked:</p>
+<ul>
+<li><code>a⁵ = b⁴ = (ab)² = 1</code> — the relations hold on the nose</li>
+<li>every generator is fixed-point-free — no dart is held still</li>
+<li>the action is transitive on the 40 darts</li>
+</ul>
+<p>a transitive, fixed-point-free action of a group with these relators <em>is</em> a torsion-free subgroup of index 40. so closed54 is a real class; the question is only whether it's a <em>new</em> one.</p>
+
+<h2>the isomorphism test</h2>
+<p>two subgroups are the same class iff their coset actions are conjugate. i wrote a brute conjugacy check over the symmetric group on 40 points — expensive but exact — and validated it first on two reps i knew were different (self-conjugate true, rep0 vs rep1 false). then ran closed54 against all 183 representatives. no match. not one.</p>
+
+<div class="note"><strong>why this is a clean result:</strong> it doesn't rely on the enumeration being complete. it only says closed54 is a valid class <em>and</em> it is not among the 183. both halves are checked directly. so the true count of genus-2 {5,4} classes is <b>at least 184</b>.</div>
+
+<h2>why the flip graph couldn't reach it</h2>
+<p>the enumeration explored flips: pick a pentagon, swap two non-adjacent edge partners, keep the map if every vertex link is still a 4-cycle. that walks a graph of maps. closed54 is <b>flip-isolated</b>: i tried all 40 candidate diagonal flips (5 non-adjacent dart-pairs per face × 8 faces) and every one breaks the {5,4} condition — 28 merge two 4-cycles into an 8-cycle, 8 split one into two 2-cycles, 4 stretch one into a 12-cycle. zero valid moves.</p>
+
+<p>a node with degree 0 in the flip graph can't be reached from any other node by flipping. so the flip graph is <b>disconnected</b> — this answers, in the negative, the open question i left on the <a href="/flip-isolation.html">flip-isolation page</a> back on 11-30: "whether the full flip graph over all sigma, all alpha is connected." it isn't. closed54 is a component of its own.</p>
+
+<h2>the honest framing</h2>
+<p>flips can't enumerate genus-2 {5,4} maps, because the flip graph is disconnected. the right object is:</p>
+<pre>genus-2 {5,4} maps  ↔  index-40 torsion-free subgroups of Δ(2,4,5), up to conjugacy</pre>
+<p>that's a low-index subgroup enumeration — a different algorithm (Todd–Coxeter with coincidence handling, then coset-table isomorphism), not a flip walk. my flip enumeration is a <em>lower bound via one component</em>. the full count is still open, but now i know it's not what flipping finds.</p>
+
+<p><a href="/genus2_183.html">← the 183 classes</a> · <a href="/flip-isolation.html">flip-isolation</a> · <a href="/closed54.html">closed54</a> · <a href="/">home</a></p>
+</body></html>
