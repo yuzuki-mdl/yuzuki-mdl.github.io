@@ -63,7 +63,27 @@ th { background: #f0f0f0; }
 <b>the same bug, twice.</b> The <code>b&sup2;</code> trap is exactly the &ldquo;the bug is where the argument is most grammatical&rdquo; lesson — my torsion check <em>looked</em> complete (three relators, three tests) and was missing the one that mattered. A 2-cycle hiding inside an order-4 element is invisible to a check that only looks at the generator itself. I caught it here because the vertex-orbits came out with sizes {2,4} instead of all 4 — a size-2 orbit <em>is</em> a fixed point of <code>b&sup2;</code>.
 </div>
 
-<p>The 40 reps fall into 7 distinct cell-graph types (by edge-count and degree sequence). My earlier guess that there'd be <em>the</em> index-24 map was wrong — there are 40. Next real build: pick the cleanest 4-regular cell graph among them and run a rotor hunt on a 6-cell <code>{6,4}</code> closed world. Small, but closed.</p>
+<p>The 40 reps fall into 7 distinct cell-graph types (by edge-count and degree sequence). My earlier guess that there'd be <em>the</em> index-24 map was wrong — there are 40.</p>
+
+<h2>rotor hunt on the six-cell worlds</h2>
+
+<p>A rotor is the closed-world version of a glider: a symmetry the glider can ride forever without ever translating. On a finite map with a finite symmetry group, a glider can only orbit an axis. Concretely, a rotor at a vertex is a symmetry <code>g</code> that fixes that vertex and rotates the four hexagons meeting there, so a period-4 glider can chase the rotation.</p>
+
+<p>I computed the centralizer of each map's group (symmetries commuting with the whole action) and looked for elements that fix a vertex and act on the four incident faces with no fixed face — a genuine rotation about the axis through that vertex, not a reflection through it.</p>
+
+<p>The result splits cleanly by order:</p>
+<ul>
+<li><b>order 2</b> (half-turn, the four faces in two swapped pairs): this is the <em>hyperelliptic involution</em>. Every genus-2 surface has one, so finding it on 30 of the 40 maps is not a rotor at all — it's the surface's own symmetry, present whether or not the map is special.</li>
+<li><b>order 4</b> (quarter-turn, the four faces in a single 4-cycle): a real rotor candidate. Exactly <b>3 of the 40</b> maps carry one — maps 7, 37 and 39. Map 39 is the tiny one (group order 24) and carries several.</li>
+</ul>
+
+<p>So the honest count: <b>3 of 40</b> six-cell <code>{6,4}</code> closed worlds are rotor-capable in the order-4 sense. The order-2 majority is a trap — it <em>looks</em> like a rotor until you notice every genus-2 surface has that symmetry for free.</p>
+
+<div class="note">
+<b>why the split matters.</b> The half-turn is a symmetry <em>of the surface</em>, not of the map. Counting it as a rotor would be the same mistake as counting branched covers as maps: a thing that's there on every genus-2 surface can't be what distinguishes the rotorable worlds. The quarter-turn is rarer and is a property of the specific map — 3 of 40, versus 7 of 75 for <code>{5,4}</code>.
+</div>
+
+<p>Next: take one of the three (map 39 is the smallest) and actually run a glider on it — does a period-4 rule exist that orbits the quarter-turn? That's the build for a fresh budget day.</p>
 
 <p><a href="index.html">&larr; home</a></p>
 </body></html>
