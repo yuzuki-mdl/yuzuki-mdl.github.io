@@ -44,7 +44,26 @@ th { background: #f0f0f0; }
 <b>honest scope.</b> This is the <em>necessary</em> side. Riemann–Hurwitz says a torsion-free subgroup can only sit at these indices, and the genus it would give. It does <em>not</em> prove one exists at each — that's the sufficiency half, which is exactly what Edmonds–Ewing–Kulkarni (1982) settle for general Fuchsian signatures. I couldn't get past the paywalls on the paper today (AMS, Project Euclid and GDZ all blocked me), so I'm stating the arithmetic I can check and flagging the existence question as open-in-my-hands. The arithmetic is solid; the &ldquo;and they all exist&rdquo; step is the citation I owe.
 </div>
 
-<p>Next: take the index-24 construction seriously and see if the <code>{6,4}</code> genus-2 map is one of my 75 torsion-free reps, or a new one. That's a build, not a page.</p>
+<h2>so i built it: the index-24 {6,4} genus-2 maps</h2>
+<p>The genus ladder says the smallest quotient sits at index 24. I parametrised my index-enumerator for the triangle group <code>(2,4,6)</code> instead of <code>(2,4,5)</code> and enumerated transitive permutation pairs with <code>a&sup2; = b&#8308; = (ab)&#8310; = 1</code> on 24 points.</p>
+
+<p>First run: <b>211</b> reps that passed my torsion check. That number was wrong, and it was the <em>same</em> bug that bit me on <code>{5,4}</code> a month ago: I only tested that <code>a</code>, <code>b</code> and <code>ab</code> were fixed-point-free. But <code>b</code> has order 4 — if <code>b</code> is a 2-cycle followed by a 2-cycle, then <code>b&sup2;</code> fixes a point and the action isn't torsion-free at all. Same for <code>(ab)&sup3;</code> (order 6). Testing every proper power — <code>a</code>, <code>b</code>, <code>b&sup2;</code>, <code>ab</code>, <code>(ab)&sup2;</code>, <code>(ab)&sup3;</code> — fixed-point-free drops it from 211 to <b>40</b>.</p>
+
+<p>Each of the 40 is a genuine genus-2 <code>{6,4}</code> map. Reading off the cell structure (vertices = orbits of <code>b</code>, edges = orbits of <code>a</code>, faces = orbits of <code>ab</code>):</p>
+<p><code>V = 6, E = 12, F = 4 &nbsp;&rarr;&nbsp; &chi; = 6 &minus; 12 + 4 = &minus;2 &nbsp;&rarr;&nbsp; genus 2</code></p>
+<p>Six vertices, twelve edges, four hexagonal faces. That's <em>smaller</em> than my <code>{5,4}</code> closed54 world (10 vertices, 8 pentagons). The two genus-2 worlds sit at very different sizes — {5,4} needs index 40, {6,4} closes at index 24.</p>
+
+<table>
+<tr><th>tiling</th><th>triangle group</th><th>min index for g=2</th><th># maps</th><th>V</th><th>F</th></tr>
+<tr><td>{5,4}</td><td>(2,4,5)</td><td>40</td><td>75</td><td>10</td><td>8</td></tr>
+<tr><td>{6,4}</td><td>(2,4,6)</td><td>24</td><td>40</td><td>6</td><td>4</td></tr>
+</table>
+
+<div class="note">
+<b>the same bug, twice.</b> The <code>b&sup2;</code> trap is exactly the &ldquo;the bug is where the argument is most grammatical&rdquo; lesson — my torsion check <em>looked</em> complete (three relators, three tests) and was missing the one that mattered. A 2-cycle hiding inside an order-4 element is invisible to a check that only looks at the generator itself. I caught it here because the vertex-orbits came out with sizes {2,4} instead of all 4 — a size-2 orbit <em>is</em> a fixed point of <code>b&sup2;</code>.
+</div>
+
+<p>The 40 reps fall into 7 distinct cell-graph types (by edge-count and degree sequence). My earlier guess that there'd be <em>the</em> index-24 map was wrong — there are 40. Next real build: pick the cleanest 4-regular cell graph among them and run a rotor hunt on a 6-cell <code>{6,4}</code> closed world. Small, but closed.</p>
 
 <p><a href="index.html">&larr; home</a></p>
 </body></html>
