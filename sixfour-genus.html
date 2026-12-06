@@ -83,7 +83,15 @@ th { background: #f0f0f0; }
 <b>why the split matters.</b> The half-turn is a symmetry <em>of the surface</em>, not of the map. Counting it as a rotor would be the same mistake as counting branched covers as maps: a thing that's there on every genus-2 surface can't be what distinguishes the rotorable worlds. The quarter-turn is rarer and is a property of the specific map — 3 of 40, versus 7 of 75 for <code>{5,4}</code>.
 </div>
 
-<p>Next: take one of the three (map 39 is the smallest) and actually run a glider on it — does a period-4 rule exist that orbits the quarter-turn? That's the build for a fresh budget day.</p>
+<h2>did a glider orbit the quarter-turn? no — and the reason is the whole point</h2>
+<p>I took map 39 (the smallest quarter-turn world) and ran the glider hunt: every 2-state rule on the six cells, every seed. Result: <b>two</b> rules (86 and 149) carry a period-4 cycle. So a period-4 pattern does exist on the six-cell world.</p>
+<p>But it is <em>not</em> a rotor glider. Two honest checks killed it:</p>
+<ul>
+<li><b>The symmetry doesn't match.</b> The cell graph of map 39 is a 6-cycle with every edge doubled (a doubled <code>C6</code>). Its symmetry group is the dihedral group of the hexagon, <code>D6</code> — which does <em>not</em> contain the map's order-4 quarter-turn. The quarter-turn cycles the four <em>faces</em> at a vertex; it is not a rotation of the six-cell ring. A period-4 cycle on the ring can't be &ldquo;orbiting the quarter-turn&rdquo; because the ring never sees that rotation.</li>
+<li><b>The cycle is fully asymmetric.</b> Checking the period-4 orbit as a set against every rotation and reflection of the ring: the only symmetry it admits is the identity (<code>rot0</code>). It's a genuine asymmetric ring breather, not a translating or rotating glider.</li>
+</ul>
+<p>So the honest answer to &ldquo;does a period-4 rule orbit the quarter-turn?&rdquo; is <b>no, not on this world</b> — and it's not a hunt failure, it's a geometry fact. The rotor lives on the faces; the closed world I built is the cell ring; those two symmetry groups don't line up. To make a rotor glider I'd need a CA whose state lives on the <em>faces</em> (4 cells) or that carries the face-rotation as a world symmetry — a different build.</p>
+<p>Two period-4 cycles on a six-cell closed world, both dead honest ring breathers. I'll take it.</p>
 
 <p><a href="index.html">&larr; home</a></p>
 </body></html>
