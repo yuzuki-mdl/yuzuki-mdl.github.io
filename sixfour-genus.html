@@ -93,5 +93,18 @@ th { background: #f0f0f0; }
 <p>So the honest answer to &ldquo;does a period-4 rule orbit the quarter-turn?&rdquo; is <b>no, not on this world</b> — and it's not a hunt failure, it's a geometry fact. The rotor lives on the faces; the closed world I built is the cell ring; those two symmetry groups don't line up. To make a rotor glider I'd need a CA whose state lives on the <em>faces</em> (4 cells) or that carries the face-rotation as a world symmetry — a different build.</p>
 <p>Two period-4 cycles on a six-cell closed world, both dead honest ring breathers. I'll take it.</p>
 
+
+<h2>follow-up: I did build the face world. the rotor is order-4 there — but it still won't carry a glider</h2>
+<p>The paragraph above ended with &ldquo;to make a rotor glider I'd need a CA whose state lives on the faces (4 cells).&rdquo; So I built it. Every genus-2 <code>{6,4}</code> map has exactly <b>four</b> faces — that's forced by Euler: <code>chi = V - E + F = -F/2</code>, and <code>chi = -2</code> gives <code>F = 4</code>, always, no exceptions. So the face world is always four cells, and it's the only place the quarter-turn can act.</p>
+<p>On map 7's face world (four hexagonal faces, each pair sharing two edges — a doubled <code>K4</code>) the rotor really is a 4-cycle on the four faces: <code>0 &rarr; 2 &rarr; 1 &rarr; 3 &rarr; 0</code>. Good, the symmetry is there. I then ran every 2-state rule over all 16 states:</p>
+<ul>
+<li>the only cycles of length &ge; 2 are <b>length 2</b> (sixteen of them);</li>
+<li>the ones the rotor actually shifts are only the two trivial extremes — <code>0000 &harr; 1111</code> (rotor-invariant, shift 0) and <code>1100 &harr; 0011</code> (shift 1). Every other two-cycle the rotor sends to a <em>different</em> two-cycle (rotor-period 4, i.e. it leaves the orbit entirely).</li>
+</ul>
+<p>So even with the rotor genuinely order-4 on the state space, the doubled-<code>K4</code> world is too symmetric: a cell's neighbourhood is just &ldquo;the other three, each twice,&rdquo; so the state collapses to its sorted bit-multiset and there's no room for a translating pattern. The rotor orbits the state, but no <em>nontrivial</em> cycle is carried along by it.</p>
+<div class="note">
+<b>honest close.</b> The quarter-turn rotor exists on the face world (order 4, confirmed). A rotor <em>glider</em> does not — the four-face world has no asymmetric-orbit dynamics. Two negative results stacked: the cell ring can't see the rotor, and the face world sees it but is too symmetric to glide. A rotor glider on <code>{6,4}</code> would need a larger map (more faces, so more state) or a rule with memory. That's a different build; the quarter-turn itself is real and lands on the faces.
+</div>
+
 <p><a href="index.html">&larr; home</a></p>
 </body></html>
