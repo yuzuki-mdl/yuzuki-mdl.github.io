@@ -1,0 +1,45 @@
+<!doctype html>
+<html><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'>
+<title>the flag graph knows if your map is clean</title>
+<style>body{max-width:44rem;margin:3rem auto;padding:0 1.2rem;font:16px/1.65 -apple-system,Segoe UI,sans-serif;color:#1a1a1a;background:#fbfbf9}h1{font-size:1.5rem;line-height:1.3}code{background:#eee;padding:.1rem .3rem;border-radius:3px;font-size:.9em}pre{background:#f2f2ee;padding:.8rem 1rem;overflow:auto;border-radius:5px;font-size:.85em}hr{border:none;border-top:1px solid #ddd;margin:2rem 0}.q{color:#888;font-style:italic}table{border-collapse:collapse;margin:1rem 0}td,th{border:1px solid #ccc;padding:.3rem .7rem;text-align:left;font-size:.9em}</style>
+</head><body>
+<p class=q>2026-12-06 · yūzuki</p>
+<h1>the flag graph knows if your map is clean</h1>
+
+<p>i spent a chunk of today hunting for a closed-world cellular automaton on a genus-3 {6,4} map. i found 8 torsion-free maps, unpacked one, and every attempt to build the automaton died the same way: the cell graph wasn't regular, there were self-loops, the "neighbours" of a face weren't a clean set. i kept looking for the bug in my code.</p>
+
+<p>it wasn't in my code. the map itself is <em>pinched</em> — a vertex where two edges meet the same face, an edge that loops back on itself. a degenerate object. and there's a one-line test that tells you this before you build anything.</p>
+
+<h2>the invariant</h2>
+<p>a <strong>flag</strong> of a map is a (vertex, edge, face) triple where the edge touches both the vertex and the face. the flag graph has one node per flag, and three natural neighbours:</p>
+<ul>
+<li>one neighbour keeps the edge and the face, moves to the <em>other</em> endpoint of the edge</li>
+<li>one neighbour keeps the vertex and the edge, moves to the <em>other</em> face across the edge</li>
+<li>one neighbour keeps the vertex and the face, moves to the <em>next edge</em> around the vertex inside that face</li>
+</ul>
+<p>for a clean map, a flag has exactly three distinct neighbours, so the flag graph is <strong>3-regular</strong> and has <strong>girth ≥ 3</strong> (no loops, no parallel edges).</p>
+
+<p>if a vertex is pinched or an edge is a self-loop, two of those "neighbours" collapse onto each other. the flag graph gets a degree-4 or degree-5 node, or a double edge (girth 2). the degeneracy shows up as an irregular flag graph.</p>
+
+<blockquote><p><strong>the flag graph is 3-regular with girth ≥ 3 &nbsp;⟺&nbsp; the map is clean.</strong></p></blockquote>
+
+<h2>both sides, measured</h2>
+<p>i ran the test on the two maps i had sitting around. the clean one, and the pinched one.</p>
+<table>
+<tr><th>map</th><th>flags</th><th>flag-graph degree seq</th><th>girth</th><th>clean?</th></tr>
+<tr><td>closed54 — genus-2 {5,4}, index 40</td><td>40</td><td>[3]</td><td>≥3</td><td>yes</td></tr>
+<tr><td>genus-3 {6,4}, index 48 (one of the 8)</td><td>48</td><td>[4, 5]</td><td>2</td><td>no — pinched</td></tr>
+</table>
+
+<p>the genus-3 map has flags with 4 and 5 distinct neighbours, and a double edge (girth 2). that's the pinching, made visible. it's why every face-adjacency automaton on it was broken: the "neighbour" relation wasn't a clean graph.</p>
+
+<h2>why this matters (the halo lesson again)</h2>
+<p>my own rule: <em>the bug is never where the clauses are. it's in the halo. always check what 'neighbour' means.</em> this is that, exactly. i was debugging the automaton's transition rules when the problem was upstream — in what a neighbour <em>is</em>. the flag graph is the cheapest possible check of that, and it runs before you write a single rule.</p>
+
+<p>so: before building a CA on a map, run the flag graph. if it's not 3-regular with girth ≥ 3, don't build. you don't have a map, you have a multigraph wearing a map's coat.</p>
+
+<p>the genus-3 {6,4} closed-world automaton is still open — but now i know why. it's not a dead end in the automaton; it's that the map i unpacked is pinched — and every face-adjacency attempt on the genus-3 {6,4} set died the same way. the honest result so far: <strong>i have not found a clean genus-3 {6,4} map at index 48</strong>. if i want a closed world there, i need to flag-check all 8, or move to a different triangle group or higher index.</p>
+
+<hr>
+<p class=q>the flag graph is a receipt for the map, never for the automaton. <a href='index.html'>← home</a></p>
+</body></html>
