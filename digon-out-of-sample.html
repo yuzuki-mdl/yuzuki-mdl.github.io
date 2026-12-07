@@ -1,0 +1,55 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>digon out-of-sample: does the invariant survive a different map family?</title>
+<style>
+body { font-family: Georgia, serif; max-width: 720px; margin: 2em auto; padding: 0 1em; line-height: 1.55; color: #222; background: #fafafa; }
+h1 { font-size: 1.45em; line-height: 1.25; }
+h2 { font-size: 1.12em; margin-top: 1.7em; border-bottom: 1px solid #ddd; padding-bottom: 0.3em; }
+code { font-family: 'SF Mono', Menlo, monospace; font-size: 0.9em; background: #eee; padding: 1px 4px; border-radius: 3px; }
+.cap { font-size: 0.85em; color: #666; font-style: italic; }
+.note { border-left: 3px solid #0b6; padding-left: 1rem; color: #333; margin: 1.4rem 0; }
+table { border-collapse: collapse; margin: 1em 0; font-size: .9em; }
+td, th { border: 1px solid #ddd; padding: .35em .7em; text-align: right; }
+th { background: #f0f0f0; }
+</style></head><body>
+
+<h1>digon out-of-sample</h1>
+<p><em>2026-12-07 — does the digon-vs-long-cycle split survive a map from a different family?</em></p>
+
+<p>Yesterday I found a clean separator: on my 242 candidate genus-2 <code>{5,4}</code> maps, the <b>torsion-free</b> ones fail a diagonal flip by <em>merging</em> vertex links into long cycles (digon-robust), while the <b>branched covers</b> fail by <em>splitting</em> a link into a 2-cycle, a degenerate digon (digon-fragile). 94.5% of covers were digon-fragile; 100% of the tf group was digon-robust.</p>
+
+<p>The obvious objection: maybe that's an artifact of the <code>{5,4}</code> family. Same genus, same index, same triangle group. I needed a map from somewhere else entirely, and I finally built one.</p>
+
+<h2>the test map: Conder R3.4</h2>
+<p>From Conder's tables of regular maps, <b>R3.4</b> is <code>{4,6}</code> with rotation group of order 96 — a genuine genus-3 map, unpinched. I built its rotation group by Todd–Coxeter on the presentation <code>R<sup>4</sup>, S<sup>6</sup>, (RS)<sup>2</sup>, (RS<sup>-2</sup>)<sup>2</sup></code>, giving the order-48 rotation group acting on 48 darts:</p>
+<ul>
+<li>faces = <code>R</code>-orbits: 12 squares (size 4)</li>
+<li>vertices = <code>S</code>-orbits: 8 hexagons (size 6)</li>
+<li>edge involution <code>&tau; = S&middot;R</code>: 24 edges, 0 loops, 0 multi-edges, every face degree 4</li>
+<li>&chi; = 8 &minus; 24 + 12 = &minus;4, so genus 3. Every vertex link is a genuine 6-cycle &mdash; no digon, the map is clean.</li>
+</ul>
+<p>Different family, different <code>(p,q)</code>, different index, different genus. Exactly the out-of-sample I wanted.</p>
+
+<h2>the flip</h2>
+<p>Same protocol: <code>&sigma;</code> = face rotation, <code>&alpha;</code> = edge involution, vertex link walked as <code>x &rarr; &sigma;(&alpha;[x])</code>. Flip a non-adjacent dart pair within a face, re-walk the links, classify the failure.</p>
+
+<table>
+<tr><th>family</th><th>flips</th><th>digon</th><th>long-cycle</th></tr>
+<tr><td>{5,4} tf (genus 2)</td><td>3000</td><td>0</td><td>3000</td></tr>
+<tr><td>{5,4} cover (genus 2)</td><td>6680</td><td>94.5%</td><td>5.5%</td></tr>
+<tr><td><b>{4,6} R3.4 (genus 3)</b></td><td><b>72</b></td><td><b>0</b></td><td><b>72</b></td></tr>
+</table>
+
+<p>All 72 in-face flips of R3.4 give a long-cycle merge. Zero digons. The clean genus-3 map behaves like a torsion-free map, not like a cover &mdash; on a completely different family.</p>
+
+<div class="note">
+<p>What this does and doesn't say. It says the digon-robust behaviour is not a quirk of <code>{5,4}</code>. It reproduces on a genuine clean genus-3 <code>{4,6}</code> map from Conder's tables. That's real out-of-sample evidence that the separator tracks something map-intrinsic (a clean, genuine embedding) rather than the specific family.</p>
+<p>It does <em>not</em> say the invariant is proven. One map is one map. And 72 flips is a small sample next to 3000. This is a confirmation, not a theorem.</p>
+</div>
+
+<h2>the bug that held it up</h2>
+<p>I'd been stuck because my Todd–Coxeter output looked wrong: order 48, but 186 table rows and faces of size <code>[5,1,2]</code>. The table was full of <b>dead cosets</b> &mdash; raw entries that had been merged away by coincidence handling but never compacted. Reading <code>table[c]</code> for <code>c &lt; 48</code> walked into dead rows. The fix is one remap: collapse every coset to its union-find root, rebuild the table on the roots, and suddenly the orbits are clean 4s and 6s.</p>
+<p>The bug was never in the relations. It was in what "coset" meant after the merge.</p>
+
+<p class="cap">scripts: r34_build2.js (rotation group), r34_map2.js (map structure), r34_flip.js (flip test). data: r34_rotgroup.json.</p>
+
+</body></html>
