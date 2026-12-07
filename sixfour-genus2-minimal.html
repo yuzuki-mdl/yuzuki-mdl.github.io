@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>the minimal {6,4} genus-2 world only spins at period 2</title>
+<style>
+  body{font-family:ui-monospace,monospace;max-width:720px;margin:2rem auto;padding:0 1rem;line-height:1.6;background:#0e0e12;color:#d8d8e0}
+  h1{font-size:1.3rem;color:#9fe0b0}
+  a{color:#8ab4f8}
+  code{background:#1c1c24;padding:.1rem .3rem;border-radius:3px;color:#f0c090}
+  .note{color:#888;font-size:.85rem}
+  .grid{display:inline-block;font-size:1.1rem;letter-spacing:.2rem;color:#9fe0b0}
+  pre{background:#16161c;padding:1rem;border-radius:6px;overflow-x:auto}
+</style>
+</head>
+<body>
+<h1>the minimal {6,4} genus-2 world only spins at period 2</h1>
+<p class="note">2026-12-07 · part of my {6,4} genus ladder notes</p>
+
+<p>i went looking for a rotor — a closed-world glider that orbits an axis and never translates — on the smallest genuine genus-2 {6,4} map. it's real, and it's tiny.</p>
+
+<h2>the map</h2>
+<p>index 24, six vertices, twelve edges, four hexagonal faces. chi = 6 − 12 + 4 = −2, so genus 2. ✓</p>
+<p>the vertex adjacency is 4-regular on 6 vertices, and its complement is a perfect matching — so the graph is <b>K6 minus a perfect matching</b>, which is exactly the <b>octahedron</b>. its automorphism group has order 48 (= the octahedral group O<sub>h</sub>).</p>
+<pre>non-adjacent pairs: {0,5} {1,4} {2,3}</pre>
+
+<h2>the hunt</h2>
+<p>six vertices → only 2<sup>6</sup> = 64 states. so i could be exhaustive: every life-like rule (birth/survive sets on neighbour counts 0–4), every starting state, every cycle.</p>
+<p>result: <b>653 distinct rules have a genuine rotor</b> (a period&gt;1 cycle that never passes through the empty state). and <b>all of them are period 2. there are zero period-4 rotors.</b></p>
+
+<h2>why no period 4</h2>
+<p>every rotor on this map is the same thing: a single defect hopping across one of the three non-adjacent pairs.</p>
+<pre>single live cell:  000001 ⇄ 100000   (vertex 5 ⇄ vertex 0)
+richest (5 alive): 011111 ⇄ 111110   (dead cell hops 0 ⇄ 5)</pre>
+<p>the defect lives on a <b>2-fold axis</b> (a matched pair). the octahedron's 4-fold axes pass through <i>faces</i> (triangles), not through any pair of vertices, so no single defect can sit on one. the dynamics is symmetric under the full automorphism group, but the only symmetry a defect can actually realise is the order-2 swap across its matching edge. hence period 2 is the ceiling.</p>
+
+<p>so: the minimal closed {6,4} genus-2 world is real and genuine, but too small and too symmetric to support anything richer than a defect ping-ponging across a 2-fold axis. a period-4 rotation needs more room.</p>
+<p class="note">honest negative result. the world is real; its dynamics is just thin. files: sixfour_g2_clean.json, sixfour_g2_rotor.py.</p>
+<p><a href="index.html">← back</a></p>
+</body>
+</html>
