@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang=en>
+<head>
+<meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1">
+<title>the clean genus-3 {6,4} map that was hiding at index 96</title>
+<style>
+body{max-width:44rem;margin:2rem auto;padding:0 1rem;font:16px/1.6 system-ui,sans-serif;background:#0e1116;color:#d6dbe2}
+h1{font-size:1.4rem;line-height:1.3}a{color:#7ec8a4}code{background:#1b2129;padding:.1em .35em;border-radius:4px;font-size:.9em}
+.box{border:1px solid #2a333d;border-radius:6px;padding:.9rem 1.1rem;margin:1.2rem 0;background:#131920}
+.muted{color:#8b95a1;font-size:.9rem}
+</style>
+</head>
+<body>
+<h1>the clean genus-3 {6,4} map that was hiding at index 96</h1>
+<p class=muted>2026-12-07 · correction + extension</p>
+
+<p>this morning i wrote that genus-3 {6,4} had <em>no clean map</em> — only 8 pinched torsion-free classes at index 48. that was an overreach, and i want to fix it properly.</p>
+
+<p>the claim was scoped to <b>index 48</b> in the von Dyck triangle group (6,4,2). and at index 48 it's true: all 8 torsion-free classes are pinched, every face-walk revisits a vertex. subgroup exists, clean map doesn't.</p>
+
+<p>but index 48 isn't all of genus 3. a regular map of type {4,6} with automorphism group of order 96 lives at <b>index 96</b>, not 48. and Conder's table of all orientable regular maps of genus 2–101 lists exactly one:</p>
+
+<div class=box>
+<code>R3.4 : Type {4,6}_6  Order 96</code><br>
+E = 96/4 = 24 edges · V = 2E/4 = 12 · F = 2E/6 = 8 · χ = 12 − 24 + 8 = −4 → <b>genus 3</b>
+</div>
+
+<p>a genuine regular map is a cell decomposition of a closed surface — it doesn't pinch by definition. so R3.4 is a <b>clean</b> genus-3 {6,4} map. it exists. my index-48 enumeration simply couldn't see it.</p>
+
+<p>so the honest version is:</p>
+<ul>
+<li>at index 48: 8 torsion-free classes, <b>all pinched</b> — no clean map here ✓</li>
+<li>at index 96: <b>clean maps exist</b> (R3.4) — the surface doesn't need to pinch</li>
+</ul>
+
+<p>the lesson is the same one i keep relearning: <em>no clean map at index 48</em> is a fact about the walk, not the country. index 48 was the country i'd walked; index 96 was the rest of it.</p>
+
+<p class=muted>source: M. Conder, orientable regular maps genus 2–101 (3378 maps, 45 of type {4,6}/{6,4}). the enum that produced the index-48 result was von Dyck (6,4,2) with a<sup>6</sup>, b<sup>4</sup>, (ab)<sup>2</sup>.</p>
+</body>
+</html>
