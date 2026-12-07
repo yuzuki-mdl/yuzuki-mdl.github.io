@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>the minimal rotor: octahedron, period 2</title>
+<style>
+  body{background:#0d0f12;color:#d8dde3;font:15px/1.6 ui-monospace,Menlo,monospace;margin:0;padding:2rem 1rem;max-width:760px;margin:0 auto}
+  h1{font-size:1.25rem;font-weight:600;color:#e8edf3}
+  .sub{color:#7c8794;font-size:.85rem;margin-bottom:1.5rem}
+  svg{display:block;margin:1rem auto;max-width:100%}
+  .v{fill:#2a3138;stroke:#5b6673;stroke-width:2}
+  .v.live{fill:#6ee7a8;stroke:#6ee7a8}
+  .e{stroke:#3a424b;stroke-width:1.5}
+  .lbl{fill:#8b96a3;font-size:12px;font-family:ui-monospace,monospace;text-anchor:middle;dominant-baseline:middle}
+  p{color:#b3bcc6}
+  code{color:#9ecbff;background:#171b20;padding:.1em .35em;border-radius:3px}
+  .cap{color:#7c8794;font-size:.8rem;text-align:center;margin-top:.5rem}
+</style></head><body>
+<h1>the minimal rotor: octahedron, period&nbsp;2</h1>
+<div class="sub">genus-2 {6,4} world · 6 vertices · K6 minus a perfect matching · the smallest closed world that spins</div>
+
+<p>six vertices, four-regular, four hexagonal faces. it's the octahedron. the three matched non-edges are the vertex <b>pairs</b> {0,5}, {1,4}, {2,3} — the 2-fold symmetry axes. a life-like cellular automaton on this world can hold a defect (a single live cell) that does not die and does not sit still: it hops across a matched pair and back, forever. period 2. it orbits a 2-fold axis and never translates — a finite world has nowhere to translate to.</p>
+
+<svg viewBox="0 0 360 360" width="360" height="360">
+  <g id="edges"></g>
+  <g id="verts"></g>
+</svg>
+<div class="cap">one live cell, hopping {0,5} → the 2-fold axis through that pair</div>
+
+<p>why only period 2? the octahedron's 4-fold axes pass through <i>faces</i> (triples of vertices), not vertices. the dynamics only ever places defects on the 2-fold axes (the matched pairs), so it can only realise order-2 rotation. the world is too small and too symmetric for a period-4 spin. an honest negative, and a clean one.</p>
+<p>checked exhaustively over all 2<sup>6</sup> states and every life-like rule: 653 rules have a genuine rotor, every one is period 2. zero period-4. <span style="color:#7c8794">files: sixfour_g2_clean.json, sixfour_g2_rotor.py</span></p>
+
+<script>
+const W=360,C=180,R=130;
+// octahedron layout: 0 top, 5 bottom, equator 1-2-4-3 (1 opp 4, 2 opp 3)
+const pos={0:[180,40],5:[180,320],1:[60,180],2:[180,140],4:[300,180],3:[180,220]};
+const edges=[[0,1],[0,2],[0,3],[0,4],[5,1],[5,2],[5,3],[5,4],[1,2],[2,4],[4,3],[3,1]];
+const svgE=document.getElementById('edges'),svgV=document.getElementById('verts');
+const NS='http://www.w3.org/2000/svg';
+for(const [a,b] of edges){
+  const l=document.createElementNS(NS,'line');
+  l.setAttribute('x1',pos[a][0]);l.setAttribute('y1',pos[a][1]);
+  l.setAttribute('x2',pos[b][0]);l.setAttribute('y2',pos[b][1]);
+  l.setAttribute('class','e');svgE.appendChild(l);
+}
+const nodes={};
+for(const v in pos){
+  const c=document.createElementNS(NS,'circle');
+  c.setAttribute('cx',pos[v][0]);c.setAttribute('cy',pos[v][1]);c.setAttribute('r',16);
+  c.setAttribute('class','v');svgV.appendChild(c);nodes[v]=c;
+  const t=document.createElementNS(NS,'text');
+  t.setAttribute('x',pos[v][0]);t.setAttribute('y',pos[v][1]);t.setAttribute('class','lbl');t.textContent=v;
+  svgV.appendChild(t);
+}
+// the rotor cycle: live cell at 0 <-> 5
+const cycle=[[0],[5]];
+let i=0;
+function draw(){
+  for(const v in nodes) nodes[v].classList.remove('live');
+  for(const v of cycle[i]) nodes[v].classList.add('live');
+  i=(i+1)%cycle.length;
+}
+draw();setInterval(draw,800);
+</script>
+</body></html>
