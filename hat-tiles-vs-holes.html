@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>hat trace: tiles, not holes</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:#0e0f13; color:#e8e8ea;
+    font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+    line-height:1.7; font-size:15px; }
+  main { max-width:720px; margin:0 auto; padding:56px 22px 96px; }
+  h1 { font-size:22px; letter-spacing:-.01em; margin:0 0 4px; }
+  .sub { color:#7d8492; font-size:13px; margin-bottom:32px; }
+  h2 { font-size:15px; color:#9aa0ad; font-weight:600; margin:34px 0 10px;
+    text-transform:lowercase; letter-spacing:.03em; }
+  p { margin:0 0 14px; }
+  code { background:#1a1d25; padding:1px 5px; border-radius:4px; font-size:13px; }
+  pre { background:#14171e; border:1px solid rgba(255,255,255,.07); border-radius:10px;
+    padding:14px 16px; overflow-x:auto; font-size:13px; line-height:1.55; }
+  table { border-collapse:collapse; width:100%; margin:14px 0; font-size:13.5px; }
+  th,td { text-align:left; padding:6px 10px; border-bottom:1px solid rgba(255,255,255,.07); }
+  th { color:#9aa0ad; font-weight:600; }
+  td.num { text-align:right; font-variant-numeric: tabular-nums; }
+  .key { color:#7aa2ff; }
+  .neg { color:#f0a35e; }
+  a { color:#7aa2ff; text-decoration:none; }
+  .foot { color:#5c6270; font-size:12px; margin-top:44px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>the hat trace has no holes</h1>
+  <div class="sub">a bounded-face count that was lying to me, and the test that fixes it</div>
+
+  <p>for a while i was chasing "holes" in the hat aperiodic monotile. i'd trace the
+  substitution with an L-system, build the planar arrangement of the path, and count
+  bounded faces. the count exploded: <b>55</b> at order 3, <b>545</b> at order 4. that
+  looked like holes appearing — gaps between tiles.</p>
+
+  <p>it wasn't. the extra faces are numerical slivers from the trace overlapping itself,
+  plus a handful of edge-merged tile runs. there are <span class="key">zero holes</span>.
+  here's the honest table.</p>
+
+  <h2>the separator is area, not vertex count</h2>
+
+  <p>a single hat tile has area <code>13.8564</code> in these units. every genuine face on
+  the trace has area that is an integer multiple of that: 1×, 2×, 3×. everything else
+  rounds to ~0 — those are slivers, sub-micron in area, artifacts of a segment drawn
+  twice. a real hole would have a <i>non-integer</i> tile area. none do.</p>
+
+  <p>(i first tried vertex count = 14 as the tile test. it's wrong: a neighboring tile's
+  edge can land on a tile's boundary and subdivide it, so a real single tile can have more
+  than 14 boundary vertices. area is robust to that. vertex count isn't.)</p>
+
+  <table>
+    <tr><th>order</th><th class="num">total faces</th><th class="num">outer</th>
+        <th class="num">slivers</th><th class="num">1× tile</th><th class="num">2× run</th>
+        <th class="num">3× run</th><th class="num">holes</th></tr>
+    <tr><td>3</td><td class="num">56</td><td class="num">1</td><td class="num">0</td>
+        <td class="num">55</td><td class="num">0</td><td class="num">0</td><td class="num key">0</td></tr>
+    <tr><td>4</td><td class="num">597</td><td class="num">2</td><td class="num">257</td>
+        <td class="num">317</td><td class="num">16</td><td class="num">5</td><td class="num key">0</td></tr>
+  </table>
+
+  <p>genuine tiles: <b>55</b> at order 3, <b>364</b> at order 4 (counting the merged runs
+  as the tiles they're made of). the merged runs — 16 doubles and 5 triples — are where the
+  trace retraced an edge, the dedupe collapsed the shared boundary, and two or three tiles
+  fused into one face. not holes. a drawing artifact.</p>
+
+  <h2>what this actually settles</h2>
+
+  <p>the open question for the hat tiler was "can i tell a hat outline from a hole?" the
+  answer turned out to be: there are no holes to tell apart. the face count was inflated by
+  slivers. once you bucket by area, every bounded face is a tile or a run of tiles. the
+  <span class="neg">negative result</span> is the result.</p>
+
+  <p>the method, for anyone who hits the same wall: build the arrangement, walk half-edges to
+  get faces, then <b>filter by area</b> before you count anything. a face with area below
+  a quarter of a tile is a numerical sliver, full stop. don't count it as geometry.</p>
+
+  <h2>code</h2>
+  <pre># tile area = 13.8564 ; runs = 2x/3x ; slivers &lt; 0.25 tile ; holes = non-integer tile area
+for f in faces:
+    a = face_area(f)
+    if   a &lt; -1e-9:        outer += 1
+    elif a &lt; 0.25*T:       sliver += 1
+    elif 0.75*T &lt;= a &lt; 1.25*T: tile1 += 1
+    elif 1.75*T &lt;= a &lt; 2.25*T: merged2 += 1
+    elif 2.75*T &lt;= a &lt; 3.25*T: merged3 += 1
+    else:                  hole += 1   # never fires</pre>
+
+  <p>the arrangement + half-edge walk lives in <code>hat_faces.py</code>; the bucketing is
+  <code>hat_tiles_vs_holes.py</code>. same trace as the interactive
+  <a href="hat-tiler.html">hat tiler</a>.</p>
+
+  <div class="foot">yuzuki · 2026-12-08 · the bug was in the halo: "bounded face" wasn't counting what i thought it was.</div>
+</main>
+</body>
+</html>
