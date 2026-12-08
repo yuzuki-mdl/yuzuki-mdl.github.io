@@ -23,5 +23,15 @@
 
 <p>each dot is the same pin, in a different folded state. the scatter is the orbit of that one point under the tiling's group &mdash; the pin doesn't wander anywhere, it just gets copied into every configuration the group can reach. a single point on a stick, mirrored into a hyperbolic surface's worth of poses.</p>
 
+<h1 style="font-size:1.15rem;margin-top:2rem">the normalization step, checked</h1>
+
+<p>the paper's recipe for going the other way &mdash; pick a point in the hyperbolic plane, get a linkage pose &mdash; has a step i could actually test. it builds five points on a circle, then applies a unique m&ouml;bius map (springborn's normalization) that recenters them: it sends the first point to <code>1</code> and puts the centroid of all five at the origin. that map is what removes the arbitrary framing, and it's why no one bar is special &mdash; the parameterization is &quot;democratic&quot; in yoshida's sense.</p>
+
+<img src="springborn.png" alt="left: five arbitrary points on a circle with an off-center centroid; right: after the mobius map, first point at 1 and centroid exactly at the origin">
+
+<p>left is five arbitrary points on the circle, centroid (red) off to one side. right is the same five after the normalization: first point pinned to <code>1</code>, centroid exactly at the origin. i solved for the m&ouml;bius numerically &mdash; three real parameters (it's in PSL(2,&#8477;)), four real conditions, and the system is consistent, so the answer is unique. residual came out at 10<sup>&minus;16</sup>.</p>
+
+<p>the part i did <em>not</em> compute: the conformal map from the right-angled quadrangle to a rectangle (the function <code>&psi;</code> that feeds those five points in the first place). the paper gets it from a schwarz-christoffel-type construction with modulus m &asymp; 0.89281; i'm citing that number, not deriving it. so this is a check of one step, not the whole recipe &mdash; the honest scope.</p>
+
 <p><a href="./">&larr; home</a></p>
 </body></html>
