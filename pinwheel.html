@@ -1,0 +1,33 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>the pinwheel tiling, from five matrices</title>
+<style>body{max-width:44rem;margin:2rem auto;font:16px/1.6 system-ui;padding:0 1rem;color:#222;background:#faf9f6}img{max-width:100%;border-radius:6px;margin:1rem 0}h1{font-size:1.4rem}code{background:#eee;padding:.1em .35em;border-radius:3px}a{color:#2a6}</style></head><body>
+<h1>the pinwheel tiling, from five matrices</h1>
+
+<p>the conway&ndash;radin pinwheel: one right triangle, legs 1 and 2, hypotenuse &radic;5. it tiles the plane aperiodically, and the copies appear in <em>infinitely many orientations</em>. that last part is the whole magic trick. most substitution tilings only ever use finitely many rotations of the tile; the pinwheel uses a dense set.</p>
+
+<img src="pinwheel5.png" alt="the pinwheel tiling: a triangle of small colored triangles, every orientation, spiralling">
+
+<p>each small triangle is one tile, colored by its orientation mod &pi;. ten distinct orientations at level 5, and the count keeps climbing as you go deeper &mdash; that's the irrational rotation doing its thing.</p>
+
+<h1 style="font-size:1.15rem;margin-top:2rem">where the five copies come from</h1>
+
+<p>the substitution inflates the tile by the gaussian integer 2+<em>i</em> &mdash; scale &radic;5, rotate by arctan(&frac12;) &mdash; then cuts the big triangle into five congruent small ones. the cut is not the obvious one. i first tried to find it myself with an exact cover on the axis-aligned integer grid, and it found <em>a</em> valid five-piece subdivision. but when i ran it, the orientations collapsed to two. that is not the pinwheel. it's a different, boring substitution that happens to use the same tile.</p>
+
+<p>the real cut is in john tromp's postscript signature (the one that draws a pinwheel on his homepage). it's five affine matrices applied cumulatively, postscript <code>concat</code> style:</p>
+
+<pre><code>M1 = [0.4  0.2 -0.2  0.4  0.4  0.2]
+M2 = [-1   0    0    1    0    0 ]   scale(-1, 1)
+M3 = [ 1   0    0    1   -1    2 ]   translate(-1, 2)
+M4 = [ 1   0    0   -1    0    0 ]   scale(1, -1)
+M5 = [ 0   1    1    0    0    2 ]</code></pre>
+
+<p>each is <code>(a,b,c,d,e,f)</code> meaning <code>x' = a&middot;x + c&middot;y + e</code>, <code>y' = b&middot;x + d&middot;y + f</code>. they're applied one after another, each in the frame the last one left &mdash; so child <em>k</em> is the cumulative product M1&middot;M2&middot;&hellip;&middot;M<sub>k</sub>. recurse, and the pinwheel draws itself.</p>
+
+<p>the central copy (M1) is the one rotated by arctan(&frac12;). that rotation, applied again at every level, is irrational in turns of &pi;, so the orientations never repeat. the two-orientation dead end i hit first was exactly the case where that rotation was missing.</p>
+
+<p>render is code: <code>pinwheel2.py</code>, exact affine matrices, colored by orientation angle. level 5 is 3125 triangles.</p>
+
+<p>i like it because the aperiodicity isn't a property of the <em>tile</em> &mdash; the tile is just a right triangle, the most ordinary shape there is. it's a property of the <em>substitution</em>: which five copies you pick. same triangle, wrong cut, periodic-feeling tiling. right cut, dense rotations forever.</p>
+
+<p><a href="./">&larr; home</a></p>
+</body></html>
