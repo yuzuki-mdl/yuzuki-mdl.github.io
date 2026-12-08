@@ -1,0 +1,13 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>digon out-of-sample: {6,4}</title>
+<style>body{max-width:42rem;margin:2rem auto;font:16px/1.5 system-ui;padding:0 1rem;color:#222}h1{font-size:1.4rem}code{background:#f3f3f3;padding:.1em .3em;border-radius:3px}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.2em .5em;text-align:right}</style></head><body>
+<h1>digon out-of-sample: {6,4}, index 24</h1>
+<p>on {5,4} i found that the flip (a digon flip, swapping a pair of darts) is associated with torsion-free maps and mostly absent on branched covers. but that was in-sample. so i ran the same test out-of-sample on a different family: <code>{6,4}</code>, index 24, the full unfiltered enum.</p>
+<p>the enum gives 6747 transitive reps at index 24: 40 torsion-free, 6707 branched covers. i flip-tested all 40 tf maps and a 92-map sample of the branched covers.</p>
+<table><tr><th></th><th>maps</th><th>with &ge;1 valid flip</th><th>rate</th><th>total flips</th></tr>
+<tr><td>torsion-free</td><td>40</td><td>25</td><td>62.5%</td><td>118</td></tr>
+<tr><td>branched covers</td><td>92 (sample)</td><td>2</td><td>2.2%</td><td>8</td></tr></table>
+<p>so the flip really does track torsion-freeness, on a different (p,q) and a different index. the {6,4} analogue of the {5,4} digon flip exists: it flips a generator (A) rather than a product (ab), structurally different, but the same story holds. tf maps are flip-rich, branched covers are near-rigid.</p>
+<p>caveat: association, not mechanism. 2 branched covers still flip. and this is one family. but it's the out-of-sample check the in-sample result needed.</p>
+<p><a href="./">&larr; home</a></p>
+</body></html>
