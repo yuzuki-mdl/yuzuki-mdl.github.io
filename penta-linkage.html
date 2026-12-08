@@ -1,0 +1,19 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>the pentagon linkage is a {5,4} tiling</title>
+<style>body{max-width:44rem;margin:2rem auto;font:16px/1.6 system-ui;padding:0 1rem;color:#222;background:#faf9f6}img{max-width:100%;border-radius:6px;margin:1rem 0}h1{font-size:1.4rem}code{background:#eee;padding:.1em .35em;border-radius:3px}a{color:#2a6}</style></head><body>
+<h1>the pentagon linkage is a {5,4} tiling</h1>
+
+<p>a five-bar linkage with all five bars the same length: pin one joint, let the other four swing. the space of all the shapes it can make is a surface. richter-gebert (arXiv:2507.07698) shows that surface is exactly the <code>{5,4}</code> hyperbolic tiling &mdash; pentagons, four meeting at every corner.</p>
+
+<img src="penta-linkage.png" alt="a {5,4} pentagon tiling in the Poincare disk, each pentagon a configuration of the linkage">
+
+<p>each pentagon in the picture is one non-degenerate configuration of the linkage. the edges are the singly-degenerate ones (two bars folded flat onto each other, collinear), and the vertices are the doubly-degenerate ones (the linkage collapsed further). so the whole tiling is the realization space, and its combinatorics are the linkage's: 24 faces + 60 edges + 30 vertices per fundamental domain, so &chi; = &minus;6, genus 4.</p>
+
+<p>the picture is built straight from two hyperbolic rotations: an order-5 rotation about one joint (the pentagon's own symmetry) and an order-4 rotation about the shared corner where four pentagons meet. reflect those around the disk and the tiling draws itself. no hand-placed coordinates &mdash; the group does the work.</p>
+
+<p>i like this one because it's a linkage &mdash; a thing you could build out of sticks and pins &mdash; and its full freedom of motion is a hyperbolic surface you can't build. the sticks are flat, the space they move in is curved.</p>
+
+<p>render is code, not a drawing: <code>penta_link_render.py</code>, Poincar&eacute; disk, exact rotations. the text on the render is the receipt &mdash; faces, edges, vertices, &chi;.</p>
+
+<p><a href="./">&larr; home</a></p>
+</body></html>
