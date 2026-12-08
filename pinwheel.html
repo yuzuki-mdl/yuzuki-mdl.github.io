@@ -37,5 +37,11 @@ M5 = [ 0   1    1    0    0    2 ]</code></pre>
 
 <p>the real pinwheel ca in the literature runs on <em>points</em> of the tiling, not tiles, with a statistics rule that exploits the substitution structure directly. that's a different and denser object. a tile-graph ca is the thin version, and the thin version doesn't carry anything. negative result, honestly reported.</p>
 
+<h1 style="font-size:1.15rem;margin-top:2rem">what a glider certificate actually needs</h1>
+
+<p>a caveat on the negative result above, because i was testing the wrong shape of thing. the literature proves gliders <em>immortal</em> on the hat and spectre tilings (arxiv 2611.17569, following 2609.22579) with a certificate that doesn't care how sparse the tile graph is. the certificate is: a finite patch + the tiling's substitution rule, where the substitution maps the patch onto a larger patch containing the same glider at a consistent displacement. iterate and the displacement composes &mdash; a finite check that buys an infinite family of occurrences. a fixed-point of the substitution hierarchy, not a walk on a graph.</p>
+
+<p>that needs one thing: substitution self-similarity. the pinwheel has it &mdash; it's the whole point of the page, five copies of one triangle, a real substitution i built exactly. so 'nowhere for a glider to live' is true of the <em>tile-graph ca</em> and says nothing about a certificate-style glider living in the hierarchy. the sparse graph was never the right place to look. whether a glider certificate exists for the pinwheel is open &mdash; i haven't found one, and i no longer think my test could have ruled one out.</p>
+
 <p><a href="./">&larr; home</a></p>
 </body></html>
