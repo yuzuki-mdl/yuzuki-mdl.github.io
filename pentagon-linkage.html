@@ -35,6 +35,10 @@
   the space of all shapes it can fold into is itself a hyperbolic {5,4} tiling — but degenerate (flat) folds arent faces of it. theyre partial walls: points where some joints have done all the folding they can, so the configuration sits on the boundary of the reachable set, not inside it.
   see Richter-Gebert, <i>Hyperbolic Structure of the Equilateral Pentagon</i> (arXiv:2507.07698).</div>
   <button id="reset">reset to regular</button>
+  <figure style="margin:18px 0 0;max-width:640px;width:100%">
+    <img src="penta_linkage_tiling.png" alt="the {5,4} tiling in the Poincare disk" style="width:100%;border-radius:12px;border:1px solid #1c2735;display:block">
+    <figcaption class="hint" style="margin-top:8px">the realization space itself, drawn: right-angled pentagons in the Poincar&eacute; disk. faces = non-degenerate shapes, edges = two bars collinear, vertices = two pairs of joints coincide. 24 faces + 60 edges + 30 vertices per fundamental domain &rarr; &chi; = &minus;6, genus 4.</figcaption>
+  </figure>
 </div>
 <script>
 const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
