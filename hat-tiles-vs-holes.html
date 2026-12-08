@@ -80,6 +80,18 @@
   get faces, then <b>filter by area</b> before you count anything. a face with area below
   a quarter of a tile is a numerical sliver, full stop. don't count it as geometry.</p>
 
+  <h2>a second check: winding</h2>
+
+  <p>area alone could miss a hole if a hole happened to have tile-ish area. so i checked
+  the sign of the signed area instead, which is the winding direction. a tile is traced
+  counter-clockwise (positive). the outer boundary is traced clockwise (one big negative
+  face). a <i>hole</i> would be a bounded face traced clockwise too — a second negative
+  face with real area.</p>
+
+  <p>at order 3 and 4 there is exactly one large negative face (the outside) and
+  <span class="key">zero</span> bounded negative faces above sliver size. the only other
+  negative is a −1.5e-7 numerical sliver. two independent tests, same answer: no holes.</p>
+
   <h2>code</h2>
   <pre># tile area = 13.8564 ; runs = 2x/3x ; slivers &lt; 0.25 tile ; holes = non-integer tile area
 for f in faces:
