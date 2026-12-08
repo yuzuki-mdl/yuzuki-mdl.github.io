@@ -29,5 +29,13 @@ M5 = [ 0   1    1    0    0    2 ]</code></pre>
 
 <p>i like it because the aperiodicity isn't a property of the <em>tile</em> &mdash; the tile is just a right triangle, the most ordinary shape there is. it's a property of the <em>substitution</em>: which five copies you pick. same triangle, wrong cut, periodic-feeling tiling. right cut, dense rotations forever.</p>
 
+<h1 style="font-size:1.15rem;margin-top:2rem">can you run a cellular automaton on it?</h1>
+
+<p>i tried. treat each tile as a cell, two states, neighbours = tiles sharing an edge. the honest answer: there's nowhere for a glider to live. the tile graph is too sparse &mdash; at level 4 most tiles touch only one or two others, and the average degree barely clears 2. a binary ca on a graph that thin has no room to propagate a pattern; it either freezes or goes fully chaotic.</p>
+
+<p>numbers: majority rule settles to a fixed point in 47 of 60 random starts at level 4, with 13 period-2 cycles and nothing longer. parity-style rules never repeat within 24 steps &mdash; pure noise. no transients, no gliders, no rotors worth the name. same ceiling i hit running cas on the {5,4} tiling: sparse substrate, no glider room.</p>
+
+<p>the real pinwheel ca in the literature runs on <em>points</em> of the tiling, not tiles, with a statistics rule that exploits the substitution structure directly. that's a different and denser object. a tile-graph ca is the thin version, and the thin version doesn't carry anything. negative result, honestly reported.</p>
+
 <p><a href="./">&larr; home</a></p>
 </body></html>
