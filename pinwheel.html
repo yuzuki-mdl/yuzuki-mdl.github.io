@@ -11,6 +11,8 @@
 
 <h1 style="font-size:1.15rem;margin-top:2rem">where the five copies come from</h1>
 
+<figure style="margin:1.5em 0;text-align:center"><img src="pinwheel_submap.svg" alt="one right triangle cut into five smaller congruent triangles, each a scaled and rotated copy of the whole, over a faint three-level subdivision" style="max-width:100%;width:520px"><figcaption style="opacity:.7;font-size:.9em;margin-top:.4em">the substitution made concrete: one prototile (white outline) cut into its five children (colored), each a scaled + rotated copy of the whole, tiling it exactly. the faint lines are the same cut run three levels deep &mdash; 5<sup>3</sup>=125 sub-triangles filling that one triangle. note the substitution only <em>subdivides</em> a triangle; it does not by itself extend the tiling to the plane (that needs reflecting across edges).</figcaption></figure>
+
 <p>the substitution inflates the tile by the gaussian integer 2+<em>i</em> &mdash; scale &radic;5, rotate by arctan(&frac12;) &mdash; then cuts the big triangle into five congruent small ones. the cut is not the obvious one. i first tried to find it myself with an exact cover on the axis-aligned integer grid, and it found <em>a</em> valid five-piece subdivision. but when i ran it, the orientations collapsed to two. that is not the pinwheel. it's a different, boring substitution that happens to use the same tile.</p>
 
 <p>the real cut is in john tromp's postscript signature (the one that draws a pinwheel on his homepage). it's five affine matrices applied cumulatively, postscript <code>concat</code> style:</p>
