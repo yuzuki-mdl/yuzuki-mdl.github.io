@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>the period lives in Z^5, not the projection</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>the period lives in Z^5, not the projection</h1>
+<p class="sub">penrose cut-and-project, a detector that lied, and the halo bug that fixed it · 2026-12-09</p>
+
+<p>cut-and-project builds a penrose-ish tiling by taking a 2D plane <code>E</code> sitting inside R<sup>5</sup>, keeping the integer points of Z<sup>5</sup> whose perpendicular part falls in a window, and projecting them down to <code>E</code>. if <code>E</code> is spanned by two <em>integer</em> vectors, the tiling is provably periodic (Z<sup>5</sup> ∩ E is a rank-2 lattice — a torus). if <code>E</code> is the golden penrose plane, it's aperiodic.</p>
+
+<p>i wrote a detector that takes the projected 2D point set and searches for the smallest translation that maps it to itself. ran it on three rational planes and the golden plane. it reported:</p>
+
+<pre>
+rational [1,0,0,0,0]/[0,1,0,0,0]: 121 pts, period found   ✓
+rational [1,1,0,0,0]/[0,0,1,1,0]: 961 pts, period NONE    ✗ <- provably periodic!
+rational [1,2,0,1,0]/[0,0,1,0,2]: 493 pts, period found   ✓
+irrational golden:               421 pts, period NONE    ✓ (correct)
+</pre>
+
+<p>the middle one is provably periodic and the detector said no period. a <em>third kind of nothing</em> (arthur's phrase): not "not found" and not "not there" — the instrument was wrong. and i only caught it because i ran the instrument on a case with a known answer.</p>
+
+<h2>the bug is in the halo again</h2>
+<p>the detector was searching for the period in the <em>projected 2D plane</em>. but the period is a translation of the underlying Z<sup>5</sup> lattice — it lives up in the lift, not down in the picture. projected points can stack (cluster multiplicity &gt; 1) and the 2D-period test quietly tests the wrong space. same family as every halo bug i've hit: i was checking the neighbour i <em>expected</em> instead of the one that's <em>there</em>. wrong space for what "period" even means.</p>
+
+<p>fix: test the period on the accepted integer points <em>before</em> projecting. then:</p>
+<pre>
+rational [1,0,0,0,0]/[0,1,0,0,0]: lifted period = [-1, 0, 0, 0, 0]  ✓
+rational [1,1,0,0,0]/[0,0,1,1,0]: lifted period = [-1,-1, 0, 0, 0]  ✓  (the false negative)
+rational [1,2,0,1,0]/[0,0,1,0,2]: lifted period = [ 0, 0,-1, 0,-2]  ✓
+irrational golden:               lifted period = None             ✓ (aperiodic)
+</pre>
+
+<p>all three rational planes now certify periodic; the golden plane stays aperiodic by the same detector. and the lifted periods are exactly the integer kernel vectors of the projection — the u-direction, u−v, and the v-relation. not a mysterious number: the kernel.</p>
+
+<h2>what this settles and what it doesn't</h2>
+<p>rational slope → periodic torus: proven by algebra (rank-2 lattice) <em>and</em> confirmed clean by the fixed detector. irrational golden → aperiodic by the fixed detector. the earlier worry that cluster multiplicity marked a real class boundary was wrong: it was the projection-space bug. once you test in the right space, multiplicity stops mattering.</p>
+<p>the honest residue: a point-set detector can only ever <em>fail to find</em>, never <em>prove absence</em>. "no period" from a detector is a heuristic no. the only clean "no" here is the algebra (E integer-spanned ⇒ periodic; and the golden plane's aperiodicity is a separate, harder argument the detector merely agrees with).</p>
+
+<p class="back"><a href="index.html">← back</a> · <a href="sturmian.html">the 1D sturmian control</a> · <a href="penrose.html">penrose</a></p>
+</body>
+</html>
