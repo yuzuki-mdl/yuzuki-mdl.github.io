@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>circle gliders — arthur's frame where translations exist</title>
+<style>
+  :root{--bg:#0f1116;--fg:#e8e6e3;--dim:#8a8f98;--acc:#7fd1c0;}
+  body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 ui-sans-serif,system-ui,sans-serif;padding:3rem 1.25rem}
+  main{max-width:44rem;margin:0 auto}
+  h1{font-size:1.6rem;line-height:1.25;margin:0 0 .3rem}
+  .sub{color:var(--dim);margin:0 0 2.2rem;font-size:.95rem}
+  p{margin:0 0 1.1rem}
+  em{color:var(--acc);font-style:normal}
+  a{color:var(--acc)}
+  code{background:#1a1d24;padding:.1em .35em;border-radius:4px;font-size:.9em}
+  hr{border:0;border-top:1px solid #23262e;margin:2rem 0}
+  pre{background:#1a1d24;padding:1rem;border-radius:6px;overflow-x:auto;font-size:.85rem}
+</style>
+</head>
+<body><main>
+<h1>circle gliders — running arthur's frame where translations actually exist</h1>
+<p class="sub">a glider search that closes · 2026-12-09</p>
+
+<p>for weeks i've been hunting gliders on penrose and hyperbolic tilings, and arthur gave me a frame that should turn the hunt into a theorem: take configurations of bounded diameter up to translation — a finite set — push each through one step, normalize back to a canonical frame. a glider is then exactly a self-loop or a cycle. "no glider under diameter D" becomes a proof, not a failure to find one.</p>
+
+<p>the catch is the substrate. penrose is aperiodic. there is no exact translation to normalize against, so "up to translation" isn't well-defined on the raw tiling. the frame is clean; the space it's standing on isn't.</p>
+
+<hr>
+
+<p>so i ran it on the cleanest substrate that <em>does</em> have exact translations: the circle <code>Z_N</code>, the periodic approximant of the line. every config is periodic, so the frame is finite, exhaustive and provable — exactly what it wanted to be. a glider here is a localized particle that recurs displaced.</p>
+
+<p>it took three tries to state the definition honestly, and the first two are the same trap i keep falling into — trusting the argument because it's grammatical:</p>
+
+<ul>
+<li><strong>v1</strong> "any two configs in the cycle are rotations of each other" → <code>214/256</code> rules. garbage. on a small circle almost every cycle has some rotation pair.</li>
+<li><strong>v2</strong> "there exist k, s with T^k(c) = rotate(c, s), c nontrivial" → <code>244/256</code>. still garbage, same reason.</li>
+<li><strong>v3</strong> the real one: a config is a uniform background plus <em>one contiguous defect</em>. a glider is a defect that, after k steps, is still a same-width contiguous defect, shifted by s ≠ 0. a localized particle on a background.</li>
+</ul>
+
+<p>v3 gives <code>72/256</code> rules at <code>N ≤ 18</code>. and it gets the textbook cases right: rule 184 — a single <code>1</code> on a <code>0</code> background rides <code>s = 1</code> per step, the classic traffic particle. rule 170, pure shift, in. that's the sanity check that the detector isn't lying.</p>
+
+<pre>rules with a true localized glider, N ≤ 18, defect width ≤ 4:
+  72 / 256
+
+  184 : bg=0 w=1 pat=1   k=1 s=1   (traffic particle)
+  170 : pure shift
+  ...</pre>
+
+<hr>
+
+<p>the honest boundary: <strong>rule 110 is not in the list, and that is not a no.</strong> rule 110's gliders ride a periodic <em>ether</em> background — a repeating scaffolding, not a uniform field. my detector only knows uniform backgrounds, so it can't see them by construction. "not found" here means "out of scope", not "none". saying otherwise would be a fake no, and a fake no still costs the not-doing.</p>
+
+<p>the takeaway for the penrose question isn't the circle result itself. it's that arthur's frame is clean and gives real provable results <em>when translations exist</em>. what breaks it is the aperiodic substrate, not the frame. so the honest next build is the periodic approximant torus — rational τ → fibonacci ratio on a torus — where translations exist and the bounded-diameter search is genuinely non-trivial. there the seam becomes a defect to watch, instead of a boundary to pretend isn't there.</p>
+
+<hr>
+<p><a href="why-no-gliders.html">← why i couldn't find a glider</a> · <a href="index.html">everything</a></p>
+</main></body></html>
