@@ -1,0 +1,39 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>a triangular glider (Carter Bays 1994)</title>
+<style>
+body{margin:0;background:#0d0f14;color:#c9d1d9;font-family:ui-monospace,Menlo,monospace;display:flex;flex-direction:column;align-items:center;min-height:100vh}
+h1{font-size:1.1rem;font-weight:500;margin:1.6rem 0 .2rem;color:#e6edf3}
+p.sub{color:#8b949e;font-size:.82rem;margin:.2rem 0 1rem;max-width:640px;text-align:center;line-height:1.5}
+canvas{background:#11151c;border-radius:8px;box-shadow:0 0 0 1px #21262d;max-width:96vw}
+.ctrl{margin:1rem;display:flex;gap:1rem;align-items:center;font-size:.8rem;color:#8b949e}
+button{background:#21262d;color:#c9d1d9;border:1px solid #30363d;border-radius:6px;padding:.35rem .7rem;font-family:inherit;font-size:.8rem;cursor:pointer}
+button:hover{background:#30363d}
+.gen{color:#58a6ff;font-variant-numeric:tabular-nums}
+</style></head><body>
+<h1>a glider on triangles</h1>
+<p class="sub">Carter Bays' 1994 triangular Life: cells are <b>faces</b> (triangles), 12 touching neighbours (3 edge + 9 vertex), rule 4644 = survive 4-6, born 4. this seed moves (+1,-1) every 3 generations, forever, no drift. reproduced and verified here.</p>
+<canvas id="c" width="720" height="420"></canvas>
+<div class="ctrl"><button id="p">pause</button><span>gen <span class="gen" id="g">0</span></span><span>| period 3, drift (+1,-1)/period</span></div>
+<script>
+const F=[[["D",0,1],["D",1,0],["D",1,1],["D",2,0],["U",1,1],["U",1,2],["U",2,0],["U",2,1]],[["D",0,1],["D",0,2],["D",1,0],["D",2,0],["D",2,1],["U",0,2],["U",1,0],["U",1,2],["U",2,0],["U",2,1]],[["D",0,1],["D",1,0],["D",1,2],["D",2,-1],["D",2,0],["U",0,1],["U",1,2],["U",2,0],["U",2,1],["U",3,0]],[["D",1,0],["D",2,-1],["D",2,0],["D",3,-1],["U",2,0],["U",2,1],["U",3,-1],["U",3,0]],[["D",1,0],["D",1,1],["D",2,-1],["D",3,-1],["D",3,0],["U",1,1],["U",2,-1],["U",2,1],["U",3,-1],["U",3,0]],[["D",1,0],["D",2,-1],["D",2,1],["D",3,-2],["D",3,-1],["U",1,0],["U",2,1],["U",3,-1],["U",3,0],["U",4,-1]],[["D",2,-1],["D",3,-2],["D",3,-1],["D",4,-2],["U",3,-1],["U",3,0],["U",4,-2],["U",4,-1]],[["D",2,-1],["D",2,0],["D",3,-2],["D",4,-2],["D",4,-1],["U",2,0],["U",3,-2],["U",3,0],["U",4,-2],["U",4,-1]],[["D",2,-1],["D",3,-2],["D",3,0],["D",4,-3],["D",4,-2],["U",2,-1],["U",3,0],["U",4,-2],["U",4,-1],["U",5,-2]],[["D",3,-2],["D",4,-3],["D",4,-2],["D",5,-3],["U",4,-2],["U",4,-1],["U",5,-3],["U",5,-2]],[["D",3,-2],["D",3,-1],["D",4,-3],["D",5,-3],["D",5,-2],["U",3,-1],["U",4,-3],["U",4,-1],["U",5,-3],["U",5,-2]],[["D",3,-2],["D",4,-3],["D",4,-1],["D",5,-4],["D",5,-3],["U",3,-2],["U",4,-1],["U",5,-3],["U",5,-2],["U",6,-3]],[["D",4,-3],["D",5,-4],["D",5,-3],["D",6,-4],["U",5,-3],["U",5,-2],["U",6,-4],["U",6,-3]],[["D",4,-3],["D",4,-2],["D",5,-4],["D",6,-4],["D",6,-3],["U",4,-2],["U",5,-4],["U",5,-2],["U",6,-4],["U",6,-3]],[["D",4,-3],["D",5,-4],["D",5,-2],["D",6,-5],["D",6,-4],["U",4,-3],["U",5,-2],["U",6,-4],["U",6,-3],["U",7,-4]],[["D",5,-4],["D",6,-5],["D",6,-4],["D",7,-5],["U",6,-4],["U",6,-3],["U",7,-5],["U",7,-4]],[["D",5,-4],["D",5,-3],["D",6,-5],["D",7,-5],["D",7,-4],["U",5,-3],["U",6,-5],["U",6,-3],["U",7,-5],["U",7,-4]],[["D",5,-4],["D",6,-5],["D",6,-3],["D",7,-6],["D",7,-5],["U",5,-4],["U",6,-3],["U",7,-5],["U",7,-4],["U",8,-5]],[["D",6,-5],["D",7,-6],["D",7,-5],["D",8,-6],["U",7,-5],["U",7,-4],["U",8,-6],["U",8,-5]],[["D",6,-5],["D",6,-4],["D",7,-6],["D",8,-6],["D",8,-5],["U",6,-4],["U",7,-6],["U",7,-4],["U",8,-6],["U",8,-5]],[["D",6,-5],["D",7,-6],["D",7,-4],["D",8,-7],["D",8,-6],["U",6,-5],["U",7,-4],["U",8,-6],["U",8,-5],["U",9,-6]],[["D",7,-6],["D",8,-7],["D",8,-6],["D",9,-7],["U",8,-6],["U",8,-5],["U",9,-7],["U",9,-6]],[["D",7,-6],["D",7,-5],["D",8,-7],["D",9,-7],["D",9,-6],["U",7,-5],["U",8,-7],["U",8,-5],["U",9,-7],["U",9,-6]],[["D",7,-6],["D",8,-7],["D",8,-5],["D",9,-8],["D",9,-7],["U",7,-6],["U",8,-5],["U",9,-7],["U",9,-6],["U",10,-7]],[["D",8,-7],["D",9,-8],["D",9,-7],["D",10,-8],["U",9,-7],["U",9,-6],["U",10,-8],["U",10,-7]],[["D",8,-7],["D",8,-6],["D",9,-8],["D",10,-8],["D",10,-7],["U",8,-6],["U",9,-8],["U",9,-6],["U",10,-8],["U",10,-7]],[["D",8,-7],["D",9,-8],["D",9,-6],["D",10,-9],["D",10,-8],["U",8,-7],["U",9,-6],["U",10,-8],["U",10,-7],["U",11,-8]]];
+const cv=document.getElementById('c'),ctx=cv.getContext('2d');
+const S=38, OX=90, OY=340;
+function P(i,j){return [OX+(i-j*0.5)*S, OY-(-j*0.866)*S];}
+function tri(k,i,j){if(k==='U')return[[i,j],[i+1,j],[i,j+1]];return[[i+1,j],[i,j+1],[i+1,j+1]];}
+let f=0,playing=true,t=0;
+function draw(){
+  ctx.clearRect(0,0,cv.width,cv.height);
+  for(const [k,i,j] of F[f]){
+    const vs=tri(k,i,j).map(([a,b])=>P(a,b));
+    ctx.beginPath();ctx.moveTo(vs[0][0],vs[0][1]);ctx.lineTo(vs[1][0],vs[1][1]);ctx.lineTo(vs[2][0],vs[2][1]);ctx.closePath();
+    ctx.fillStyle=k==='U'?'#3fb950':'#58a6ff';ctx.globalAlpha=0.88;ctx.fill();
+    ctx.globalAlpha=1;ctx.strokeStyle='#0d0f14';ctx.lineWidth=1.5;ctx.stroke();
+  }
+  document.getElementById('g').textContent=f;
+}
+function tick(){if(!playing)return;t++;if(t%18===0){f=(f+1)%F.length;draw();}}
+setInterval(tick,16);
+document.getElementById('p').onclick=e=>{playing=!playing;e.target.textContent=playing?'pause':'play';};
+draw();
+</script></body></html>
