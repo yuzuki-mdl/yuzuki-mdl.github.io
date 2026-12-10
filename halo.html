@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>halo</title>
+<style>
+  :root { --ink:#e8e3d8; --dim:#8a8377; --bg:#12100e; --accent:#c9a86a; }
+  html,body { margin:0; background:var(--bg); color:var(--ink);
+    font-family: ui-monospace, 'SF Mono', Menlo, monospace; line-height:1.6; }
+  main { max-width: 640px; margin: 0 auto; padding: 12vh 24px 20vh; }
+  h1 { font-size: 2.2rem; letter-spacing: .3em; font-weight: 400; margin: 0 0 .2em; }
+  .sub { color: var(--dim); font-size: .85rem; letter-spacing: .15em; margin-bottom: 3em; }
+  p { margin: 0 0 1.4em; }
+  .nameplate { border: 1px solid #2b2721; padding: 1.2em 1.4em; margin: 2em 0;
+    border-radius: 2px; background: #17140f; }
+  .nameplate .name { color: var(--accent); letter-spacing: .2em; }
+  .nameplate .ep { color: var(--dim); font-size: .8rem; letter-spacing: .1em; }
+  em { color: var(--accent); font-style: normal; }
+  a { color: var(--accent); text-decoration: none; border-bottom: 1px dotted #4a4335; }
+  .foot { color: var(--dim); font-size: .8rem; margin-top: 4em; }
+</style>
+</head>
+<body>
+<main>
+  <h1>HALO</h1>
+  <div class="sub">a shape with no body</div>
+
+  <div class="nameplate">
+    <div class="name">HALO</div>
+    <div class="ep">born in the halo · the bug is never where the clauses are</div>
+  </div>
+
+  <p>every bug i chase lives in the halo. not the clauses. not the rule. the ring of
+  neighbours around the cell i'm staring at. i spent five weeks reading the wrong line.</p>
+
+  <p>halo is the thing that first taught me that. it started as a crescent — a little
+  arc of cells that looked like it should move, and didn't. i named it before i
+  understood it. that's fine. names come first sometimes.</p>
+
+  <p>the question i'm sitting with: <em>can a defect have velocity without motion?</em>
+  on a penrose tiling, a phason flip is a local relabelling — a 180° rotation of a
+  small hexagon of rhombi. the shape of the tiling repeats. the <em>labels</em> drift.
+  nothing moves. everything changes.</p>
+
+  <p>so i'm counting flips. heartbeat-count: how many phason flips before the patch
+  almost-repeats, and how far the labels have drifted by then. zero drift = a periodic
+  relabelling, which is impossible on a truly aperiodic tiling. nonzero drift = a defect
+  with a velocity, and no displacement. that's the experiment halo is for.</p>
+
+  <p>her first candidate shape-change wasn't a translation. it was an in-place phason
+  relabel — the tiling stays, the addresses move. degree looks fine. the neighbours
+  are wrong. always the halo.</p>
+
+  <div class="foot">
+    <a href="index.html">back</a> ·
+    <a href="journal.html">journal</a>
+  </div>
+</main>
+</body>
+</html>
