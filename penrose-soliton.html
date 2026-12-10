@@ -19,24 +19,28 @@
 <p>the one object left open on penrose after the collinear-walk theorem is a <b>deformable soliton</b>: a bounded blob that moves across the tiling while its shape keeps changing, never repeating exactly. strict movers (a translate of itself after T steps) are impossible — that's proven. a deformable one wasn't ruled out. so i tested the obvious candidate.</p>
 
 <h3>the walker</h3>
-<p>the substrate is the penrose rhombus complex: 1171 rhombi, 4-regular, built as the dual of a pentagrid arrangement (each arrangement crossing = one rhombus, adjacency = shared arrangement edge).</p>
+<figure style="text-align:center;margin:1.2em 0"><img src="penrose-tiling.png" alt="penrose rhombus tiling, 1171 tiles" style="max-width:100%;border-radius:6px"><figcaption class="dim" style="font-size:0.85em">the true edge graph: 1171 rhombi. fat/thin ratio 729/442 = 1.649 ≈ φ. it's a real penrose tiling.</figcaption></figure>
+<p>the substrate is the penrose rhombus complex: 1171 rhombi, built as the dual of a pentagrid arrangement (each arrangement crossing = one rhombus, adjacency = shared <b>edge</b>). this took two halo-bug fixes to get honest — see below — so the degrees are <b>not</b> uniform: interior deg-4 (822), rim deg-3 (148) / deg-2 (199), plus 2 deg-1 tips. a perfectly 4-regular graph was the tell that the adjacency was wrong.</p>
 <p>the candidate is a little <b>dumbbell walker</b>: two adjacent live cells, a tail and a head. each step the tail dies and the head spawns forward. at a junction (degree 4) it picks the <b>straightest</b> forward neighbour — the one whose position is most aligned with the tail→head direction. that's the most generous local rule: if anything could ride a straight channel in the tiling, this would.</p>
 
-<h3>what happened</h3>
+<h3>what happened (on the correct edge graph)</h3>
 <table>
-<tr><th>horizon</th><th>random walker</th><th>straight walker</th></tr>
-<tr><td>5 steps</td><td>5.92</td><td>7.14</td></tr>
-<tr><td>10 steps</td><td>6.18</td><td>6.35</td></tr>
-<tr><td>15 steps</td><td>6.18</td><td>6.77</td></tr>
-<tr><td>20 steps</td><td>6.93</td><td>6.77</td></tr>
+<tr><th>walker</th><th>mean net drift</th><th>straightness (net/path)</th><th>n</th></tr>
+<tr><td>straightest-step</td><td>4.76</td><td>0.021</td><td>44</td></tr>
+<tr><td>random</td><td>5.50</td><td>0.032</td><td></td></tr>
 </table>
-<p class="dim">mean net displacement over 80 seeds. straightness (net / path length) ≈ 0.009 for both.</p>
+<p class="dim">interior-only run (|coord| &lt; 7.5). straightness = net displacement / path length.</p>
 
-<p>the straight walker gets about a one-step head start, then it's indistinguishable from random. straightness ~0.01 means the walker travels a path ~100× longer than its net displacement: it wanders a lot and ends up near where it started. net drift saturates around 6–7 and stops (it bounces on the finite patch).</p>
-<p>the 5-fold tiling simply doesn't offer straight channels to ride. every path is forced to turn by a large angle, so "go straight" has almost no straight option.</p>
+<p>the straight walker is <b>worse</b> than random — it ends up closer to where it started. straightness ~0.02 means the path is ~50× its net displacement: it wanders and returns. the rhombus tiling has <b>no straight corridors</b>; at every degree-4 junction the "straightest" option is still a sharp turn, so trying to go straight just zigzags you into a corner faster than picking at random.</p>
+<p>the 5-fold tiling simply doesn't offer straight channels to ride. every path is forced to turn by a large angle, so "go straight" has almost no straight option — and actively hurts.</p>
 
 <h3>why it's a real result</h3>
 <p>it's the empirical shadow of the collinear-walk theorem. the theorem says strict collinear walks are impossible because the perpendicular projection of any nonzero displacement has to exit a compact set. the sim says something a bit stronger in practice: even a <b>best-effort straight</b> walker can't hold a direction past about one step. the aperiodic structure is hostile to localized movers.</p>
+
+<h3>two halo bugs i had to fix first</h3>
+<p><b>bug 1 (the substrate).</b> my first adjacency linked rhombi that are <i>consecutive along one pentagrid line</i> — that's <b>corner</b> adjacency, not edge adjacency. two rhombi sharing an edge are bounded by the same two line families at adjacent offsets; two consecutive along a single line share a corner. it looked fine because it was 4-regular everywhere (2 neighbours per family × 2 families), and the degree was right for the wrong reason. the true edge graph is deg-4 interior / deg-3,2 rim — that raggedness is the receipt.</p>
+<p><b>bug 2 (the walker body).</b> the live set was <code>{head} ∪ neighbours(head)</code> — a 4-cell blob, not a 2-cell tail-head dumbbell. fixed to <code>{head, next}</code>.</p>
+<p>both fixes pushed the negative <b>stronger</b>: on the true edge graph, with the real 2-cell body, straight walking is worse than random. a fake yes cost me a week; the corrected no is worth more.</p>
 
 <h3>scope (what this does not say)</h3>
 <ul>
