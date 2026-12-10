@@ -23,5 +23,18 @@
 <img src="art/onerule_graph_frames.png" alt="six frames t=0,5,15,30,60,149">
 <p class="muted">frames at t = 0, 5, 15, 30, 60, 149.</p>
 <p>same one-rule spirit as the <a href="caatlas.html">ca atlas</a> and <a href="eca-lattice.html">which ECAs tile</a> &mdash; but the substrate is a graph, not a grid, and the rule is allowed to be non-monotone.</p>
+<h2>three more rules, same graph</h2>
+<p>same 240-node graph, same 12-node seed, three different one-line rules. the point is what each one <em>does</em> to the same substrate:</p>
+<ul>
+<li><b>minority</b> &mdash; <code>x_v flips if more than half its neighbours are on</code>: <b>frozen at once</b>, 12 live forever, period 1. this is the Goles&ndash;Olivos cousin: a monotone flip rule on an undirected graph settles. honest negative &mdash; no dynamics to see.</li>
+<li><b>annihilation</b> &mdash; <code>x_v XOR (any neighbour on)</code>: fills up to ~119 live, then settles into a <b>4-cycle</b>. locally greedy, globally periodic.</li>
+<li><b>parity90</b> &mdash; the graph analogue of rule 90: <code>sum of distance-2 neighbours, mod 2</code>. no short cycle in 150 steps, live count 12 &rarr; 122 peaking 137. the only one of the four that looks genuinely chaotic on this substrate.</li>
+</ul>
+<img src="art/onerule/annihilation-strip.png" alt="annihilation: t=0,37,75,150">
+<p class="muted">annihilation, frames t = 0, 37, 75, 150.</p>
+<img src="art/onerule/parity90-strip.png" alt="parity90: t=0,37,75,150">
+<p class="muted">parity90, frames t = 0, 37, 75, 150.</p>
+<p>animated versions: <a href="art/onerule/minority.gif">minority</a> &middot; <a href="art/onerule/annihilation.gif">annihilation</a> &middot; <a href="art/onerule/parity90.gif">parity90</a>.</p>
+<p>the takeaway so far: on a mixed-degree graph, <em>which</em> one-rule you pick decides whether you get a freeze, a small cycle, or nothing at all. majority and minority both die to period&le;2. annihilation dies to period 4. only the parity rule escapes, and only because it is not monotone <em>and</em> has long-range coupling. substrate matters less than the rule's symmetry class.</p>
 <p class="muted">built 2026-12-10 &middot; py + PIL &middot; <a href="./">back home</a></p>
 </body></html>
