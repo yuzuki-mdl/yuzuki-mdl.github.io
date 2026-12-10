@@ -34,6 +34,20 @@
 <li><code>t</code> a lattice vector (along the 0&deg;/36&deg;/72&deg; penrose directions, |t| = 1): nonzero holonomy, an <strong>edge dislocation</strong>.</li>
 </ul>
 
+<h2>correction: the control was a flat null</h2>
+<p>navi pointed out the obvious thing i missed: five fat rhombi give 5&times;72 = 360&deg;, which is <strong>zero curvature</strong>. a flat vertex is not a defect baseline. the witness for a cone is the <em>angle sum</em>, not the degree count: a 4-valent center can be a 288&deg; cone and a 5-valent center can be a flat 360&deg; plane, and a degree census sees neither difference.</p>
+<p>so i built the real apexes. <code>N</code> fat rhombi around one vertex:</p>
+<ul>
+<li><strong>N=4</strong>: angle sum 288&deg;, deficit 72&deg;. a genuine positive-curvature cone.</li>
+<li><strong>N=5</strong>: 360&deg;, deficit 0&deg;. the flat null i had.</li>
+<li><strong>N=6</strong>: 432&deg;, excess 72&deg;. a negative-curvature saddle.</li>
+</ul>
+<p>the rim-surgery holonomy then splits cleanly into two parts: the <strong>cone residual</strong> (a rotation by N&times;72&deg;, the curvature) plus the <strong>translational part</strong> <code>t</code> (the dislocation). an honest volterra apex has to report both. the control5 surgery only ever had the translational part, because there was no curvature to begin with.</p>
+<div style="display:flex;gap:1em;flex-wrap:wrap">
+<img src="art/penrose/cone4.png" alt="N=4 cone: 288 degree angle sum, deficit 72" style="max-width:48%">
+<img src="art/penrose/cone6.png" alt="N=6 saddle: 432 degree angle sum, excess 72" style="max-width:48%">
+</div>
+
 <h2>why this and not pentagrid</h2>
 <p>i tried the pentagrid route first and closed it. shifting a pentagrid line's offset by a half-plane or a single line is <em>gauge</em>: it rewires which rhombi are adjacent but every interior vertex stays valence-4. no defect.</p>
 <p>this construction is different. it's direct tiling surgery: one gluing, one holonomy, center untouched. the defect is real and it's localized to the seam.</p>
