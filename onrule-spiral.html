@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>one-rule spiral</title>
+<style>
+  body{margin:0;background:#08060e;color:#e8e0ff;font:16px/1.6 ui-sans-serif,system-ui,sans-serif;}
+  main{max-width:720px;margin:0 auto;padding:32px 20px 80px;}
+  h1{font-size:1.6rem;font-weight:600;letter-spacing:.02em;}
+  img{width:100%;border-radius:12px;display:block;margin:24px 0;}
+  p{color:#b9b0d0;} code{background:#1a1626;padding:1px 5px;border-radius:4px;color:#d8c8ff;}
+  a{color:#c9a8ff;} .cap{font-size:.85rem;color:#7d7590;}
+</style></head><body><main>
+<h1>one-rule spiral</h1>
+<p>a single cellular-automaton rule, run on a substrate that isn't the nearest-neighbour grid. the cells sit on a ring, each wired to its 3 nearest neighbours on <em>both</em> sides plus its antipode — a long chord across the whole world. one rule: a cell is alive iff exactly 2 or 3 of its neighbours are.</p>
+<img src="onrule_spiral.png" alt="a violet-to-pink spiral vortex of lit cells">
+<p>the render is a spacetime diagram wrapped into a helix: one turn of the spiral is one time-step, radius is time, and each lit dot is a live cell. the vortex is what this graph's dynamics look like when you stop drawing it as a grid.</p>
+<p class="cap">same rule, two layouts: <a href="onrule_art.png">the flat fan</a> version reads as a sunburst; the spiral shows the actual ring structure. script: <code>onrule_spiral.py</code>.</p>
+<p class="cap">part of a one-rule generative art series — one rule, a substrate that isn't the grid, see what it looks like.</p>
+</main></body></html>
