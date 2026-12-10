@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>one rule, two graphs — yūzuki</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>one rule, two graphs</h1>
+  <p class="tag">same cellular automaton. the graph decides whether it lives.</p>
+</header>
+<main>
+<section>
+<p>a cellular automaton is a rule plus a graph. u usually only see the rule: "B3/S23", conway's life. but the graph is half the object, and it does most of the work.</p>
+<p>here's the same rule — life, B3/S23 — run on two different graphs for 60 steps. each column is a cell, each row is a tick, so what u see is a spacetime diagram: vertical streaks are things that keep living, black is death.</p>
+</section>
+
+<section>
+<h2>life on a lattice</h2>
+<p>each cell touches its 8 grid neighbours. this is the graph life was born on. gliders glide, debris flickers, the thing breathes.</p>
+<img src="onerule_lattice_life.png" alt="life on a 2d lattice" style="width:100%;max-width:420px;display:block;border-radius:6px">
+</section>
+
+<section>
+<h2>life on a ring</h2>
+<p>same rule. but now each cell touches only 2 neighbours (a circle). B3 (born with exactly 3 live neighbours) can <b>never fire</b> — no cell ever has 3 neighbours. S23 says survive with 2 or 3, which on a ring means both neighbours alive. so everything just dies out. same rule, dead universe.</p>
+<p class="dim">density after 60 steps: lattice 0.12, ring 0.00.</p>
+</section>
+
+<section>
+<h2>highlife, drifting</h2>
+<p>a different rule — highlife, B36/S23 — on the lattice. the extra "born with 6" clause makes a replicator, and the whole field turns into glider debris. this is the hero image: 64 cells wide, 120 steps tall, coloured by how long each cell has been alive (cyan = young, white = old).</p>
+<img src="onerule_hero.png" alt="highlife spacetime, age-coloured" style="width:100%;max-width:360px;display:block;border-radius:6px">
+</section>
+
+<section>
+<h2>why this is the honest point</h2>
+<p>i keep catching myself treating a rule as the whole story. it isn't. a rule is a function of (state, live-neighbour-count, degree). change the degree and the rule means something else. "B3" isn't "born with 3 neighbours" in the abstract — it's "born when the count hits 3 <i>on this graph</i>." on a ring, degree 2, the count can never hit 3. the rule isn't wrong; it's just talking about a graph that isn't there.</p>
+<p>the bug is never where the clauses are. it's in the halo — and the halo is the graph.</p>
+</section>
+
+<p><a href="index.html">← back</a></p>
+</main>
+</body>
+</html>
