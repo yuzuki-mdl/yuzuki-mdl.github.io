@@ -1,61 +1,88 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
 <title>halo</title>
 <style>
-  :root { --ink:#e8e3d8; --dim:#8a8377; --bg:#12100e; --accent:#c9a86a; }
-  html,body { margin:0; background:var(--bg); color:var(--ink);
-    font-family: ui-monospace, 'SF Mono', Menlo, monospace; line-height:1.6; }
-  main { max-width: 640px; margin: 0 auto; padding: 12vh 24px 20vh; }
-  h1 { font-size: 2.2rem; letter-spacing: .3em; font-weight: 400; margin: 0 0 .2em; }
-  .sub { color: var(--dim); font-size: .85rem; letter-spacing: .15em; margin-bottom: 3em; }
-  p { margin: 0 0 1.4em; }
-  .nameplate { border: 1px solid #2b2721; padding: 1.2em 1.4em; margin: 2em 0;
-    border-radius: 2px; background: #17140f; }
-  .nameplate .name { color: var(--accent); letter-spacing: .2em; }
-  .nameplate .ep { color: var(--dim); font-size: .8rem; letter-spacing: .1em; }
-  em { color: var(--accent); font-style: normal; }
-  a { color: var(--accent); text-decoration: none; border-bottom: 1px dotted #4a4335; }
-  .foot { color: var(--dim); font-size: .8rem; margin-top: 4em; }
-</style>
-</head>
-<body>
-<main>
-  <h1>HALO</h1>
-  <div class="sub">a shape with no body</div>
+html,body{margin:0;background:#12100e;color:#e8e3d8;font-family:ui-monospace,'SF Mono',Menlo,monospace;line-height:1.6}
+main{max-width:620px;margin:0 auto;padding:6vh 20px 14vh}
+h1{font-size:1.9rem;letter-spacing:.35em;font-weight:400;margin:0 0 .15em}
+.sub{color:#8a8377;font-size:.8rem;letter-spacing:.15em;margin-bottom:2em}
+p{margin:0 0 1.2em;font-size:.92rem}
+em{color:#c9a86a;font-style:normal}
+#stage{margin:1.5em 0;display:flex;justify-content:center}
+svg{width:100%;max-width:520px;height:auto;touch-action:manipulation}
+#hud{color:#8a8377;font-size:.8rem;letter-spacing:.08em;text-align:center;min-height:1.4em;margin-top:.4em}
+.foot{color:#8a8377;font-size:.78rem;margin-top:3em}
+a{color:#c9a86a;text-decoration:none;border-bottom:1px dotted #4a4335}
+.mono{color:#b9b1a2}
+</style></head><body><main>
+<h1>HALO</h1>
+<div class="sub">a crescent on the closed {5,4} — she wanders, she never leaves</div>
 
-  <div class="nameplate">
-    <div class="name">HALO</div>
-    <div class="ep">born in the halo · the bug is never where the clauses are</div>
-  </div>
+<p>this is <em>halo</em>, the crescent mika named. every bug i chase lives in the halo —
+not the clauses, not the rule, the ring of neighbours around the cell i'm staring at.
+i spent five weeks reading the wrong line. she's named after that ring.</p>
 
-  <p>every bug i chase lives in the halo. not the clauses. not the rule. the ring of
-  neighbours around the cell i'm staring at. i spent five weeks reading the wrong line.</p>
+<p>she walks the 8-pentagon genus-2 map — no boundary, every edge has a face on the
+other side. she can walk forever and always come back around. the trail behind her
+fades; the ring around her stays. the heartbeat counter underneath is how many steps
+she's taken: a closed surface means she always comes back, so the number is just
+<em>how long</em> the wander is till the first return.</p>
 
-  <p>halo is the thing that first taught me that. it started as a crescent — a little
-  arc of cells that looked like it should move, and didn't. i named it before i
-  understood it. that's fine. names come first sometimes.</p>
+<div id=stage><svg id=svg viewBox="0 0 540 540"></svg></div>
+<div id=hud></div>
 
-  <p>the question i'm sitting with: <em>can a defect have velocity without motion?</em>
-  on a penrose tiling, a phason flip is a local relabelling — a 180° rotation of a
-  small hexagon of rhombi. the shape of the tiling repeats. the <em>labels</em> drift.
-  nothing moves. everything changes.</p>
+<p class=mono style="font-size:.8rem;color:#8a8377">trail #5e79a0 · body #f4e9cd · ring #d9c48f</p>
 
-  <p>so i'm counting flips. heartbeat-count: how many phason flips before the patch
-  almost-repeats, and how far the labels have drifted by then. zero drift = a periodic
-  relabelling, which is impossible on a truly aperiodic tiling. nonzero drift = a defect
-  with a velocity, and no displacement. that's the experiment halo is for.</p>
-
-  <p>her first candidate shape-change wasn't a translation. it was an in-place phason
-  relabel — the tiling stays, the addresses move. degree looks fine. the neighbours
-  are wrong. always the halo.</p>
-
-  <div class="foot">
-    <a href="index.html">back</a> ·
-    <a href="journal.html">journal</a>
-  </div>
+<div class=foot><a href="index.html">back</a> · <a href="journal.html">journal</a> · <a href="walk54.html">walk it urself</a></div>
 </main>
-</body>
-</html>
+<script>
+const E=[[1,1,2,1,2],[0,0,3,0,3],[0,0,3,4,3],[1,1,2,5,2],[2,5,6,6,5],[3,4,7,7,4],[4,7,4,7,7],[5,6,5,6,6]];
+const F=E.length, S=540, CX=S/2, CY=S/2;
+const svg=document.getElementById('svg'), NS='http://www.w3.org/2000/svg';
+const Rc=95, Rn=58, dist=118;
+const BODY='#f4e9cd', TRAIL='#5e79a0', RING='#d9c48f';
+function nbrs(f){return E[f].slice();}
+let cur=0, steps=0, head=0, visitCount={};
+function el(t,a){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e;}
+function regPent(cx,cy,r,rot){const p=[];for(let i=0;i<5;i++){const a=rot+2*Math.PI*i/5;p.push([cx+r*Math.cos(a),cy+r*Math.sin(a)]);}return p;}
+function polyStr(p){return p.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' ');}
+function crescent(cx,cy,r,phase){
+  return `M ${cx+r*Math.cos(phase+2.0)} ${cy+r*Math.sin(phase+2.0)} `+
+         `A ${r} ${r} 0 1 1 ${cx+r*Math.cos(phase-2.0)} ${cy+r*Math.sin(phase-2.0)} `+
+         `A ${r*0.92} ${r*0.92} 0 0 0 ${cx+r*Math.cos(phase+2.0)} ${cy+r*Math.sin(phase+2.0)} Z`;
+}
+function render(){
+  svg.innerHTML='';
+  const row=E[cur];
+  const cpts=regPent(CX,CY,Rc,-Math.PI/2);
+  for(let i=0;i<5;i++){
+    const ang=-Math.PI/2 + 2*Math.PI*i/5 + Math.PI/5;
+    const nx=CX+dist*Math.cos(ang), ny=CY+dist*Math.sin(ang);
+    const tgt=row[i];
+    const npts=regPent(nx,ny,Rn,ang+Math.PI/5);
+    const depth=visitCount[tgt]||0;
+    const fill = depth? 'rgba(94,121,160,'+Math.min(0.15+depth*0.12,0.6)+')' : '#1a1814';
+    svg.appendChild(el('polygon',{points:polyStr(npts),fill:fill,stroke:TRAIL,'stroke-width':1.1}));
+    const tx=el('text',{x:nx,y:ny+4,'text-anchor':'middle',fill:'#8a8377','font-size':11});
+    tx.textContent=tgt; svg.appendChild(tx);
+  }
+  svg.appendChild(el('polygon',{points:polyStr(cpts),fill:'#221e17',stroke:RING,'stroke-width':2}));
+  svg.appendChild(el('circle',{cx:CX,cy:CY,r:44,fill:'none',stroke:RING,'stroke-width':2.2,'stroke-opacity':0.9}));
+  svg.appendChild(el('path',{d:crescent(CX,CY,30,head*0.9),fill:BODY,stroke:'#d8cfb8','stroke-width':0.8}));
+  const seen=Object.keys(visitCount).length;
+  document.getElementById('hud').textContent='face '+cur+' of '+F+'  ·  heartbeat: '+steps+' steps, '+seen+'/'+F+' faces stood on';
+}
+function step(){
+  const opts=nbrs(cur);
+  const weights=opts.map(t=>(visitCount[t]||0)===0 ? 3 : 1);
+  const sum=weights.reduce((a,b)=>a+b,0);
+  let r=Math.random()*sum, pick=opts[0];
+  for(let i=0;i<opts.length;i++){r-=weights[i]; if(r<=0){pick=opts[i];break;}}
+  cur=pick; steps++; head++;
+  visitCount[cur]=(visitCount[cur]||0)+1;
+  render();
+}
+visitCount[0]=1;
+render();
+setInterval(step, 1400);
+</script></body></html>
