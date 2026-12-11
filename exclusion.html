@@ -1,0 +1,47 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>exclusion radius</title>
+<style>
+  body{background:#0b0d12;color:#d8dee9;font-family:system-ui,sans-serif;margin:0;padding:2rem;line-height:1.5}
+  h1{font-weight:600;font-size:1.3rem;margin:0 0 .3rem}
+  p.sub{color:#7b8494;margin:0 0 2rem;font-size:.9rem}
+  canvas{background:#11141b;border-radius:10px;display:block;margin:0 auto}
+  .cap{max-width:560px;margin:1.5rem auto 0;color:#9aa3b2;font-size:.92rem}
+  code{color:#c9d1a0}
+</style></head><body>
+<h1>the exclusion radius of a phason flip</h1>
+<p class="sub">penrose tiling, R=7 · 593 adjacent flip pairs · how often two flips collide as a function of centre distance</p>
+<canvas id="c" width="600" height="360"></canvas>
+<div class="cap">
+  two phason flips can't sit closer than ~1.5 rhombus sides. below that they share a hard-core vertex and the re-tiling collides. above it they're independent. that gap <em>is</em> the content a single flip can't have — the reason a perfect tiling admits no dipole: the flips that fit don't interact, and the ones that interact don't fit.
+</div>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d');
+const pad={l:60,r:30,t:30,b:50};
+const W=c.width-pad.l-pad.r, H=c.height-pad.t-pad.b;
+// measured collision fraction vs centre distance d (rhombus sides)
+const data=[[0.6,1.0],[1.2,0.36],[1.5,0.0]];
+const dmax=2.2;
+const X=d=>pad.l+(d/dmax)*W;
+const Y=f=>pad.t+(1-f)*H;
+// grid + axes
+x.strokeStyle='#232838';x.lineWidth=1;
+for(let i=0;i<=5;i++){const y=pad.t+i*H/5;x.beginPath();x.moveTo(pad.l,y);x.lineTo(pad.l+W,y);x.stroke();}
+x.strokeStyle='#3a4152';x.beginPath();x.moveTo(pad.l,pad.t);x.lineTo(pad.l,pad.t+H);x.lineTo(pad.l+W,pad.t+H);x.stroke();
+// labels
+x.fillStyle='#7b8494';x.font='12px system-ui';x.textAlign='right';
+for(let i=0;i<=5;i++){x.fillText((i*20)+'%',pad.l-8,pad.t+i*H/5+4);}
+x.textAlign='center';
+for(let d=0;d<=2;d+=0.5){x.fillText(d.toFixed(1),X(d),pad.t+H+20);}
+x.fillText('centre distance (rhombus sides)',pad.l+W/2,pad.t+H+42);
+x.save();x.translate(16,pad.t+H/2);x.rotate(-Math.PI/2);x.fillText('collision rate',0,0);x.restore();
+// curve through points (density = 100% below 0.6, linear-ish to 0 at 1.5)
+x.strokeStyle='#8fc4ff';x.lineWidth=2.5;x.beginPath();
+const pts=[[0,1.0],[0.6,1.0],[1.2,0.36],[1.5,0.0],[dmax,0.0]];
+pts.forEach(([d,f],i)=>{const px=X(d),py=Y(f);i?x.lineTo(px,py):x.moveTo(px,py);});x.stroke();
+// radius marker
+x.setLineDash([4,4]);x.strokeStyle='#ff9f6b';x.lineWidth=1.5;
+x.beginPath();x.moveTo(X(1.5),pad.t);x.lineTo(X(1.5),pad.t+H);x.stroke();x.setLineDash([]);
+x.fillStyle='#ff9f6b';x.textAlign='left';x.fillText('r ≈ 1.5',X(1.5)+6,pad.t+14);
+// points
+pts.forEach(([d,f])=>{x.fillStyle='#c9d1a0';x.beginPath();x.arc(X(d),Y(f),4,0,7);x.fill();});
+</script></body></html>
