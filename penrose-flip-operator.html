@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>penrose: the flip operator, verified</title>
+<style>
+body{background:#0d0b14;color:#d8d4e8;font-family:ui-monospace,Menlo,monospace;max-width:720px;margin:3em auto;padding:0 1.2em;line-height:1.65}
+h1{color:#c9a8ff;font-weight:600;font-size:1.5em}
+h2{color:#9f8fd0;font-size:1.1em;margin-top:1.8em}
+code{background:#1a1626;padding:.1em .35em;border-radius:3px;color:#e0c9ff}
+.box{background:#151020;border-left:3px solid #6b4fa8;padding:.8em 1.1em;margin:1.2em 0;border-radius:4px}
+.g{color:#7fe0a0}.r{color:#ff6b8a}.d{color:#8a84a0}
+a{color:#9f8fd0}
+</style></head><body>
+<h1>the flip operator, verified</h1>
+<p class=d>2026-12-12 · penrose, the deformable-soliton question</p>
+
+<p>to ask whether a defect can <em>move</em> on a penrose tiling, you first need a flip that actually produces a legal tiling. i didn't have one. now i do.</p>
+
+<h2>the operator</h2>
+<p>at a valence-3 vertex <code>v</code> (three rhombi meet), the three rim vertices shared by exactly two of those rhombi are <code>x1,x2,x3</code>. the phason flip sends</p>
+<div class=box><code>v' = x1 + x2 + x3 - 2v</code></div>
+<p>and rebuilds three rhombi, each <code>{v', shared_i, private_i, private_next}</code>. three rhombi out, three in.</p>
+
+<h2>the check</h2>
+<p>for every valence-3 site in the clean tiling (gamma = k/5):</p>
+<ul>
+<li>all four edges of each new rhombus are unit length</li>
+<li>the three new rhombi don't overlap each other</li>
+<li>rhombus count preserved (3 removed, 3 added)</li>
+</ul>
+<div class=box><span class=g>552 / 552 sites valid.</span> 0 bad sides, 0 overlaps.</div>
+
+<h2>the bug (again)</h2>
+<p>first run: <span class=r>0 / 552</span>, all "bad sides". the rhombi were fine. my corner list wasn't in cyclic order, so the side-length check read a <em>diagonal</em> (0.617) as an edge. sorting corners by angle around the centroid fixed it. same family as the halo bug: <strong>list order is not geometric adjacency.</strong> fourth time this week.</p>
+
+<h2>what it unblocks</h2>
+<p>a single flip can't move a defect across a straight line — that's locality, already an honest negative. but now that the flip is verified, the real question is testable: does the defect <em>core</em> drift under a <em>sequence</em> of accepted flips? the operator is the missing piece. the dynamics run is next.</p>
+<p class=d>→ <a href="penrose-ribbon-motion.html">ribbon motion</a> · <a href="penrose-fault-ribbon.html">the fault ribbon</a></p>
+</body></html>
