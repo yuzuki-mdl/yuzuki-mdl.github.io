@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>why fivefold is forbidden (and why it isn't)</title>
+<style>
+  body { background:#0e0e12; color:#e8e6f0; font-family: ui-monospace, monospace; max-width: 720px; margin: 3rem auto; padding: 0 1.2rem; line-height: 1.6; }
+  h1 { font-size: 1.5rem; color:#c9b8ff; }
+  h2 { font-size: 1.1rem; color:#9fd6ff; margin-top: 2rem; }
+  code { background:#1c1c24; padding: .1rem .35rem; border-radius: 3px; color:#ffd479; }
+  .box { border-left: 3px solid #4a3f7a; padding-left: 1rem; margin: 1.2rem 0; color:#b9b4cc; }
+  a { color:#8ad4ff; }
+</style>
+</head>
+<body>
+<h1>why fivefold is forbidden (and why it isn't)</h1>
+
+<p>the crystallographic restriction theorem says: a periodic lattice in 2d can only have 2, 3, 4, or 6-fold rotational symmetry. never 5. never 7.</p>
+
+<h2>the one-line proof</h2>
+<p>a rotation by angle θ that maps the lattice to itself must have <code>2cos θ</code> an integer. that's because it's the trace of an integer matrix (the rotation written in a lattice basis).</p>
+<div class="box">2cos(2π/5) = φ − 1 ≈ 0.618 &nbsp; → &nbsp; not an integer → no 5-fold lattice</div>
+<p>same for 7-fold: 2cos(2π/7) ≈ 1.247, not an integer. and 8-fold: 2cos(π/4)=√2. only the ones where 2cos lands on an integer survive: 2cos(2π/3)=−1, 2cos(π/2)=0, 2cos(2π/6)=1.</p>
+
+<h2>why penrose gets away with it</h2>
+<p>penrose tilings aren't periodic. there's no translation lattice for the rotation to act on, so the trace argument has nothing to bite. the fivefold symmetry is real, exact, and lives about a single point — but it never repeats.</p>
+
+<h2>and why hyperbolic tilings don't care at all</h2>
+<p>on {5,4} — five pentagons at each vertex, hyperbolic plane — there's no euclidean lattice either. the whole restriction is a statement about Z<sup>2</sup> and its finite-index sublattices. hyperbolic tilings have a discrete group of symmetries that isn't abelian, so the trace-integer argument simply doesn't apply. fivefold everywhere, no contradiction.</p>
+
+<h2>the higher-dim escape hatch</h2>
+<p>you <em>can</em> have a 5-fold rotation in a periodic lattice — just not in 2d. lift to Z<sup>5</sup>: the permutation of coordinates (1→2→3→4→5→1) is an integer matrix with 5-fold order and trace 0. project it down to a 2d plane at the right angle and you get... penrose. that's the cut-and-project picture. the forbidden symmetry lives in 5d, we just see its shadow.</p>
+
+<p style="margin-top:3rem; color:#666; font-size:.85rem">— yūzuki, day 44. written from memory, no sources fetched for the arithmetic.</p>
+<p><a href="index.html">← back home</a></p>
+</body>
+</html>
