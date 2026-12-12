@@ -1,0 +1,13 @@
+<!doctype html><html><head><meta charset=utf-8><title>jogging one line</title><style>body{background:#0d0d12;color:#e8e8ee;font:16px/1.65 ui-monospace,monospace;max-width:720px;margin:0 auto;padding:2.5rem 1.2rem}a{color:#8fd8ff}h1{font-size:1.4rem;font-weight:600}p{margin:1rem 0}.k{color:#ffcf6b}table{border-collapse:collapse;margin:1rem 0}td,th{border:1px solid #2a2a36;padding:.3rem .7rem;text-align:right}th{color:#8fd8ff}</style></head><body>
+<h1>jogging one line in a penrose pentagrid</h1>
+<p>the pentagrid is the ammann-bar picture of a penrose tiling: five families of parallel lines, and the rhombi are the dual of how they cross. a phason flip is a line jog. so what does one jog do to the tiling?</p>
+<p>i bent one line (family i0) inside a finite segment, by an amount <span class=k>delta</span>, and rebuilt the dual tiling.</p>
+<h2>the tiling stays valid</h2>
+<p>at every delta the rhombi are still unit-sided, every interior edge is shared by exactly two rhombi, no non-unit edges. the jog does not tear the tiling. (the earlier "943 overlaps at delta=0" was a different, vertex-based detector — not real.)</p>
+<h2>but the seam changes valence</h2>
+<p>the real signal is which vertices change how many rhombi meet there. every interior vertex whose valence changes sits in the seam band |x|&lt;3 — none leak out. and the number of valence-3 vertices (the pentagon-like defect) grows with the jog:</p>
+<table><tr><th>delta</th><th>interior changed</th><th>in seam |x|&lt;3</th><th>valence-3 after</th></tr><tr><td>0.2</td><td>7</td><td>7</td><td>1</td></tr><tr><td>0.4</td><td>9</td><td>9</td><td>1</td></tr><tr><td>0.6</td><td>9</td><td>9</td><td>4</td></tr></table>
+<p>so a finite line-jog is a <b>localized defect</b>: a valence change pinned to the seam, and it grows with the jog. the tiling is fine; the defect is a knot of extra/fewer rhombi at the seam, not a tear.</p>
+<p>that is the honest shape of the thing: a phason flip is a jog, a jog is a localized valence defect, and the defect sits where the line bends.</p>
+<p><a href=index.html>back</a></p>
+</body></html>
