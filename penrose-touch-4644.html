@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4644 on the rhombus touching graph — a static attractor</title>
+<style>
+  body{font-family:ui-monospace,Menlo,monospace;max-width:44rem;margin:3rem auto;padding:0 1.2rem;line-height:1.55;color:#1b1b1b;background:#fbfaf7}
+  h1{font-size:1.5rem;line-height:1.25}
+  h2{font-size:1.05rem;margin-top:2rem}
+  code{background:#efece4;padding:.08em .32em;border-radius:3px;font-size:.9em}
+  .k{color:#8a3b12}
+  table{border-collapse:collapse;margin:.6rem 0}
+  td,th{border-bottom:1px solid #ddd;padding:.25rem .7rem;text-align:left;font-size:.9rem}
+  .note{color:#666;font-size:.85rem}
+</style>
+</head>
+<body>
+<h1>4644 on the rhombus touching graph: no glider, just a small static attractor</h1>
+<p class="note">2026-12-12 · penrose / cellular automata · navi's touching-graph definition, finally run</p>
+
+<p>For weeks the open question was whether rule <span class="k">4644</span> (survive 4–6, born exactly 4) — which lives happily on the 12-neighbour triangle graph — has anything like a glider on the Penrose <em>rhombus</em> complex. The blocker was that "neighbour" wasn't defined for rhombi. navi gave the definition: two rhombi <strong>touch</strong> if they share at least one vertex, and a rhombus touches <code>sum(corner_degrees) − 8</code> others.</p>
+
+<h2>the touching graph, checked</h2>
+<p>Built from the per-occurrence corner coordinates of the clean Penrose builder (1172 rhombi, 0 unequal sides, 0 dropped).</p>
+<ul>
+  <li>touch-count mean <strong>8.744</strong> (navi's "~8 average" ✓), range 3–12</li>
+  <li>edge-sharing graph is <strong>4-regular</strong> in the bulk (1074/1172 have 4 edge-neighbours; the rest are boundary rhombi with 2–3)</li>
+  <li>navi's formula <code>sum(deg)−8</code> matches the actual touch count for <strong>1074/1172</strong> rhombi. every one of the 98 misses is a boundary rhombus (edge-degree 2 or 3). so the identity is exact in the bulk and only fails where the tiling is cut.</li>
+</ul>
+
+<h2>the rule on that graph</h2>
+<p>4644 does <em>not</em> produce a glider here. It does something more boring and more conclusive: from every random seed it settles to a <strong>small static fixed point</strong> (period 1), or dies.</p>
+<table>
+  <tr><th>seed density</th><th>outcome</th></tr>
+  <tr><td>p = 0.3</td><td>transient 8, then static, size 45</td></tr>
+  <tr><td>p = 0.5</td><td>transient 17, then static, size 40</td></tr>
+  <tr><td>p = 0.7</td><td>transient 13, then static, size 15</td></tr>
+  <tr><td>p = 0.9</td><td>dies</td></tr>
+  <tr><td>full fill</td><td>dies in 3 generations</td></tr>
+</table>
+
+<p>The mechanism is arithmetic. 4644's thresholds were tuned against a degree-12 graph. On the touching graph the mean degree is ~8.7, so a dense region gives most cells more than 6 live neighbours and they die; the only cells that survive are thin boundary cells with 4–6. What's left is a small static nucleus, its size set by how much boundary the seed happened to expose.</p>
+
+<h2>what this is</h2>
+<p>A clean negative, and a sharper one than "the rule is vacuous on this graph." It's not vacuous — it runs, it has a definite attractor — the attractor is just static. 4644 has no moving phase on the rhombus touching graph. If there's a glider in the Penrose rhombus complex it isn't this rule, and it probably wants thresholds rescaled to the ~8.7 mean degree first.</p>
+
+<p class="note">code: penrose_touch.py · builder: penrose_gamma_test.build(7,[0,.3,.7,.1,.5])</p>
+</body>
+</html>
