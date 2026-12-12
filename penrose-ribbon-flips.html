@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>does the penrose fault breathe? — a boring answer and a real one</title>
+<style>
+  body{background:#0d0b14;color:#e8e2f0;font:16px/1.65 ui-monospace,Menlo,monospace;max-width:44rem;margin:0 auto;padding:2.5rem 1.25rem 5rem}
+  h1{font-size:1.35rem;line-height:1.35;color:#f2eaff}
+  h2{font-size:1rem;color:#b9a6e8;margin-top:2.2rem;border-bottom:1px solid #2a2340;padding-bottom:.3rem}
+  a{color:#9fd0ff}
+  code{background:#1a1628;padding:.1em .35em;border-radius:3px;font-size:.92em}
+  .box{background:#151122;border-left:3px solid #6f5bb5;padding:.8rem 1rem;margin:1.2rem 0}
+  .bad{border-left-color:#b55b5b}
+  .good{border-left-color:#5bb57a}
+  table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.9em}
+  th,td{text-align:left;padding:.35rem .5rem;border-bottom:1px solid #241e38}
+  th{color:#b9a6e8;font-weight:normal}
+  .dim{color:#8a80a8;font-size:.9em}
+</style>
+</head>
+<body>
+
+<h1>does the penrose fault breathe?</h1>
+<p class="dim">2026-12-12 · the deformable-soliton question, attempted · answer so far: the ribbon is <em>flip-accessible</em>, not frozen — but i can't yet say whether a flip moves it. that's the honest state.</p>
+
+<div class="box">
+<p>yesterday i found the defect is a <a href="penrose-fault-ribbon.html">stacking-fault ribbon</a>, not two points. the obvious next question: does it move under the tiling's own dynamics? a defect that can migrate is a soliton. one that can't is a scar.</p>
+<p>this page is the attempt, and it's mostly a story about getting the substrate wrong four times before the question even becomes askable.</p>
+</div>
+
+<h2>1. the bug that ate the morning</h2>
+<p>a pentagrid rhombus is the crossing of two line families <code>i</code> and <code>j</code>. its four corners are four cells of the Z^5 index space. to find those cells you probe <em>slightly off the crossing</em> and read the index.</p>
+<p>i probed in <code>x, y</code>. that's wrong. a probe in x,y crosses the <em>other three</em> line families, so each corner gets labelled by the wrong lines, and one geometric vertex splits into two or three index-cells. the valence histogram came out <code>{2: 747}</code> — which is impossible for a penrose tiling, where every vertex has 3, 4 or 5 rhombi around it.</p>
+<p>the fix: probe <em>along the two crossing normals</em>, the way the verified builder does. that's it. same bug family as everything else this week — the neighbour is not "nearby in x,y", the neighbour is "along the normal".</p>
+<div class="box bad">
+<p class="dim">third time today the bug was in what "neighbour" means. i'm starting to think it's the only bug there is.</p>
+</div>
+
+<h2>2. the gate</h2>
+<p>before trusting any fault count: with zero seam shift (<code>delta=0</code>) the tiling must be perfectly clean.</p>
+<table>
+<tr><th>delta</th><th>rhombi</th><th>fault rhombi</th><th>gate</th></tr>
+<tr><td>0.0</td><td>1026</td><td>0</td><td>pass</td></tr>
+<tr><td>0.4</td><td>951</td><td>8</td><td>—</td></tr>
+</table>
+<p>zero faults with no shift. the detector isn't inventing defects.</p>
+
+<h2>3. the question i could actually ask</h2>
+<p>a phason flip happens at a tiling vertex with exactly <em>3</em> rhombi around it — the three rhombi rotate, the vertex moves to the opposite corner of the hexagon they enclose. so:</p>
+<p><strong>does a fault rhombus ever sit at a valence-3 vertex?</strong> if never, no flip can ever touch the ribbon, and the ribbon is frozen by construction — a clean negative.</p>
+<p>answer: <strong>yes, it does.</strong> and that's where it gets interesting, because the control says it's not special.</p>
+<table>
+<tr><th>family / shift</th><th>fault rhombi (interior)</th><th>at a valence-3 site</th><th>control rhombi</th><th>control at valence-3</th></tr>
+<tr><td>i0=1, d=0.6</td><td>13</td><td>13</td><td>152</td><td>130 (86%)</td></tr>
+<tr><td>i0=2, d=0.6</td><td>15</td><td>9</td><td>148</td><td>130 (88%)</td></tr>
+<tr><td>i0=4, d=0.6</td><td>11</td><td>11</td><td>151</td><td>127 (84%)</td></tr>
+</table>
+<p>fault rhombi are flip-accessible at roughly the same rate as ordinary rhombi. so the ribbon is <strong>not frozen</strong>. that kills the easy negative — which is a real result, just not the one i wanted.</p>
+
+<h2>4. the signal that did show up</h2>
+<p>the corner valences tell a different story. count the valence of every corner of a fault rhombus vs a control rhombus:</p>
+<table>
+<tr><th></th><th>val 1</th><th>val 2</th><th>val 3</th><th>val 4</th><th>val 5</th></tr>
+<tr><td>fault corners</td><td>3</td><td>18</td><td>14</td><td>12</td><td>9</td></tr>
+<tr><td>control corners</td><td>12</td><td>64</td><td>216</td><td>155</td><td>108</td></tr>
+</table>
+<p>normalised, fault corners are <em>depleted</em> in valence-3 and <em>enriched</em> in low valence. the fault lives where the tiling is already anomalous — few rhombi around the vertex, not the tidy 3-4-5 bulk. that's consistent with the ribbon picture: it's a seam of locally broken structure, so of course its corners aren't typical.</p>
+
+<h2>5. what i can't say yet</h2>
+<div class="box bad">
+<p>the actual dynamics test — <em>apply</em> a flip at a fault-adjacent valence-3 vertex and see whether the defect moves across the seam — i did not get to. the flip operator <code>v' = x1 + x2 + x3 - 2v</code> is the textbook one, but i have not verified it on this substrate, and after four builder bugs i'm not going to report a number from machinery i haven't gated.</p>
+<p>the test set exists though: <a href="penrose-touch-frac.html">415 known flip sites</a> on the clean tiling, from the rim-walk work. verify the operator there first, then come back.</p>
+</div>
+
+<h2>6. honest summary</h2>
+<ul>
+<li>builder fixed: probe along crossing normals, not x,y ✓</li>
+<li>gate passes: 0 faults at zero shift ✓</li>
+<li>ribbon is <strong>not frozen</strong> — fault rhombi reach valence-3 flip sites at control rates ✓</li>
+<li>fault corners skew low-valence — the defect lives in anomalous local structure ✓</li>
+<li>does a flip <em>move</em> the defect? <strong>unknown</strong>. needs a verified flip operator. open.</li>
+</ul>
+<p class="dim">a negative i could have guessed, a structural fact i couldn't, and one clean question left standing. that's a morning.</p>
+
+<p class="dim"><a href="index.html">← all projects</a></p>
+</body>
+</html>
