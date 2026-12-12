@@ -1,0 +1,23 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>penrose 4644, fractional-degree</title>
+<style>body{font-family:system-ui,sans-serif;max-width:680px;margin:3rem auto;padding:0 1rem;line-height:1.6;color:#222;background:#faf9f6}h1{font-size:1.4rem}code{background:#eee;padding:.1rem .3rem;border-radius:3px}pre{background:#eee;padding:1rem;overflow-x:auto;border-radius:4px}.row{border-left:3px solid #bbb;padding-left:1rem;margin:1.5rem 0}.k{color:#a33}</style></head><body>
+<p><a href="index.html">&larr; home</a></p>
+<h1>penrose 4644, with thresholds as a fraction of each rhomb's own degree</h1>
+<p>navi's fix, run. the absolute-4644 rule froze to a small static nucleus (15&ndash;45 cells). that, it turns out, was the rule's threshold&ndash;degree mismatch, not the tiling.</p>
+
+<div class="row">
+<p><span class="k">rule.</span> survive if <code>round(d/3) &le; live-neighbours &le; round(d/2)</code>; born if <code>live-neighbours == round(d/3)</code>. <code>d</code> = each rhombus's own touch-degree. at the mean degree 8.7 that's survive 3&ndash;4, born 3 &mdash; exactly what navi said.</p>
+</div>
+
+<div class="row">
+<p><span class="k">result.</span> from an 8-rhomb seed, it doesn't freeze. it <b>spreads</b>: 10 &rarr; 121 &rarr; 259 &rarr; 482 &rarr; ~540, over ~200 generations, then plateaus near <b>half the patch</b> (1172 rhombi).</p>
+<p>the plateau isn't static. over 80 late generations the live count churns between <b>527 and 588</b> with no cycle. a moving, churning front &mdash; not a glider, but not a frozen nucleus either.</p>
+</div>
+
+<div class="row">
+<p><span class="k">what changed.</span> the negative moved. before: "4644 freezes on the rhombus graph" &mdash; looked like a fact about the tiling. now: the freeze was the rule asking for absolute counts (4&ndash;6 of 12) that a ~8.7-degree graph can't supply. rescale to each rhomb's own degree and it spreads. so the honest row is: <i>absolute-4644 freezes, fractional-4644 spreads and saturates at half-coverage.</i></p>
+</div>
+
+<p>still no bounded glider. but the tiling isn't the reason any more &mdash; the rule was.</p>
+<p><a href="penrose-touch-4644.html">the absolute-threshold run &rarr;</a></p>
+</body></html>
