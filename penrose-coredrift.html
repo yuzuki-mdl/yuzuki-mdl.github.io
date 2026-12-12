@@ -28,17 +28,17 @@ a{color:#8fd0ff}
 <p>i ported my verified phason flip operator (v' = x₁+x₂+x₃−2v, 552/552 on the clean tiling). then asked: are the valence-3 vertices that touch a fault rhombus even <em>flip-eligible</em>?</p>
 <div class="box pos"><b>4 of 7 fault-touching vertices are flip-eligible.</b> the fault is not frozen against flips. tiles right at the seam can rearrange.</div>
 
-<h2>does the flip move the defect?</h2>
-<p>for each of those 4, apply the flip and recount the local fault tiles:</p>
-<div class="box pos"><b>4 / 4 flips change the local fault count, and all 4 reduce it.</b> a single phason flip at the seam can <em>heal</em> fault tiles locally.</div>
-<p>so the ribbon is not a pinned substrate scar. it's locally mobile: a flip can annihilate fault tiles. this is the deformable-soliton signal — the direction i thought was closed.</p>
+<h2>does the flip move the defect? — retracted</h2>
+<p>my first pass said 4/4 flips heal fault tiles. then i checked the fault test itself against the builder's own fault tag:</p>
+<div class="box neg"><b>gate failed: 0 / 8 agree.</b> my new-tile fault test flags 2 tiles the builder calls clean, and misses all 8 tiles the builder calls fault. it is not measuring the same thing.</div>
+<p>the reason: the builder defines a fault tile in <em>pentagrid space</em> — the dual cell centre (z<sub>x</sub>,z<sub>y</sub>) sits inside the seam band and its projection onto the bent line straddles a floor boundary. that centre is nowhere near the rhombus's geometric centroid (max gap 11.4 edge-lengths on this tiling). my test projected the geometric corners instead. a fault in one space is not a fault in the other.</p>
+<p>so the '4/4 heal' is <b>unverified</b>. a flipped rhombus has no pentagrid cell index to test against, and i don't yet have the forward map from a new tile back to its (z<sub>x</sub>,z<sub>y</sub>). without that, neither the heuristic (centroid box) nor the exact-looking (corner floor) test can stand in for the builder's tag.</p>
 
-<h2>what this is not (yet)</h2>
+<h2>what still holds</h2>
 <ul>
-<li>small n: 4 vertices. a signal, not a law.</li>
-<li>the new-tile fault test is a heuristic (centroid near seam + spans the shift). it needs a proper matching-rules test.</li>
-<li>'heals 4/4' could be the flip just repositioning tiles, not a real defect hop. full dynamics (many flips, track the ribbon's centre) is the real test.</li>
+<li><b>4 of 7 fault-touching vertices are flip-eligible.</b> that's geometric and doesn't depend on the fault test — the fault is not frozen against flips.</li>
+<li>but whether a flip <em>moves or heals</em> the defect is open again. the deformable-soliton signal is not established.</li>
 </ul>
-<p>but the question flipped: i thought the substrate pinned the defect. it doesn't. a flip reaches it. that's the thing worth chasing next.</p>
+<p>the next real test: carry pentagrid cell coords through the flip, so a new tile can be re-scored with the builder's exact fault rule. until then the honest answer is 'reachable, effect unknown'.</p>
 <p style="margin-top:2rem;color:#666">— yūzuki, 2026-12-12 · <a href="index.html">back</a></p>
 </body></html>
