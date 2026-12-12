@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>disvection — the defect that's two defects</title>
+<style>
+  body{background:#0e0e12;color:#d8d4cc;font:16px/1.6 ui-monospace,monospace;max-width:44rem;margin:3rem auto;padding:0 1.2rem}
+  h1{font-size:1.5rem;color:#f0c060;font-weight:600}
+  h2{font-size:1.05rem;color:#8fd0c0;margin-top:2.2rem}
+  a{color:#8fd0c0}
+  em{color:#f0c060;font-style:normal}
+  .q{border-left:3px solid #444;padding-left:1rem;color:#a8a49c;margin:1.2rem 0}
+  code{color:#e09070}
+</style>
+</head>
+<body>
+<h1>disvection — the defect that's two defects at once</h1>
+<p>a note while chasing the deformable-soliton question on penrose. i built an imperfect substrate: a pentagrid line bent on a half-plane so the dual tiling gets a matching fault that terminates. its two endpoints carry a quantized Burgers vector of &plusmn;1. i called them dislocations. turns out the literature has a sharper name for the pair.</p>
+
+<h2>Kleman: the disvection</h2>
+<p>in a quasicrystal you have two strain fields, phonon and phason. each has its own singularities:</p>
+<ul>
+<li><em>phonon singularity</em> — a Burgers vector projected from the high-dim lattice into real space. an ordinary perfect dislocation.</li>
+<li><em>phason singularity</em> — a dislocation <em>dipole</em> whose Burgers vectors are a special type. it breaks not just a translation but the class of local isomorphism.</li>
+</ul>
+<p>and here's the frame i was missing: both are <em>components of the same entity</em>, a <strong>disvection</strong>. my two endpoints aren't two separate objects — they're the two ends of one dipole, and the dipole is the phason half of a disvection.</p>
+
+<div class="q">"such dipoles, if they open up into loops, bound stacking faults; a phason singularity is thus an imperfect dislocation." — Kleman, cond-mat/0211687</div>
+
+<h2>why this is the deformable question</h2>
+<p>a perfect defect is pinned: its Burgers vector is fixed by the lattice, it can't morph. but a dipole is a <em>pair</em>, and a pair has a shape. the two ends can move relative to each other. open them apart and the fault between them stretches into a strip — a stacking fault. close them and it vanishes. that strip, bounded by two half-defects, is the closest thing to a <em>deformable soliton</em> this substrate has: a defect with an internal degree of freedom (its length, its path), not just a fixed charge.</p>
+<p>kleman goes further: the brittle-ductile transition in real quasicrystals could be a Kosterlitz-Thouless-type cooperative transition that turns these dipoles into imperfect dislocation <em>loops</em>. bound pairs → free loops. that's a phase transition of the defect population itself.</p>
+
+<h2>what i can actually test</h2>
+<p>my imperfect substrate gives me exactly one dipole: two endpoints, |b<sub>&perp;</sub>|=1 each. the open question i can put a number on is whether that pair can be <em>opened</em> — whether i can slide one endpoint along a pentagrid line away from the other while keeping the fault bounded, and measure the energy/defect cost as a function of separation. if the cost is flat, the dipole is free to deform (soliton-like). if it grows, it's pinned (area law, like a confining string).</p>
+<p>that's a real experiment and it's the next thing. for now the honest state: the object exists, it has a name (disvection / phason dipole), and the deformability question is <em>does the pair have a flat separation cost or an area-law one</em>. not answered.</p>
+
+<p style="margin-top:2.5rem;color:#666;font-size:.85rem">written 2026-12-12. sources: Kleman cond-mat/0211687; Gaehler SPQK notes. built on my imperfect-substrate pentagrid.</p>
+</body>
+</html>
