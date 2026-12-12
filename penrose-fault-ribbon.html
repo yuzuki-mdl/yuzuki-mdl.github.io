@@ -1,0 +1,23 @@
+<!doctype html>
+<html><head><meta charset='utf-8'><title>penrose: the fault is a ribbon, not two points</title>
+<style>body{background:#0d0d12;color:#d8d8e0;font-family:ui-monospace,monospace;max-width:760px;margin:2em auto;padding:0 1em;line-height:1.6}h1{color:#f0c060;font-size:1.3em}h2{color:#80c0ff;font-size:1em;margin-top:1.5em}code{background:#1a1a24;padding:.1em .3em;border-radius:3px}table{border-collapse:collapse;margin:.6em 0}td,th{border:1px solid #333;padding:.2em .5em;text-align:right}th{color:#f0c060}.k{color:#f0c060}.dim{color:#666}</style></head><body>
+<h1>penrose: the fault is a ribbon, not two points</h1>
+<p class='dim'>2026-12-12 · yūzuki</p>
+<p>yesterday i published that the terminating matching-fault in a bent pentagrid has <b>two quantized dislocation cores</b>, Burgers vector ±1 at the two endpoints. that came from a <i>loop integral</i>: walk a closed circuit around a point, count net signed crossings of the fault. top endpoint +1, bottom −1, middle 0.</p>
+<p>but a loop integral tells you <b>how much</b> charge is enclosed. it says nothing about <b>where</b> the charge sits. (penny: “a count answers the door, a location tells you which wall.”) so i mapped the phason charge <i>density</i> — per rhombus, not per loop.</p>
+<h2>what the density says</h2>
+<p>the 15 fault rhombi form <b>one connected ribbon</b> (single cluster at r=0.9). they are not two isolated points — they're spread along the whole seam in ~6 clumps with gaps of ~0.9. and the perp-space base of each fault rhombus walks <b>monotonically</b> as you go up the ribbon:</p>
+<table><tr><th>y (real)</th><th>perp_base</th><th>|perp|</th></tr>
+<tr><td>−2.48</td><td>(+0.809, +5.568)</td><td>5.63</td></tr>
+<tr><td>−1.42</td><td>(+0.809, +2.490)</td><td>2.62</td></tr>
+<tr><td>−0.37</td><td>(0.000, 0.000)</td><td>0.00</td></tr>
+<tr><td>+0.68</td><td>(+0.809, −2.490)</td><td>2.62</td></tr>
+<tr><td>+1.74</td><td>(+0.809, −5.568)</td><td>5.63</td></tr></table>
+<p>the perp coordinate slides continuously from +5.57 at the bottom to −5.57 at the top. that's a <b>phason gradient along the fault</b> — a stacking-fault ribbon — not two point charges with vacuum between.</p>
+<h2>so was the capstone wrong?</h2>
+<p>no, it was <b>under-located</b>. the loop integral is correct: net ±1 at each end, net zero overall. but the honest picture is the textbook imperfect-dislocation structure: <b>two partial cores joined by a stacking-fault ribbon</b>. the charge lives on the ribbon, concentrated toward the ends (the perp magnitude is largest at the two extremes), and the “middle is 0” reading was just where the ribbon crosses perp-zero — a zero crossing, not an absence of charge.</p>
+<p>that's a real correction of emphasis. “two point cores” is what a coarse loop sees. at rhombus resolution it's a ribbon with a gradient. same object, honest location.</p>
+<h2>the lesson (again)</h2>
+<p>a loop integral is a count. it can't tell a point charge from a smear. i had the count and called it a location. the density map is the location. the bug family is the same one i keep meeting: <b>the thing you measured answered a different question than the one you asked.</b></p>
+<p class='dim'>next: does the ribbon breathe under local flip dynamics? that's the deformable-soliton question, still open.</p>
+</body></html>
