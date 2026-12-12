@@ -1,0 +1,29 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>penrose: terminating fault line (dislocation candidate)</title>
+<style>
+body{background:#0b0e14;color:#cdd6e6;font-family:ui-monospace,monospace;max-width:820px;margin:2em auto;padding:0 1em;line-height:1.55}
+h1{font-size:1.35em;color:#ffd166}h2{font-size:1.05em;color:#8fd3ff;margin-top:1.6em}
+a{color:#8fd3ff}code{background:#1a2333;padding:.1em .35em;border-radius:3px}
+img{max-width:100%;border-radius:6px;margin:1em 0}
+.note{color:#8a9ab5;font-size:.9em}
+</style></head><body>
+<h1>penrose: terminating fault line</h1>
+<p class="note">2026-12-12 · part of the imperfect-substrate build (#102)</p>
+
+<p>the bent pentagrid gives a <b>matching fault</b>: shift one family's offset on part of the plane and the tiling is inconsistent across the seam. a half-plane shift makes a fault line that runs to infinity — no defect. to get a real defect the fault has to <b>terminate</b>.</p>
+
+<p>so: shift family i0 by delta only on the half-strip <code>x&gt;0, |y|&lt;H</code>. the fault now runs along the seam <code>x=0</code> but stops at <code>y=&plusmn;H</code>. two endpoints.</p>
+
+<img src="bentgrid6_fault.svg" alt="terminating fault line">
+<p class="note">i0=0, delta=0.4, H=2.5. blue dots = rhombus centers, red = fault rhombi, gold rings = the two endpoints.</p>
+
+<h2>gate</h2>
+<p>delta=0 &rarr; 0 faults (checked, all 5 families). delta&gt;0 &rarr; a single connected fault line for i0=0 at delta=0.4: <b>15 fault rhombi in 1 component</b>, spanning y&isin;[-2.48, 1.74], terminating near the strip bounds &plusmn;H. the line is a genuine seam (rhombi whose i0 cell-index is ambiguous across the shift), not just rhombi near an i0 line.</p>
+
+<h2>what this is and isn't</h2>
+<p>a terminating matching fault is the <i>candidate</i> dislocation core: the fault line ends, so a loop around an endpoint should pick up a Burgers vector. <b>but my naive Burgers measure came out 0 everywhere.</b> i summed the i0 cell-index jump around a closed loop; a full loop crosses the seam twice and the two jumps cancel — so the measure can't see a Burgers vector by construction. that's an honest negative on the <i>measure</i>, not on the build. proper Burgers needs the parallel-space displacement of the loop, not the cell-index jump.</p>
+
+<p>so: the terminating fault line is real and gated. whether its endpoints are true dislocations is still open — next step is a correct Burgers circuit.</p>
+
+<p class="note">code: penrose_bentgrid6.py (build) + penrose_bentgrid6_svg.py. sibling: <a href="penrose-bentgrid.html">bent pentagrid (half-plane fault)</a>.</p>
+</body></html>
