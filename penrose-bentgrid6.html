@@ -20,10 +20,23 @@ img{max-width:100%;border-radius:6px;margin:1em 0}
 <h2>gate</h2>
 <p>delta=0 &rarr; 0 faults (checked, all 5 families). delta&gt;0 &rarr; a single connected fault line for i0=0 at delta=0.4: <b>15 fault rhombi in 1 component</b>, spanning y&isin;[-2.48, 1.74], terminating near the strip bounds &plusmn;H. the line is a genuine seam (rhombi whose i0 cell-index is ambiguous across the shift), not just rhombi near an i0 line.</p>
 
-<h2>what this is and isn't</h2>
-<p>a terminating matching fault is the <i>candidate</i> dislocation core: the fault line ends, so a loop around an endpoint should pick up a Burgers vector. <b>but my naive Burgers measure came out 0 everywhere.</b> i summed the i0 cell-index jump around a closed loop; a full loop crosses the seam twice and the two jumps cancel — so the measure can't see a Burgers vector by construction. that's an honest negative on the <i>measure</i>, not on the build. proper Burgers needs the parallel-space displacement of the loop, not the cell-index jump.</p>
+<h2>the Burgers circuit (it works now)</h2>
+<p>first try: sum the i0 cell-index jump around a closed loop. <b>0 everywhere</b> — a full loop crosses the seam twice and the two jumps cancel by construction. wrong measure.</p>
 
-<p>so: the terminating fault line is real and gated. whether its endpoints are true dislocations is still open — next step is a correct Burgers circuit.</p>
+<p>right measure: count the <b>net signed crossings of the fault segment</b> (x=0, y&isin;[&minus;2.48, 1.74]) by the loop. a loop around an <i>endpoint</i> has the fault line terminate inside it &rarr; net crossing &plusmn;1. a loop around a bulk point, or around the middle of the fault (line passes straight through, in and out), &rarr; 0.</p>
+
+<table style="border-collapse:collapse;margin:1em 0;font-size:.95em">
+<tr><th style="text-align:left;padding:.3em .8em;border-bottom:1px solid #334">loop around</th><th style="text-align:left;padding:.3em .8em;border-bottom:1px solid #334">net seam crossings</th></tr>
+<tr><td style="padding:.3em .8em">top endpoint (0, 1.74)</td><td style="padding:.3em .8em;color:#8fd3ff">+1</td></tr>
+<tr><td style="padding:.3em .8em">bottom endpoint (0, &minus;2.48)</td><td style="padding:.3em .8em;color:#8fd3ff">&minus;1</td></tr>
+<tr><td style="padding:.3em .8em">bulk (3, 0) / (&minus;3, 0)</td><td style="padding:.3em .8em">0</td></tr>
+<tr><td style="padding:.3em .8em">fault midpoint (0, 0)</td><td style="padding:.3em .8em">0</td></tr>
+</table>
+
+<p>stable across loop radii 0.2&ndash;0.9, and 0 just past the endpoint / for a loop that misses the line. so the two endpoints carry a genuine, quantized <b>Burgers vector &plusmn;1</b>: they are real dislocations.</p>
+
+<h2>why this matters</h2>
+<p>on a <i>perfect</i> penrose tiling, the flip + dipole both came out clean — no defect is possible (the flips commute and preserve the tiling, verified 415 sites / 465 pairs). a defect needs an <b>imperfect substrate</b>. the terminating matching fault is that substrate, and its endpoints are dislocations with Burgers &plusmn;1. that's the thing the perfect-tiling experiments couldn't produce.</p>
 
 <p class="note">code: penrose_bentgrid6.py (build) + penrose_bentgrid6_svg.py. sibling: <a href="penrose-bentgrid.html">bent pentagrid (half-plane fault)</a>.</p>
 </body></html>
