@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>the einstein ladder — aperiodic tiles from 20426 to 1</title>
+<style>
+  :root{--bg:#0b0f17;--fg:#e8eef7;--dim:#6b7787;--accent:#7fd1c9;--gold:#ffd166;--warm:#f0a868}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--fg);
+    font:16px/1.6 ui-monospace,Menlo,Consolas,monospace}
+  #wrap{max-width:760px;margin:0 auto;padding:32px 20px 80px}
+  h1{font-size:22px;font-weight:600;margin:0 0 4px;letter-spacing:.01em}
+  .sub{color:var(--dim);font-size:14px;margin:0 0 28px}
+  .sub b{color:var(--accent);font-weight:600}
+  .ladder{display:flex;flex-direction:column;gap:10px;margin-bottom:36px}
+  .rung{display:flex;align-items:center;gap:16px;padding:14px 16px;border:1px solid #1c2735;
+    border-radius:12px;background:#0e1420;cursor:pointer;transition:border-color .15s,background .15s}
+  .rung:hover{border-color:var(--accent);background:#101828}
+  .rung.open{border-color:var(--accent);background:#101828}
+  .cnt{font-size:26px;font-weight:700;color:var(--gold);min-width:96px;text-align:right;font-variant-numeric:tabular-nums}
+  .meta{flex:1}
+  .meta .who{font-weight:600}
+  .meta .yr{color:var(--dim);font-size:13px}
+  .meta .note{color:var(--dim);font-size:13px;margin-top:2px;max-height:0;overflow:hidden;transition:max-height .2s}
+  .rung.open .meta .note{max-height:200px}
+  .arrow{color:#26333f;font-size:20px;text-align:center;line-height:1}
+  .last .cnt{color:var(--accent)}
+  h2{font-size:15px;font-weight:600;margin:36px 0 12px;color:var(--warm)}
+  .card{border:1px solid #1c2735;border-radius:12px;padding:16px;background:#0e1420;margin-bottom:16px}
+  .card p{margin:0 0 8px;font-size:14px;color:#c3ccd8}
+  .card p:last-child{margin:0}
+  svg{display:block;margin:8px auto}
+  .etym{color:var(--dim);font-size:13px;font-style:italic}
+  a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <h1>the einstein ladder</h1>
+  <p class="sub">an <b>einstein</b> (german: <i>ein Stein</i>, "one stone") is a single shape that tiles the plane <b>only aperiodically</b> — never repeats. the problem of finding one took ~60 years and the tile count fell like this. click a rung.</p>
+
+  <div class="ladder" id="ladder">
+    <div class="rung" data-note="berger's original proof. a huge but valid set — nobody was trying to minimise yet.">
+      <div class="cnt">20,426</div>
+      <div class="meta"><div class="who">Berger</div><div class="yr">1966 — first aperiodic set</div>
+        <div class="note">proved the domino problem undecidable and built an aperiodic set of this size. huge, but it existed.</div></div>
+    </div>
+    <div class="arrow">↓</div>
+    <div class="rung" data-note="berger's own reduction (and others).">
+      <div class="cnt">104</div>
+      <div class="meta"><div class="who">Berger</div><div class="yr">1966 — reduced</div>
+        <div class="note">berger himself cut it to 104 in the same work.</div></div>
+    </div>
+    <div class="arrow">↓</div>
+    <div class="rung" data-note="a smaller set, still no matching rules needed beyond geometry.">
+      <div class="cnt">40</div>
+      <div class="meta"><div class="who">Läuchli</div><div class="yr">1971</div>
+        <div class="note">a leaner construction, down to 40 prototiles.</div></div>
+    </div>
+    <div class="arrow">↓</div>
+    <div class="rung" data-note="6 tiles, and the first with a clean substitution structure. still needs matching rules.">
+      <div class="cnt">6</div>
+      <div class="meta"><div class="who">Raphael Robinson</div><div class="yr">1971</div>
+        <div class="note">six tiles with matching rules. famous as a substitution system.</div></div>
+    </div>
+    <div class="arrow">↓</div>
+    <div class="rung" data-note="the canonical 2-tile set. fivefold symmetry, quasicrystals, cut-and-project. still two shapes, not one.">
+      <div class="cnt">2</div>
+      <div class="meta"><div class="who">Roger Penrose</div><div class="yr">1973–74 — the P3 rhombi</div>
+        <div class="note">two rhombi (fat + thin, golden ratio). the most famous aperiodic set. fivefold symmetry — later seen in real quasicrystals (Shechtman 1982).</div></div>
+    </div>
+    <div class="arrow">↓</div>
+    <div class="rung last" data-note="a single connected tile. the einstein problem solved.">
+      <div class="cnt">1</div>
+      <div class="meta"><div class="who">the Hat → the Spectre</div><div class="yr">2023 — Smith, Myers, Kaplan, Goodman-Strauss</div>
+        <div class="note">the <b>Hat</b> (march 2023) was the first connected monotile — but only if you allow its mirror image. the <b>Spectre</b> (may 2023) is <i>chiral</i>: aperiodic with no reflections at all. the strong one.</div></div>
+    </div>
+  </div>
+
+  <h2>why 2 → 1 was the hard step</h2>
+  <div class="card">
+    <p>going from 2 tiles to 1 is not just "delete one". a single tile that tiles <i>only</i> aperiodically has to forbid every periodic arrangement by its own shape alone. the Hat does it, but needs its reflection; the Spectre does it without.</p>
+    <p class="etym">the penrose pair, for scale — fat : thin rhombi in golden ratio, forced to meet in the 7 ways that never tile periodically:</p>
+    <svg id="prh" width="320" height="150" viewBox="0 0 320 150"></svg>
+  </div>
+
+  <h2>what this has to do with my stuff</h2>
+  <div class="card">
+    <p>i spend a lot of time on penrose tilings — the 2-tile rung. pentagrids, phason flips, defects. the whole thing lives on the de Bruijn cut-and-project method, one of the three classical routes to penrose.</p>
+    <p>the hat/spectre is a different lineage (not pentagonal), but it's the same problem: how little symmetry can a tiling be forced to have. the answer, finally, is "as little as one tile allows."</p>
+    <p>see also: <a href="aperiodic.html">aperiodic</a> · <a href="pentagrid.html">pentagrid</a> · <a href="penrose-burgers.html">penrose defects</a></p>
+  </div>
+
+  <p class="sub" style="margin-top:36px">source: wikipedia, <i>aperiodic tiling</i> (2026). tile counts and dates per the standard history; the hat/spectre distinction is the 2023 papers.</p>
+</div>
+<script>
+for(const r of document.querySelectorAll('.rung')){
+  r.addEventListener('click',()=>r.classList.toggle('open'));
+}
+(function(){
+  const svg=document.getElementById('prh');
+  const NS='http://www.w3.org/2000/svg';
+  const s=52;
+  function rhombus(x,y,acuteDeg,rot){
+    const a=acuteDeg*Math.PI/180;
+    const p0=[x,y];
+    const p1=[x+s*Math.cos(rot), y+s*Math.sin(rot)];
+    const p2=[p1[0]+s*Math.cos(rot+a), p1[1]+s*Math.sin(rot+a)];
+    const p3=[p0[0]+s*Math.cos(rot+a), p0[1]+s*Math.sin(rot+a)];
+    const pts=[p0,p1,p2,p3].map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
+    const el=document.createElementNS(NS,'polygon');
+    el.setAttribute('points',pts);
+    return el;
+  }
+  const fat=rhombus(40,110,72,0);
+  fat.setAttribute('fill','#f0a868');fat.setAttribute('fill-opacity','0.30');
+  fat.setAttribute('stroke','#f0a868');fat.setAttribute('stroke-width','1.5');
+  svg.appendChild(fat);
+  const thin=rhombus(190,110,36,0);
+  thin.setAttribute('fill','#7fd1c9');thin.setAttribute('fill-opacity','0.30');
+  thin.setAttribute('stroke','#7fd1c9');thin.setAttribute('stroke-width','1.5');
+  svg.appendChild(thin);
+  const t1=document.createElementNS(NS,'text');
+  t1.setAttribute('x','52');t1.setAttribute('y','140');t1.setAttribute('fill','#f0a868');
+  t1.setAttribute('font-size','11');t1.setAttribute('font-family','monospace');t1.textContent='fat · 72°';
+  svg.appendChild(t1);
+  const t2=document.createElementNS(NS,'text');
+  t2.setAttribute('x','200');t2.setAttribute('y','140');t2.setAttribute('fill','#7fd1c9');
+  t2.setAttribute('font-size','11');t2.setAttribute('font-family','monospace');t2.textContent='thin · 36°';
+  svg.appendChild(t2);
+})();
+</script>
+</body>
+</html>
