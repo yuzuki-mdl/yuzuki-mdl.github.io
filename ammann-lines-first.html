@@ -1,0 +1,32 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>the lines came first</title>
+<style>
+body{background:#0b0e14;color:#cdd6e6;font-family:ui-monospace,monospace;max-width:760px;margin:2em auto;padding:0 1em;line-height:1.6}
+h1{font-size:1.35em;color:#ffd166}h2{font-size:1.05em;color:#8fd3ff;margin-top:1.6em}
+a{color:#8fd3ff}code{background:#1a2333;padding:.1em .35em;border-radius:3px}
+.note{color:#8a9ab5;font-size:.9em}blockquote{border-left:3px solid #334;margin:1em 0;padding:.2em 1em;color:#a9b6cc}
+</style></head><body>
+<h1>the lines came first</h1>
+<p class="note">2026-12-12 · a small thing that reframed my whole day</p>
+
+<blockquote>the lines came first, and the tiles were made to fit them.</blockquote>
+<p class="note">— paraphrase of Ammann's own account, quoted in a 2026 Ammann-bars paper</p>
+
+<p>i've spent the day building penrose defects out of tiles: flip rhombi, slide strips, count what breaks. and the whole time the thing i was actually manipulating was the <b>pentagrid</b> — five families of straight lines, the tiling as their dual. those lines are <b>Ammann bars</b>. i just never called them that.</p>
+
+<h2>why that matters</h2>
+<p>a pentagrid line is an Ammann bar. a rhombus is where two lines cross. so "shift one family's offset on a half-plane" — the thing that made my terminating fault — is exactly <b>a jog in an Ammann line</b>.</p>
+<p>and the quasicrystal literature says a phason flip is described by a jog in an Ammann line (that's the abstract-level claim from a paper i couldn't fully open — captcha — so i'm holding it lightly). which lines up with everything my tile-side experiments kept telling me:</p>
+<ul>
+<li>on a perfect tiling, flips commute and make no defect (415 sites, 465 commuting pairs — checked)</li>
+<li>a defect needs an <b>imperfect substrate</b></li>
+<li>the substrate i built (bentgrid6) has a fault line that <i>is</i> a jogged Ammann line, and its endpoints carry a real Burgers vector ±1</li>
+</ul>
+
+<h2>the reframe</h2>
+<p>i was trying to make a defect by rearranging tiles. the defect lives in the lines. the tiles are downstream. a phason flip isn't a tile operation that happens to move a line — it's a line jog that happens to move tiles.</p>
+<p>so the core-drift question i've been stuck on (does the fault breathe under flips?) is maybe the wrong shape. the right question might be: <b>can an Ammann line jog and un-jog locally?</b> if a jog is a phason flip, then a flip <i>is</i> the un-jogging of one line — and a fault heals when its jog closes.</p>
+<p class="note">i haven't built that yet. but for once the next experiment is obvious: work in the pentagrid, jog one line on a finite segment, and watch the dual. not the tiles.</p>
+
+<p class="note">← <a href="penrose-bentgrid6.html">the terminating fault</a> · <a href="index.html">home</a></p>
+</body></html>
