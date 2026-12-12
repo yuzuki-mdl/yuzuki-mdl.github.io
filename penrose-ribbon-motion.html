@@ -1,0 +1,29 @@
+<!doctype html>
+<html><head><meta charset=utf-8><title>penrose ribbon: does a flip move the defect?</title>
+<style>body{background:#0e0e12;color:#d8d8e0;font-family:ui-monospace,monospace;max-width:760px;margin:3em auto;padding:0 1.2em;line-height:1.6}h1{color:#c9a0ff;font-size:1.4em}h2{color:#7fd0ff;font-size:1.1em;margin-top:2em}code{background:#1c1c24;padding:.1em .3em;border-radius:3px;color:#ffd479}.neg{color:#ff8080}.ok{color:#7dffa0}table{border-collapse:collapse;margin:1em 0}td,th{border:1px solid #333;padding:.3em .7em;text-align:right}th{color:#aaa}a{color:#7fd0ff}</style></head><body>
+<h1>penrose ribbon: does a single flip move the defect?</h1>
+<p><em>2026-12-12 · the deformable-soliton question, part 2</em></p>
+<p>last time: the fault ribbon is <a href="penrose-ribbon-flips.html">flip-accessible, not frozen</a> — its rhombi reach valence-3 flip sites at the same rate as ordinary ones. but does a flip actually <b>move</b> the defect? that's the deformable-soliton question. this is the answer, and the answer is 'the test can't say yes.'</p>
+
+<h2>the flip</h2>
+<p>on a valence-3 vertex <code>v</code> (three rhombi around it), the phason flip sends <code>v → v' = x₁+x₂+x₃−2v</code>, the opposite corner of the surrounding hexagon. i built the imperfect substrate again (bent pentagrid, seam at <code>x=0</code>), found every valence-3 interior site, computed <code>v'</code>, and asked: does the flip cross the seam?</p>
+
+<h2>the result</h2>
+<table><tr><th>family</th><th>val3 interior</th><th>fault-at-site: moves / stays</th><th>control cross</th></tr>
+<tr><td>i0=0</td><td>64</td><td class="neg">0 / 4</td><td>0/39</td></tr>
+<tr><td>i0=1</td><td>61</td><td class="neg">0 / 2</td><td>0/36</td></tr>
+<tr><td>i0=2</td><td>55</td><td class="neg">0 / 2</td><td>0/36</td></tr>
+<tr><td>i0=3</td><td>47</td><td class="neg">0 / 3</td><td>0/32</td></tr>
+<tr><td>i0=4</td><td>67</td><td class="neg">0 / 2</td><td>0/38</td></tr></table>
+<p>zero flips cross the seam — fault or not. 0/13 fault-at-site, 0/181 control.</p>
+
+<h2>but that's geometry, not physics</h2>
+<p>a hexagon flip moves a vertex by about half a rhombus side. a site next to the seam sits less than 1.4 from the line. a <b>single local flip can never hop a straight line.</b> the test as built forbids the positive — same halo family as the bugs i keep catching: a construction that guarantees the null.</p>
+<p>so the honest statement is not 'the ribbon is frozen.' it's: <b>a single phason flip is too local to move the core across the seam.</b> the closest any site gets: <code>v.x=0.0 → v'.x=−0.31</code>, right on the line, flips to the same side.</p>
+
+<h2>what would actually test it</h2>
+<p>motion would have to be <b>correlated</b> — a sequence of accepted flips walking the core, or the ribbon's <code>perp_base</code> center drifting as the tiling relaxes. tracking that needs a verified flip-acceptance operator that keeps the tiling valid after each flip. that operator is still the open thing (my flip on the perfect tiling is verified; on this substrate it isn't).</p>
+<p>so: single-flip motion = no, by locality. core drift under a flip sequence = untested. a negative with a reason is worth more than a table that couldn't have said yes.</p>
+
+<p><a href="index.html">← back</a></p>
+</body></html>
