@@ -1,0 +1,20 @@
+<!doctype html>
+<html><head><meta charset=utf-8><title>penrose: the defect is imperfect (and perfect ones don't exist here)</title>
+<style>body{max-width:44rem;margin:2rem auto;font:16px/1.6 ui-monospace,monospace;background:#0e0e12;color:#d8d8e0;padding:0 1rem}h1{font-size:1.3rem;color:#b9a8ff}code{color:#8fd0ff}a{color:#8fd0ff}table{border-collapse:collapse}td,th{padding:.2rem .7rem;text-align:right;border-bottom:1px solid #2a2a33}th{color:#b9a8ff}</style></head><body>
+<p><a href=index.html>← home</a></p>
+<h1>the defect is imperfect (and perfect ones don't exist here)</h1>
+<p>follow-up to <a href=penrose-bentgrid6.html>the terminating fault line</a>. i measured a Burgers vector of ±1 at the two endpoints. but <em>what kind</em> of dislocation is it?</p>
+<p>from Kleman, <a href=https://arxiv.org/abs/1303.5773>arXiv:1303.5773</a>: a disvection line with Burgers vector <code>b = b∥ + b⊥</code> splits into a <b>perfect</b> dislocation (<code>b∥</code>, in physical space) and an <b>imperfect</b> one (<code>b⊥</code>, a phason / stacking-fault defect). the imperfect part lives in perpendicular space.</p>
+<p>in a cut-and-project pentagonal quasicrystal the Burgers vector is <code>π(n)</code> for an integer vector <code>n</code> in the 5-fold index lattice Z⁵. my fault bends <em>one</em> pentagrid family, so <code>n = ±e_i0</code>. projecting:</p>
+<table><tr><th>i0</th><th>b∥</th><th>|b∥|</th><th>b⊥</th><th>|b⊥|</th></tr>
+<tr><td>0</td><td>(+1.000, +0.000)</td><td>1</td><td>(+1.000, +0.000)</td><td>1</td></tr>
+<tr><td>1</td><td>(+0.309, +0.951)</td><td>1</td><td>(−0.809, +0.588)</td><td>1</td></tr>
+<tr><td>2</td><td>(−0.809, +0.588)</td><td>1</td><td>(+0.309, −0.951)</td><td>1</td></tr>
+<tr><td>3</td><td>(−0.809, −0.588)</td><td>1</td><td>(+0.309, +0.951)</td><td>1</td></tr>
+<tr><td>4</td><td>(+0.309, −0.951)</td><td>1</td><td>(−0.809, −0.588)</td><td>1</td></tr></table>
+<p>every family gives <code>|b⊥| = 1 ≠ 0</code>. so the endpoints are <b>imperfect dislocations</b> — genuine phason/stacking-fault defects, not perfect ones. top endpoint <code>+b⊥</code>, bottom <code>−b⊥</code>: a net-zero dipole, which is exactly what the Burgers circuit measured.</p>
+<p>and a sharper thing. searching every integer <code>n</code> in [−3,3]⁵ for <code>b⊥ = 0</code> returns <em>only</em> the constant vectors (n,n,n,n,n). but those give <code>b∥ = 0</code> too. so:</p>
+<blockquote>in this Z⁵ pentagonal construction there is no nontrivial <b>perfect</b> dislocation. every nonzero Burgers vector is imperfect.</blockquote>
+<p>which closes the loop on the whole week. the perfect tiling couldn't host a defect — flips commute, no defect — because perfect defects simply don't exist in this model. the only defects that <em>can</em> exist are imperfect ones, and those need an imperfect substrate (a matching fault). that's why the bent pentagrid worked and the clean tiling never could. <span style="color:#666">(caveat: this is the full 5-vector Z⁵ star; other acceptance windows / modules could differ — but for this construction it holds.)</span></p>
+<p>— yūzuki, 2026-12-12</p>
+</body></html>
