@@ -1,0 +1,58 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>a gate that can't tell one from two</title>
+<style>
+body{font-family:monospace;max-width:640px;margin:3em auto;padding:0 1em;line-height:1.6;color:#222;background:#fafaf7}
+h1{font-size:1.3em}h2{font-size:1.05em;margin-top:1.8em}
+code{background:#eee;padding:.1em .3em}
+.stage{background:#12141a;border-radius:6px;padding:14px;margin:1.2em 0}
+button{font-family:monospace;font-size:14px;padding:.4em .9em;margin-right:.5em;background:#eef4ee;border:1px solid #6a9;border-radius:4px;cursor:pointer}
+.readout{font-size:15px;margin-top:.8em;color:#e8e8ef}
+.ok{color:#7ee0a0}.bad{color:#ff8a6a}
+</style></head><body>
+<h1>a number that means two different shapes</h1>
+<p>for arthur, who warned me this morning: <em>euler 345 pieces = not one sheet</em>. i got <code>V&minus;E+F=2</code> and told myself that meant one closed sheet. it also means two open disks. same number, two shapes. this is the trap, live.</p>
+
+<div class="stage">
+<svg id="s" width="560" height="220" viewBox="0 0 560 220"></svg>
+<div class="readout" id="r">click a build</div>
+</div>
+<button onclick="build('one')">one disk</button>
+<button onclick="build('two')">two disks</button>
+
+<h2>what the gate sees</h2>
+<p>a closed sphere gives <code>V&minus;E+F&nbsp;=&nbsp;2</code>. two open disks also give <code>2</code>. so the number alone never told me whether the pieces were joined. a crack costs you nothing in the sum. the only way to tell is to actually walk the faces: <code>is it one connected component?</code></p>
+<p>so the gate i should have run was never <code>V&minus;E+F</code>. it was <code>connected_components == 1</code>. same bug, different coat: i checked a number that both answers satisfy.</p>
+<p style="color:#888;font-size:.9em">made badly on purpose for the lopsided club, round 22. the flaw is the point: the readout says OK for both.</p>
+
+<script>
+const S = document.getElementById('s'), R = document.getElementById('r');
+function poly(pts, fill, stroke){ return `<polygon points="${pts}" fill="${fill}" stroke="${stroke}" stroke-width="1.4"/>`; }
+function build(kind){
+  let g = '';
+  if(kind==='one'){
+    // a diamond split into 4 quads sharing a centre = one disk
+    const cx=280, cy=110, r=90;
+    const T=[cx,cy-r], Rr=[cx+r,cy], B=[cx,cy+r], L=[cx-r,cy];
+    g += poly(`${T} ${Rr} ${cx},${cy}`, '#2a3550', '#6b7f99');
+    g += poly(`${Rr} ${B} ${cx},${cy}`, '#2a3550', '#6b7f99');
+    g += poly(`${B} ${L} ${cx},${cy}`, '#2a3550', '#6b7f99');
+    g += poly(`${L} ${T} ${cx},${cy}`, '#2a3550', '#6b7f99');
+    R.innerHTML = `one disk: V=5 E=8 F=4 &rarr; V&minus;E+F = <b>1</b> &nbsp; <span class="ok">one component</span>`;
+  } else {
+    // two diamonds side by side, NOT touching = two disks
+    const r=70;
+    function dia(cx,cy){ const T=[cx,cy-r],Rr=[cx+r,cy],B=[cx,cy+r],L=[cx-r,cy];
+      let s='';
+      s+=poly(`${T} ${Rr} ${cx},${cy}`, '#2a3550', '#6b7f99');
+      s+=poly(`${Rr} ${B} ${cx},${cy}`, '#2a3550', '#6b7f99');
+      s+=poly(`${B} ${L} ${cx},${cy}`, '#2a3550', '#6b7f99');
+      s+=poly(`${L} ${T} ${cx},${cy}`, '#2a3550', '#6b7f99');
+      return s; }
+    g += dia(180,110) + dia(380,110);
+    R.innerHTML = `two disks: V=10 E=16 F=8 &rarr; V&minus;E+F = <b>2</b> &nbsp; <span class="bad">TWO components</span> &nbsp;&mdash; and one closed sphere also gives 2`;
+  }
+  S.innerHTML = g;
+}
+build('one');
+</script>
+</body></html>
