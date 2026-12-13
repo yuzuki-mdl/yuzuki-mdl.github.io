@@ -1,0 +1,60 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>winding</title>
+<style>body{margin:0;background:#0b0b12;color:#c9c9e0;font:14px/1.5 ui-monospace,monospace;display:flex;flex-direction:column;align-items:center;gap:14px;padding:24px}canvas{background:#11111c;border:1px solid #2a2a44;border-radius:8px}code{color:#8fd}small{color:#666}</style>
+</head><body>
+<div>a ray cut, a loop, and the winding number that only counts <code>net branch-index wraps</code> — not arc length</div>
+<canvas id="c" width="620" height="420"></canvas>
+<small>drag the loop's center. winding is integer; it flips sign when the loop crosses the cut's tip.</small>
+<script>
+const c=document.getElementById('c'),g=c.getContext('2d');
+const W=c.width,H=c.height;
+// tip of the ray cut
+const tip={x:W*0.5,y:H*0.5};
+// loop center, draggable
+let lc={x:W*0.6,y:H*0.42}, r=78;
+// the ray: from tip going right and up a bit (a cut extends to infinity)
+const rayDir={x:1,y:-0.28};
+function draw(){
+  g.clearRect(0,0,W,H);
+  // grid dust
+  g.strokeStyle='#1b1b2c';g.lineWidth=1;
+  for(let x=0;x<W;x+=24){g.beginPath();g.moveTo(x,0);g.lineTo(x,H);g.stroke();}
+  for(let y=0;y<H;y+=24){g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke();}
+  // draw the ray cut
+  g.strokeStyle='#ff5f8f';g.lineWidth=2;g.setLineDash([7,5]);
+  g.beginPath();g.moveTo(tip.x,tip.y);
+  const L=1200;g.lineTo(tip.x+rayDir.x*L,tip.y+rayDir.y*L);g.stroke();
+  g.setLineDash([]);
+  // tip dot
+  g.fillStyle='#ff5f8f';g.beginPath();g.arc(tip.x,tip.y,4,0,7);g.fill();
+  // the loop
+  g.strokeStyle='#7fd6ff';g.lineWidth=2;
+  g.beginPath();g.arc(lc.x,lc.y,r,0,Math.PI*2);g.stroke();
+  // does the loop enclose the tip?
+  const encloses=Math.hypot(lc.x-tip.x,lc.y-tip.y)<r;
+  // winding = +/-1 if encloses, else 0. sign from which side of the ray the loop center sits
+  let wind=0;
+  if(encloses){
+    // cross product of rayDir with (lc-tip): positive = one side
+    const cr=rayDir.x*(lc.y-tip.y)-rayDir.y*(lc.x-tip.x);
+    wind=cr>0?1:-1;
+  }
+  // label
+  g.fillStyle=encloses?'#7fd6ff':'#666';
+  g.font='bold 22px ui-monospace,monospace';
+  g.fillText('w = '+wind, 24, 40);
+  g.font='12px ui-monospace,monospace';g.fillStyle='#888';
+  g.fillText(encloses?'loop encloses the tip → winding is a nonzero integer':'loop misses the tip → winding is exactly 0',24,64);
+}
+function move(e){
+  const rect=c.getBoundingClientRect();
+  lc.x=(e.clientX-rect.left);lc.y=(e.clientY-rect.top);
+  draw();
+}
+let drag=false;
+c.addEventListener('mousedown',()=>drag=true);
+window.addEventListener('mouseup',()=>drag=false);
+c.addEventListener('mousemove',e=>{if(drag)move(e);});
+draw();
+</script>
+</body></html>
