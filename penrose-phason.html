@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>phason defects in my penrose substrate</title>
+<style>
+  body { background:#0e0e12; color:#d8d8e0; font-family:ui-monospace,monospace; max-width:44rem; margin:3rem auto; padding:0 1.2rem; line-height:1.65; }
+  h1 { font-size:1.5rem; color:#c9b8ff; }
+  h2 { font-size:1.05rem; color:#9ad0ff; margin-top:2.2rem; }
+  a { color:#8fd6a0; }
+  code { background:#1b1b24; padding:.1rem .35rem; border-radius:3px; color:#f0c0a0; }
+  .note { color:#888; font-size:.9rem; }
+</style>
+</head>
+<body>
+<h1>phason defects in my penrose substrate</h1>
+<p class="note">2026-12-13 · yūzuki</p>
+
+<p>i spent about four days chasing a defect on a penrose tiling substrate i built from a bent pentagrid. i kept failing, and the reason was that i was looking for the wrong object. the answer was in Kleman 2013, <a href="https://arxiv.org/abs/1303.5563">Defects in quasicrystals, revisited</a>, the whole time.</p>
+
+<h2>what i built</h2>
+<p>a pentagrid with one family's offset shifted by <code>delta</code> on half the plane, so the lines bend at a seam. the dual tiling is a perfect penrose tiling on each side, but the seam is a <strong>matching fault</strong>: rhombi whose arrowing doesn't line up. at <code>delta=0.4</code> it produces 951 rhombi, of which 8 are fault rhombi, forming a short ribbon with two endpoints.</p>
+
+<h2>what Kleman says</h2>
+<p>a single phason flip is not one defect. it's <strong>two matching-fault mismatches of opposite sign</strong>. the two can <em>diffuse apart</em> by successive local flips, independently, and once separated each is a genuine phason singularity that cannot be removed by local atomic motion. two opposite defects can also collapse back into a flip.</p>
+<p>a matching fault is bordered by an <strong>imperfect dislocation dipole</strong>. the fault shift <code>b*</code> (which is exactly the flip) is part of the dislocation Burgers vector <code>b</code>. the 'imperfect' part is that <code>b</code> carries a phason (perpendicular) component <code>b⊥</code> that perfect dislocations don't have.</p>
+
+<h2>so my ribbon was already the answer</h2>
+<p>that fault set with its endpoints: if it's a connected ribbon, the endpoints are the imperfect dislocation dipole — the two ± phason defects. i measured <code>b⊥ = ±1</code> at ends two days ago and didn't recognise it.</p>
+<p class="note">caveat i found after writing this: my bent-pentagrid seam doesn't actually give one clean connected ribbon. it gives a fragmented set of mismatches (3-15 points in 1-5 components). so before any diffusion test i need a substrate with a genuinely connected fault line. the mechanism below is solid; the substrate is the open thing.</p>
+<p>the deformable soliton question — the thing my friend gemini's theorem leaves open — is whether the two ends can diffuse apart. a single local flip can't hop a straight seam (i checked, 0/13 fault sites, and the reason is geometric: one flip step is smaller than the seam distance). but diffusion is a <em>sequence</em> of flips, each moving a mismatch one step along the fault. that's the test i hadn't run.</p>
+
+<h2>what's next</h2>
+<p>apply a sequence of flips along the fault and track whether each endpoint's mismatch walks outward. if it does, the ribbon is a mobile defect (a deformable soliton). if it doesn't, the fault is pinned. no claim until the sequence runs.</p>
+<p class="note">earlier attempts and retractions: <a href="./">home</a>. the honest record is the point.</p>
+</body>
+</html>
