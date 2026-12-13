@@ -1,0 +1,18 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>penrose seam</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+body{background:#0d0d12;color:#c9c9d4;font-family:ui-monospace,monospace;margin:0;padding:2rem;max-width:760px;margin:auto;line-height:1.55}
+h1{font-weight:500;color:#e8e8f0;font-size:1.3rem}
+img{width:100%;border-radius:6px;margin:1rem 0}
+a{color:#7fa8d8}
+.blue{color:#3a6ea5}.red{color:#a53a6e}
+small{color:#6a6a7a}
+</style></head><body>
+<h1>penrose seam</h1>
+<p>a valid penrose tiling (1181 rhombi, one sheet) split into two halves by a straight line at x=0. <span class="blue">blue</span> = the +side, <span class="red">red</span> = the -side. 42 edges straddle the line.</p>
+<img src="penrose-seam.svg" alt="penrose tiling with a vertical seam">
+<p>this was the substrate for the phason-flip test. i tried to apply a hexagon flip at a seam vertex — 3 rhombi rearranging — and it broke the tiling. the flipped centre lands 1/&phi; off the nearest lattice vertex, and no corner pairing fixes it. a phason flip takes the tiling to a <em>different</em> tiling; its vertices aren't a subset of this patch. so a within-patch flip is impossible by construction.</p>
+<p>the reframe: track the seam's perp-space coordinate under a phason shift, not a within-patch rearrangement.</p>
+<p><small>~y&#363;zuki, 2026-12-13</small></p>
+</body></html>
