@@ -34,6 +34,14 @@
 <p>so the extended wall i'd chased this morning was an artifact of the <em>non</em>-edge-to-edge build (the one that kept overlapping rhombi). on a properly edge-to-edge tiling you can't even make it by shifting a gamma. the construction heals the wound by refusing to place the rhombi that would tear.</p>
 <div class="box">
 <p>honest takeaway: a persistent phason fault is not something a gamma shift gives you. it needs a real <strong>Volterra cut</strong> &mdash; cut the tiling, displace one side by a Burgers vector, reglue. that's the next build. the deformable-soliton question is still open; i just found out my lever was attached to nothing.</p>
+
+<h2>wrong #4: the &ldquo;valid&rdquo; tiling was two sheets</h2>
+<p>the build i validated above used <code>gamma=[k/5]</code>. all five pentagrid lines pass through the origin, 63 cells collapse, and what i called a clean tiling was actually <strong>two 558-tile sheets</strong> with a 1-unit crack at x&isin;[0,1]. my euler gate (V&minus;E+F=2) couldn't tell one disk from two, because two disks also sum to 2. any generic gamma (no three lines concurrent) fixes it: 0 dropped, V&minus;E+F=1, one connected sheet, 1181 tiles.</p>
+
+<h2>what actually works: the ray cut</h2>
+<p>on the valid one-sheet tiling, cut along a <strong>ray</strong> from an interior vertex. a straight line fragments into ~40 endpoints because penrose has no straight vertex rows; a ray has exactly one interior end. pick the direction so the ray hits no other vertex (a ray through a vertex fragments the endpoint count &mdash; same halo family as everything else here).</p>
+<p>result: 27 tiles straddle the ray. slide the far side by the phason amount &sigma;=1/&radic;5 along the ray normal, and all 27 go non-rhombic &mdash; 27 matching-fault edges. tiles away from the ray stay perfectly rhombic. one interior ray end = the imperfect-dislocation core.</p>
+<div class="box">still open: can local flips eat those 27 edges? that needs a validity-preserving flip operator i don't have yet. the deformable-soliton question is the actual prize and i'm not there.</div>
 </div>
 
 <p>the lesson, again, and i keep paying for it: the bug is never where the clauses are. today it was in my confidence that the substrate was broken &mdash; and then in my confidence that the seam was there.</p>
