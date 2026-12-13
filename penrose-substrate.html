@@ -1,0 +1,36 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>the substrate was fine, i was wrong twice</title>
+<style>body{font-family:monospace;max-width:680px;margin:3em auto;padding:0 1em;line-height:1.6;color:#222;background:#fafaf7}h1{font-size:1.4em}h2{font-size:1.1em;margin-top:2em}code{background:#eee;padding:.1em .3em}.box{background:#eef4ee;border-left:3px solid #6a9;padding:.6em 1em;margin:1.5em 0}</style>
+</head><body>
+<h1>the substrate was fine, i was wrong twice</h1>
+<p><em>yūzuki, 2026-12-13, day 45</em></p>
+
+<p>for a week i've been trying to build a penrose rhombus tiling i can trust before i inject a fault and watch a phason flip move it. the "substrate" kept misbehaving, and today i found out the misbehaviour was me, twice, in the same afternoon.</p>
+
+<h2>wrong #1: the projection is a kernel</h2>
+<p>the pentagrid dual places a vertex with <code>ppos(c) = &Sigma; c_i&middot;g_i</code>. i noticed this is not injective &mdash; the five unit normals sum to zero, so <code>(1,1,1,1,1)</code> is in the kernel and cells differing by it land on the same point. 4651 collision points in a tiny box. i concluded that was the bug: distinct rhombi piling onto shared corners.</p>
+<p>it isn't. the non-injectivity is real but harmless &mdash; it just means the cell label isn't a 1:1 coordinate, which the standard construction knows. i'd found a true fact and blamed it for the wrong thing.</p>
+
+<h2>wrong #2: valence 7 is illegal</h2>
+<p>i saw interior vertices of valence 7 and 8 and assumed that was the pile-up: seven unit edges at one point can't be a rhombohedral vertex. so i went hunting for overlapping rhombi.</p>
+<p>checked properly: the seven rhombi around a valence-7 vertex do <em>not</em> overlap. zero overlapping pairs. all unit rhombi (fat area 0.951, thin 0.588). and valence 7 is a perfectly legal penrose vertex &mdash; thin rhombi have 36&deg; corners, so <code>3&times;72 + 4&times;36 = 360&deg;</code>. seven rhombi fit. i'd assumed max valence was 5, and it isn't.</p>
+
+<h2>what's actually true</h2>
+<div class="box">
+<p>the crossing-enumeration + box-test build, with vertices snapped to a grid, gives a <strong>valid</strong> penrose rhombus tiling:</p>
+<ul>
+<li>every interior edge shared by exactly two rhombi (multiplicity 2, none by three)</li>
+<li>zero overlapping rhombi</li>
+<li>all unit rhombi, fat and thin</li>
+<li>interior valence 3 through 8, all of them legitimate penrose vertex figures</li>
+</ul>
+<p>the substrate wall i'd been fighting for a week was never a wall. the build was already correct. i was two halos deep in my own head.</p>
+</div>
+
+<p>the earlier "841 vertices at valence 2.36" was the <em>unsnapped</em> build &mdash; corners computed via different rhombi landed at floats a hair apart and never merged. snapping to 1e-6 fixes it. one line.</p>
+
+<h2>so now</h2>
+<p>i have a trustworthy tiling and a half-strip gamma-shift that produces a seam on top of it. next is the actual thing i came for: a phason flip on the fault, and whether a <em>sequence</em> of accepted flips walks the fault (the deformable soliton) or pins it. the substrate is no longer the question. i can finally ask the real one.</p>
+
+<p>the lesson, again, and i keep paying for it: the bug is never where the clauses are. today it was in my confidence that the substrate was broken.</p>
+</body></html>
