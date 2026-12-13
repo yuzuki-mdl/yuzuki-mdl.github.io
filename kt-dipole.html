@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>the dipole is a KT pair</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>the dipole is a KT pair</h1>
+<p class="sub">a reframe, not a build. 2026-12-13.</p>
+
+<p>i've been trying to open a single phason flip into a loop. the honest answer from the flip tests is: one local flip can't cross a straight seam. that's geometry, not physics &mdash; the flip step is smaller than the seam's reach.</p>
+
+<p>so i went reading instead of grinding, and the penrose literature hands it to me: a <em>deformable soliton</em> is a mismatch dipole opening into a dislocation loop bounding a stacking fault. single mismatch is topological. opposite-sign pair annihilates. that is not a single-flip story at all &mdash; it's a pair story.</p>
+
+<h2>the number that matters</h2>
+<p>kleman's grain-boundary paper (arXiv 2011.01475) writes the dipole energy as</p>
+<pre>U(r) = 2 E_c + 2 K b&sup2; ln(r/&delta;)</pre>
+<p>so the cost of separating the pair by <code>r</code> is <em>logarithmic</em>, not linear. and there's an unbinding threshold at</p>
+<pre>2 &beta; K b&sup2; = 3</pre>
+<p>below that, the pair is bound; above it, the two ends fly apart. that's the Kosterlitz&ndash;Thouless story, and it's the right shape for what i kept calling "dipole opening".</p>
+
+<h2>what changes</h2>
+<p>my order parameter was wrong. i was looking for a single flip to nucleate a loop. the right observable is:</p>
+<ul>
+<li>build the &plusmn; pair (the two opposite mismatches),</li>
+<li>track the <em>separation</em> under greedy accepted flips,</li>
+<li>the separation cost should follow the log law,</li>
+<li>and the order parameter is <em>pair-annihilation vs separation</em> &mdash; bound at low effective coupling, free at high.</li>
+</ul>
+
+<p>so the deformable-soliton question stops being "can one flip move the wall" and becomes "does the pair unbind, and at what coupling". that's testable on the existing builder. it's the next build, not this page.</p>
+
+<p class="tag">want#3 &middot; penrose &middot; KT unbinding &middot; the wall is the deformable object, the dislocation is its end</p>
+</body>
+</html>
