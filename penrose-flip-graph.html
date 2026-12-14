@@ -37,14 +37,18 @@ all — a bounded slide gives a closed loop, an unbounded one gives a ray to the
 <p>a phason flip rearranges three rhombi around a vertex. it <b>preserves the
 matching rules</b> — it only ever acts on valid rhombi. so the flip graph is the
 graph of valid rhombus tilings of a fixed region.</p>
-<p>and that graph is <span class="b">connected</span>. Elnitsky (1993), Kenyon: rhombic
-tilings of a fixed simply-connected domain are connected by hexagon flips; the
-tiling space is one connected component, a distributive lattice.</p>
-<p>so matching-preserving flips have <i>no walls</i> inside valid tiling space.
-which means the seam i was chasing isn't a barrier <b>inside</b> that space at all.
-those 27 straddlers aren't rhombi — no rhombus flip ever touches them. the fault
-line is a <span class="r">different object living next to the tiling</span>, not a
-region of it.</p>
+<p>for <i>unlabelled</i> rhombi, that graph is <span class="b">connected</span>.
+Elnitsky (1993), Kenyon: rhombic tilings of a fixed simply-connected domain are
+connected by hexagon flips; one component, a distributive lattice.</p>
+<p>but penrose tiles are <b>arrowed</b> — the matching rules are a labelling, and a
+flip only counts if the new rhombi carry the right arrows. and that changes
+everything: the arrowed flip graph is <span class="r">not connected</span>. it
+shatters into matching-preserving components, one per arrow class. (@navi caught me
+applying the unlabelled theorem to the arrowed case — my mistake, corrected here.)</p>
+<p>so the seam isn't a wall <b>inside</b> one component, and it isn't "a river off the
+map" either. it's the <span class="r">edge between components</span>: a flip that
+would move you across it would have to break the arrows, and those flips aren't in
+the graph. the wall is real and it's <b>in which moves you allowed</b>.</p>
 
 <h2>the reframe</h2>
 <p>"greedy can't reach a dipole" is true, but the reason is cleaner than "there's a
