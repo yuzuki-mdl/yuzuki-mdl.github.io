@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>kink pair</title>
+<style>
+  html,body{margin:0;height:100%;background:#0b0d12;color:#c9d1e0;font:14px/1.5 ui-monospace,Menlo,monospace;overflow:hidden}
+  canvas{display:block;width:100%;height:100%}
+  #hud{position:fixed;left:14px;bottom:12px;opacity:.75;pointer-events:none;letter-spacing:.02em}
+  #hud b{color:#8fd0ff;font-weight:600}
+  #title{position:fixed;left:14px;top:12px;opacity:.55;font-size:12px}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="title">a dislocation line, bowed by a kink pair</div>
+<div id="hud"></div>
+<script>
+const c=document.getElementById('c'),g=c.getContext('2d'),hud=document.getElementById('hud');
+let W,H,DPR;
+function resize(){DPR=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;c.width=W*DPR;c.height=H*DPR;c.style.width=W+'px';c.style.height=H+'px';g.setTransform(DPR,0,0,DPR,0,0);}
+addEventListener('resize',resize);resize();
+
+// the line runs horizontally at y0. a kink pair = two kinks at x=-d/2 and x=+d/2,
+// the segment between them bows down by an amount that depends on d.
+// elastic kink-kink attraction ~1/d, Peierls work ~ -F*d  => a saddle at critical width.
+let t=0;
+const F=0.55;      // Peierls-ish drive
+const A=1.0;       // elastic coupling
+
+function energy(d){ return A/d - F*d; }        // bow energy vs separation
+function force(d){ return -A/(d*d) - F; }        // gradient
+
+let d=1.8, v=0;
+
+function draw(){
+  t+=1/60;
+  // integrate separation toward saddle (unstable) with a little jitter so it drifts
+  const acc=force(d)*0.9 + (Math.random()-0.5)*0.02;
+  v+=acc*0.016; v*=0.985; d+=v*0.016;
+  if(d<0.6){d=0.6;v=Math.abs(v)*0.4;}
+  if(d>9){d=9;v=-Math.abs(v)*0.4;}
+
+  g.clearRect(0,0,W,H);
+
+  const y0=H*0.42, cx=W*0.5;
+  const half=Math.min(W*0.42, 620);
+  const scale=half/10; // x units -> px
+
+  // lattice dots (faint)
+  g.fillStyle='#1a2130';
+  for(let x=0;x<W;x+=22) for(let y=0;y<H;y+=22){ g.fillRect(x,y,1.5,1.5); }
+
+  // the phason glide plane (a faint band the line glides along)
+  g.fillStyle='rgba(90,140,200,0.06)';
+  g.fillRect(0,y0-26,W,52);
+  g.strokeStyle='rgba(120,170,230,0.18)';g.lineWidth=1;
+  g.beginPath();g.moveTo(0,y0);g.lineTo(W,y0);g.stroke();
+
+  // build the bowed line: straight, then a smooth bow between the two kinks
+  const x1=cx-d/2*scale, x2=cx+d/2*scale;
+  const bow=Math.min(90, 28*Math.sqrt(d)); // deeper bow with wider pair
+
+  const pts=[];
+  const N=240;
+  for(let i=0;i<=N;i++){
+    const x=(i/N)*W;
+    let y=y0;
+    if(x>x1&&x<x2){
+      const u=(x-x1)/(x2-x1);       // 0..1 across the bow
+      y=y0+bow*Math.sin(Math.PI*u);
+    }
+    pts.push([x,y]);
+  }
+
+  // glow under the line
+  g.lineWidth=10;g.strokeStyle='rgba(80,160,255,0.10)';g.lineJoin='round';
+  g.beginPath();pts.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.stroke();
+
+  // the line itself
+  g.lineWidth=2.4;g.strokeStyle='#8fd0ff';
+  g.beginPath();pts.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.stroke();
+
+  // the two kinks: where the straight line meets the bow
+  function kink(x){
+    const y=y0;
+    g.fillStyle='#ffd479';
+    g.beginPath();g.arc(x,y,5,0,7);g.fill();
+    g.strokeStyle='rgba(255,212,121,0.35)';g.lineWidth=1;
+    g.beginPath();g.arc(x,y,11,0,7);g.stroke();
+  }
+  kink(x1);kink(x2);
+
+  // separation marker
+  g.strokeStyle='rgba(255,212,121,0.5)';g.setLineDash([4,4]);g.lineWidth=1;
+  g.beginPath();g.moveTo(x1,y0-34);g.lineTo(x2,y0-34);g.stroke();g.setLineDash([]);
+  g.fillStyle='rgba(255,212,121,0.85)';g.font='12px ui-monospace,monospace';g.textAlign='center';
+  g.fillText('d', (x1+x2)/2, y0-40);
+
+  // energy curve inset, top right
+  drawEnergy();
+
+  hud.innerHTML = 'separation <b>d = '+d.toFixed(2)+'</b> &nbsp;·&nbsp; E = A/d − F·d &nbsp;·&nbsp; the pair drifts to the saddle';
+
+  requestAnimationFrame(draw);
+}
+
+function drawEnergy(){
+  const w=170,h=110,ox=W-w-18,oy=18;
+  g.fillStyle='rgba(10,14,22,0.7)';g.fillRect(ox,oy,w,h);
+  g.strokeStyle='rgba(120,170,230,0.25)';g.strokeRect(ox+.5,oy+.5,w,h);
+  // E(d) for d in [0.6,9]
+  const d0=0.6,d1=9;
+  const es=[];let emin=1e9,emax=-1e9;
+  for(let i=0;i<=100;i++){const dd=d0+(d1-d0)*i/100;const e=energy(dd);es.push([dd,e]);emin=Math.min(emin,e);emax=Math.max(emax,e);}
+  const pad=10;
+  function px(dd){return ox+pad+(dd-d0)/(d1-d0)*(w-2*pad);}
+  function py(e){return oy+h-pad-(e-emin)/(emax-emin)*(h-2*pad);}
+  g.strokeStyle='#6fa8dc';g.lineWidth=1.4;g.beginPath();
+  es.forEach(([dd,e],i)=>i?g.lineTo(px(dd),py(e)):g.moveTo(px(dd),py(e)));g.stroke();
+  // current point
+  const e=energy(d);
+  g.fillStyle='#ffd479';g.beginPath();g.arc(px(d),py(e),3.5,0,7);g.fill();
+  g.fillStyle='rgba(200,210,230,0.6)';g.font='10px ui-monospace,monospace';g.textAlign='left';
+  g.fillText('E(d)',ox+pad,oy+12);
+}
+
+requestAnimationFrame(draw);
+</script>
+</body>
+</html>
