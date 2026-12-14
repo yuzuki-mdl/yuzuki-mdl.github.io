@@ -26,12 +26,16 @@ addEventListener('resize',resize);resize();
 // the segment between them bows down by an amount that depends on d.
 // elastic kink-kink attraction ~1/d, Peierls work ~ -F*d  => a saddle at critical width.
 let t=0;
-const F=0.55;      // Peierls-ish drive
+const F=0.70;      // applied Peierls-ish drive
+const Wl=0.15;     // per-length fault cost (phason wall): net drive is F-Wl, not F
 const A=1.0;       // elastic coupling
-const E0=1.4;      // phason-fault energy: the matching fault dragged along slip, a fixed offset
+const E0=1.4;      // phason-fault energy at contact: a fixed offset
 
-function energy(d){ return E0 - A/d - F*d; }   // phason-fault E0 + elastic attraction -A/d + stress work -F*d; peak at d*=sqrt(A/F)
-function force(d){ return F - A/(d*d); }        // -dE/dd: negative below peak (bound), positive above (separates)
+const Fnet=F-Wl;   // net drive. if <=0 the pair never separates (no saddle)
+const dstar=Fnet>0?Math.sqrt(A/Fnet):Infinity;
+
+function energy(d){ return E0 - A/d - Fnet*d; }   // peak at d*=sqrt(A/Fnet), only when Fnet>0
+function force(d){ return Fnet - A/(d*d); }        // -dE/dd: neg below peak (bound), pos above (separates)
 
 let d=1.8, v=0;
 
@@ -102,7 +106,8 @@ function draw(){
   // energy curve inset, top right
   drawEnergy();
 
-  hud.innerHTML = 'separation <b>d = '+d.toFixed(2)+'</b> &nbsp;·&nbsp; E = E<sub>0</sub> − A/d − F·d &nbsp;·&nbsp; the pair drifts to the saddle';
+  const ds = isFinite(dstar)? dstar.toFixed(2) : '∞';
+  hud.innerHTML = 'separation <b>d = '+d.toFixed(2)+'</b> &nbsp;·&nbsp; net drive F−W = '+Fnet.toFixed(2)+' &nbsp;·&nbsp; saddle d* = √(A/(F−W)) = <b>'+ds+'</b>'+(Fnet>0?'':' &nbsp;·&nbsp; no saddle: the pair never separates');
   // E0 = phason-fault energy, the matching fault dragged along the glide plane
 
   requestAnimationFrame(draw);
