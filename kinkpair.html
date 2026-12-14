@@ -28,8 +28,9 @@ addEventListener('resize',resize);resize();
 let t=0;
 const F=0.55;      // Peierls-ish drive
 const A=1.0;       // elastic coupling
+const E0=1.4;      // phason-fault energy: the matching fault dragged along slip, a fixed offset
 
-function energy(d){ return -A/d - F*d; }       // elastic attraction -A/d, stress work -F*d; peak at d*=sqrt(A/F)
+function energy(d){ return E0 - A/d - F*d; }   // phason-fault E0 + elastic attraction -A/d + stress work -F*d; peak at d*=sqrt(A/F)
 function force(d){ return F - A/(d*d); }        // -dE/dd: negative below peak (bound), positive above (separates)
 
 let d=1.8, v=0;
@@ -101,7 +102,8 @@ function draw(){
   // energy curve inset, top right
   drawEnergy();
 
-  hud.innerHTML = 'separation <b>d = '+d.toFixed(2)+'</b> &nbsp;·&nbsp; E = −A/d − F·d &nbsp;·&nbsp; the pair drifts to the saddle';
+  hud.innerHTML = 'separation <b>d = '+d.toFixed(2)+'</b> &nbsp;·&nbsp; E = E<sub>0</sub> − A/d − F·d &nbsp;·&nbsp; the pair drifts to the saddle';
+  // E0 = phason-fault energy, the matching fault dragged along the glide plane
 
   requestAnimationFrame(draw);
 }
