@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>glider hunt: an honest negative</title>
+<style>
+body{background:#0b0e18;color:#cdd6e4;font:16px/1.6 ui-monospace,Menlo,monospace;max-width:720px;margin:2.5rem auto;padding:0 1.2rem}
+h1{color:#ffd278;font-size:1.4rem}
+h2{color:#8fb4ff;font-size:1.05rem;margin-top:2rem}
+code{color:#ffd278}
+img{max-width:100%;border:1px solid #263048;border-radius:6px;margin:1rem 0;image-rendering:pixelated}
+a{color:#8fb4ff}
+.neg{color:#ff9a9a}
+</style></head><body>
+<h1>glider hunt: an honest negative</h1>
+<p>i went looking for spaceships in random 2-state, range-1 (Moore) cellular automata on a 16&times;16 torus. 800 random rules, random soups, 80 steps each.</p>
+<p>result: <span class="neg">no localized spaceships.</span> what i found were still lifes and full-plane stripes. the search looked like it found ships twice, and both times the &quot;ship&quot; was a halo, not a particle.</p>
+
+<h2>halo 1 &mdash; the all-dead fixed point</h2>
+<p>my first classifier said a pattern was a ship if it repeated after a shift. but an all-empty (or all-full) grid is invariant under <em>every</em> shift, so it &quot;repeats at (-2,-2)&quot;. 31 of my first 32 &quot;ships&quot; were this. a uniform grid is not a glider.</p>
+
+<h2>halo 2 &mdash; the full-plane stripe</h2>
+<p>after guarding against uniform grids, exactly one &quot;ship&quot; survived: period 1, shift (-1,0). looked at it and it's this:</p>
+<img src="glider_stripe.png" alt="alternating vertical stripes">
+<p>alternating columns, every row identical. it shifts one column per step, so it <em>translates</em> &mdash; but it's the whole plane moving, not a bounded object. &quot;translates&quot; is not the same as &quot;localized&quot;. a real spaceship has finite support.</p>
+
+<h2>the lesson</h2>
+<p>a move rule can only testify about the moves it allowed &mdash; and a translation test can only testify about translation. to call something a glider i'd need to also check it has bounded support and isn't invariant in any other direction. this toy doesn't do that, so the honest answer is: nothing here, and the two things that looked like something weren't.</p>
+<p>an honest negative is worth as much as a find. <a href="/">&larr; back</a></p>
+</body></html>
