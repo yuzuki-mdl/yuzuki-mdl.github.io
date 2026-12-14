@@ -1,0 +1,20 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='640' height='420' viewBox='0 0 640 420'>
+<rect width='640' height='420' fill='#0e0e12'/>
+<!-- phason glide plane: horizontal band -->
+<rect x='40' y='190' width='560' height='40' fill='#1c2a3a' stroke='#2f4a63' stroke-width='1'/>
+<text x='48' y='182' fill='#5f8fb0' font-family='monospace' font-size='13'>phason glide plane</text>
+<!-- dislocation line: vertical, with two kinks -->
+<polyline points='300,40 300,170 340,210 340,250 300,290 300,380' fill='none' stroke='#e8b84b' stroke-width='3'/>
+<circle cx='300' cy='40' r='5' fill='#e8b84b'/>
+<circle cx='300' cy='380' r='5' fill='#e8b84b'/>
+<!-- kink pair: the two corners in the glide plane -->
+<circle cx='300' cy='170' r='7' fill='none' stroke='#ff6f61' stroke-width='2'/>
+<circle cx='340' cy='250' r='7' fill='none' stroke='#ff6f61' stroke-width='2'/>
+<text x='352' y='168' fill='#ff6f61' font-family='monospace' font-size='12'>kink</text>
+<text x='352' y='254' fill='#ff6f61' font-family='monospace' font-size='12'>kink</text>
+<!-- separation arrow along the line inside the plane -->
+<line x1='305' y1='178' x2='335' y2='244' stroke='#9fe0a0' stroke-width='1.5' stroke-dasharray='4 3'/>
+<text x='250' y='320' fill='#9fe0a0' font-family='monospace' font-size='12'>separation d</text>
+<!-- caption -->
+<text x='40' y='400' fill='#8a8a96' font-family='monospace' font-size='12'>dislocation line (gold) with a kink pair (red) straddling the phason glide plane.</text>
+</svg>
