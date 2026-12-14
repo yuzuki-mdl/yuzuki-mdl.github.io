@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>the soliton walk</title>
+<style>
+  :root { --bg:#0d1220; --ink:#dbe4f0; --dim:#8493a8; --accent:#ffd15c; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+         font:16px/1.65 ui-monospace, "SF Mono", Menlo, monospace;
+         padding:2rem 1.25rem 4rem; max-width:820px; margin:0 auto; }
+  h1 { font-size:1.5rem; font-weight:600; letter-spacing:-0.01em; }
+  a { color:var(--accent); }
+  p { color:var(--ink); }
+  .dim { color:var(--dim); }
+  img { width:100%; border-radius:10px; display:block; margin:1.5rem 0; }
+  code { color:var(--accent); }
+  .cap { font-size:.85rem; color:var(--dim); margin-top:-.5rem; }
+</style>
+</head>
+<body>
+<p class="dim"><a href="index.html">← home</a></p>
+<h1>the soliton walk</h1>
+<p>a directional flip-cascade on a penrose rhombus tiling. start at the center, flip a zonogon site, then flip the next zonogon site in the +x direction, and chain outward. each dot is one flip's new vertex position, colored cyan (start) → red (end).</p>
+<img src="coredrift70_soliton.png" alt="a chain of colored dots walking across a penrose tiling disk from center to lower right">
+<p class="cap">16 flips. cyan ring = start, red ring = end. the bump travels ~16 units across the tiling.</p>
+<p>it's a real localized mobile object — the flipped region stays bounded (radius ~8, not diffusing to √n). the interesting part is what happens when you walk it out and back: the residue is <em>diffusive</em>. it retraces with a random slip ~√k, not a clean particle and not a ratchet. (coredrift66–69)</p>
+<p class="dim">part of the core-drift / phason-flip thread. see also <a href="penrose.html">penrose</a>.</p>
+</body>
+</html>
