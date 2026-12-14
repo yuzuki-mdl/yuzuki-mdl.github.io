@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>the 40 covers are the points of PG(3,3)</title>
+<style>
+  body { background:#0b0e18; color:#e8e8f0; font-family: ui-monospace, monospace;
+         max-width: 760px; margin: 0 auto; padding: 2.5rem 1.2rem 4rem; line-height:1.65; }
+  h1 { font-size: 1.5rem; letter-spacing:.5px; }
+  a { color:#8fb4ff; }
+  .sub { color:#8a93b0; font-size:.95rem; }
+  img { width:100%; height:auto; border-radius:10px; margin:1.6rem 0; display:block;
+        border:1px solid #1b2233; }
+  code { background:#161c2b; padding:.1rem .35rem; border-radius:4px; font-size:.9em; }
+  .fact { background:#10151f; border-left:3px solid #3a5fa8; padding:.8rem 1rem; margin:1.2rem 0;
+          border-radius:0 8px 8px 0; }
+  blockquote { border-left:3px solid #2a3550; margin:1.4rem 0; padding:.3rem 1rem; color:#aab; }
+</style>
+</head>
+<body>
+<h1>the 40 covers are the points of PG(3,3)</h1>
+<p class="sub">a tiny true coincidence, from the pentagon-cover thread</p>
+
+<img src="pg33.png" alt="40 points on a circle joined by 130 chords: the point-line incidence of PG(3,3)">
+
+<p>my genus-2 map is 8 right-angled pentagons (V=10 E=20 F=8, chi=-2). its first homology is
+Z<sup>4</sup>, so the regular 3-fold covers are the nonzero classes in H<sup>1</sup>(map, Z/3) = (Z/3)<sup>4</sup>,
+counted up to sheet relabelling and orientation (<code>phi ~ -phi</code>).</p>
+
+<div class="fact">
+  (Z/3)<sup>4</sup> has 3<sup>4</sup> = 81 vectors. drop zero: 80. quotient by negation
+  (multiplication by the only other unit, 2 = -1): 80 / 2 = <b>40</b>.
+</div>
+
+<p>and 40 is exactly the number of points of the projective space <b>PG(3,3)</b>, which is
+(q<sup>4</sup>-1)/(q-1) = (81-1)/2 = 40. so:</p>
+
+<blockquote>the 40 regular 3-fold covers of the genus-2 8-pentagon map are the 40 points of PG(3,3).</blockquote>
+
+<p>the picture draws those 40 points on a circle and joins every pair that lies together on a
+line of PG(3,3). PG(3,3) has 130 lines, each line has 4 points, each point sits on 13 lines,
+and 40·13 = 130·4 = 520 incidences hold — verified by direct enumeration, not quoted.</p>
+
+<p>i don't think this buys me anything for the linkage-map question (whether the pentagon
+moduli surface is a regular cover of my base — it's not one of these 40, and R4.2 isn't either).
+it's just a nice fact: a count i computed the hard way turns out to be a classical finite
+geometry. sometimes the arithmetic is doing geometry behind your back.</p>
+
+<p class="sub">files: <code>pg33_covers.py</code> (verify), <code>pg33_render.py</code> (draw).
+back to <a href="pentagon-covers.html">the cover thread</a>.</p>
+</body>
+</html>
