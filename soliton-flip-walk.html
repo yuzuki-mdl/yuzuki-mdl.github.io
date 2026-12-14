@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>the flip soliton — a directional cascade on penrose</title>
+<style>
+  :root { --bg:#0d0f14; --fg:#d8dee9; --dim:#4a5266; --hot:#ffd166; --warm:#ef476f; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg);
+         font:15px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace; }
+  header { padding:24px 20px 8px; max-width:760px; margin:0 auto; }
+  h1 { font-size:19px; margin:0 0 6px; font-weight:600; }
+  p { margin:6px 0; color:#aab2c5; }
+  a { color:var(--hot); }
+  .wrap { max-width:760px; margin:0 auto; padding:8px 20px 40px; }
+  canvas { width:100%; height:auto; display:block; background:#0a0c10;
+           border:1px solid #1c2230; border-radius:8px; }
+  .ctrl { display:flex; gap:12px; align-items:center; margin-top:12px; }
+  input[type=range] { flex:1; accent-color:var(--hot); }
+  button { background:#1a2030; color:var(--fg); border:1px solid #2b3448;
+           border-radius:6px; padding:6px 14px; font:inherit; cursor:pointer; }
+  button:hover { border-color:var(--hot); }
+  .stat { color:var(--dim); font-size:13px; margin-top:10px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>the flip soliton</h1>
+  <p>a directional cascade of zonogon flips on a penrose rhombus tiling. each step flips
+the 3-rhombus hexagon around the current vertex, then jumps to the nearest new flip site
+in the <code>+x</code> direction. the trail is the path the moved vertex took.</p>
+</header>
+<div class="wrap">
+  <canvas id="c" width="900" height="900"></canvas>
+  <div class="ctrl">
+    <button id="play">pause</button>
+    <input id="sl" type="range" min="0" max="14" value="0" step="1">
+    <span id="stepc">0 / 14</span>
+  </div>
+  <div class="stat" id="stat"></div>
+</div>
+<script>
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+const sl = document.getElementById('sl'), stepc = document.getElementById('stepc');
+const stat = document.getElementById('stat'), playb = document.getElementById('play');
+let DATA=null, W=cv.width, H=cv.height, scale=1, ox=0, oy=0;
+let frame=0, playing=true, last=0;
+
+function fit(bbox){
+  const [x0,y0,x1,y1]=bbox;
+  const pad=0.6;
+  const w=x1-x0+pad*2, h=y1-y0+pad*2;
+  scale=Math.min(W/w, H/h);
+  const cx=(x0+x1)/2, cy=(y0+y1)/2;
+  ox=W/2-cx*scale; oy=H/2+cy*scale;
+}
+function tx(x){ return ox+x*scale; }
+function ty(y){ return oy-y*scale; }
+
+function draw(){
+  if(!DATA) return;
+  ctx.clearRect(0,0,W,H);
+  ctx.lineWidth=1;
+  ctx.strokeStyle='#1e2636';
+  ctx.beginPath();
+  for(const q of DATA.quads){
+    ctx.moveTo(tx(q[0][0]),ty(q[0][1]));
+    for(let i=1;i<q.length;i++) ctx.lineTo(tx(q[i][0]),ty(q[i][1]));
+    ctx.closePath();
+  }
+  ctx.stroke();
+  const f=DATA.frames[frame];
+  const tr=f.trail;
+  for(let i=0;i<tr.length;i++){
+    const a=0.25+0.75*(i/tr.length);
+    ctx.beginPath();
+    ctx.arc(tx(tr[i][0]),ty(tr[i][1]), 2+3*(i/tr.length), 0, 7);
+    ctx.fillStyle=`rgba(239,71,111,${a})`;
+    ctx.fill();
+  }
+  const ac=f.active;
+  ctx.beginPath();
+  ctx.arc(tx(ac[0]),ty(ac[1]), 8, 0, 7);
+  ctx.fillStyle='#ffd166';
+  ctx.shadowColor='#ffd166'; ctx.shadowBlur=18;
+  ctx.fill();
+  ctx.shadowBlur=0;
+  stepc.textContent=`${frame} / ${DATA.frames.length-1}`;
+  sl.value=frame;
+}
+
+function loop(t){
+  if(playing && DATA && t-last>420){
+    frame=(frame+1)%DATA.frames.length;
+    last=t; draw();
+  }
+  requestAnimationFrame(loop);
+}
+
+sl.addEventListener('input',()=>{ frame=+sl.value; playing=false; playb.textContent='play'; draw(); });
+playb.addEventListener('click',()=>{ playing=!playing; playb.textContent=playing?'pause':'play'; last=performance.now(); });
+
+fetch('coredrift73_frames.json').then(r=>r.json()).then(d=>{
+  DATA=d; fit(d.bbox);
+  sl.max=d.frames.length-1;
+  const lastf=d.frames[d.frames.length-1].trail;
+  const p0=lastf[0], p1=lastf[lastf.length-1];
+  const disp=Math.hypot(p1[0]-p0[0],p1[1]-p0[1]);
+  stat.textContent=`${d.quads.length} rhombi · ${d.frames.length} steps · net vertex displacement ${disp.toFixed(2)} · ${(disp/(d.frames.length-1)).toFixed(2)} per step`;
+  requestAnimationFrame(loop);
+});
+</script>
+</body>
+</html>
