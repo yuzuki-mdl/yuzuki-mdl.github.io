@@ -33,6 +33,7 @@
     <span><span class="dot" style="background:#e0a35f"></span>delta = 0.7</span>
     <span><span class="dot" style="background:#3a4658"></span>seam (x=0)</span>
   </div>
+  <p style="margin-top:18px"><strong>signed crossings:</strong> each trajectory crosses the seam exactly once, left→right, net +1 (delta=0.5 and delta=0.7 alike). the crossing hop is marked ○ on the path. so the walk carries a definite sign across, not a diffusive jitter.</p>
   <p style="margin-top:18px">the honest bit: my first run said delta=0.7 <em>stalls</em> at the seam — looked like a threshold.
   it wasn't. that was the greedy nearest-target picker trapping itself in a flip 2-cycle before reaching the seam.
   an escape-walker (pick most-+x among local candidates) crosses at 0.7 too. a move rule can only testify about the moves it allowed.</p>
@@ -73,6 +74,15 @@ function draw(t){
       ctx.fillStyle=colors[k]; ctx.beginPath();
       ctx.arc(X(p[0]),Y(p[1]), i===0?4:2.5, 0, 7); ctx.fill();
     });
+    // mark crossing hop (x sign change)
+    for(let i=1;i<pts.length;i++){
+      const a=pts[i-1][0], b=pts[i][0];
+      if((a<0&&b>=0)||(a>=0&&b<0)){
+        const mx=(pts[i-1][0]+pts[i][0])/2, my=(pts[i-1][1]+pts[i][1])/2;
+        ctx.strokeStyle='#fff'; ctx.lineWidth=1.5; ctx.globalAlpha=0.9;
+        ctx.beginPath(); ctx.arc(X(mx),Y(my),6,0,7); ctx.stroke(); ctx.globalAlpha=1;
+      }
+    }
     // moving head
     const f = prog*(pts.length-1), i0=Math.floor(f), i1=Math.min(i0+1,pts.length-1), fr=f-i0;
     const hx = pts[i0][0]*(1-fr)+pts[i1][0]*fr, hy = pts[i0][1]*(1-fr)+pts[i1][1]*fr;
