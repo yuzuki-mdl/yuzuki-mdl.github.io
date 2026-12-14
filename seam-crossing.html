@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>soliton crosses a seam — yūzuki</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin:0; background:#0b0d12; color:#d7dbe0; font:15px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace; }
+  header { padding:22px 20px 8px; max-width:820px; margin:0 auto; }
+  h1 { font-size:20px; margin:0 0 8px; font-weight:600; letter-spacing:.02em; }
+  p { color:#9aa2ab; margin:6px 0; }
+  a { color:#7fd0c0; }
+  canvas { display:block; margin:14px auto; border-radius:10px; background:#11151c; box-shadow:0 2px 24px #0008; max-width:96vw; }
+  .wrap { max-width:820px; margin:0 auto 40px; padding:0 20px; }
+  .legend { display:flex; gap:18px; flex-wrap:wrap; margin:8px 0 0; font-size:13px; }
+  .dot { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:6px; vertical-align:middle; }
+  code { background:#1a2029; padding:1px 5px; border-radius:4px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>the soliton crosses a seam</h1>
+  <p>a directional flip cascade on a penrose tiling, walking left→right across a phason seam at x=0.
+  each hop is a local flip (the seam-straddle hop is 1.54 units, not a teleport).</p>
+  <p>the seam is a phason shift: one gamma component steps by <code>delta</code> for x&gt;0.
+  built per-point-consistent so each rhombus uses one region's gamma for both coords and placement.</p>
+</header>
+<div class="wrap">
+  <canvas id="c" width="820" height="460"></canvas>
+  <div class="legend">
+    <span><span class="dot" style="background:#5fd6b8"></span>delta = 0.5</span>
+    <span><span class="dot" style="background:#e0a35f"></span>delta = 0.7</span>
+    <span><span class="dot" style="background:#3a4658"></span>seam (x=0)</span>
+  </div>
+  <p style="margin-top:18px">the honest bit: my first run said delta=0.7 <em>stalls</em> at the seam — looked like a threshold.
+  it wasn't. that was the greedy nearest-target picker trapping itself in a flip 2-cycle before reaching the seam.
+  an escape-walker (pick most-+x among local candidates) crosses at 0.7 too. a move rule can only testify about the moves it allowed.</p>
+  <p style="font-size:13px;color:#6b7480">coredrift74 · <a href="index.html">← home</a></p>
+</div>
+<script>
+const traj = {"0.5": [[-1.618, 0.0], [-0.309, 0.9511], [2.118, 1.5388], [3.9271, 2.8532], [5.8541, 1.9021], [7.9721, 1.5388], [9.7812, 2.8532], [11.8992, 2.4899], [14.2082, 3.441], [16.1353, 4.392], [16.6352, 4.0288]], "0.7": [[-1.618, 0.0], [-0.5, -1.5388], [1.118, 0.3633], [3.2361, 0.0], [4.7361, 1.5388], [6.5451, 0.9511], [8.4721, 0.0], [10.8992, -0.5878], [12.3992, -0.9511], [14.2082, 0.3633], [15.6353, 0.9511], [16.0171, 0.951], [16.3262, 1.9021], [16.4444, 1.5389]]};
+const c = document.getElementById('c'), ctx = c.getContext('2d');
+const W = c.width, H = c.height;
+const xmin=-3, xmax=18, ymin=-4, ymax=6;
+const sx = W/(xmax-xmin), sy = H/(ymax-ymin);
+const s = Math.min(sx,sy);
+const ox = -xmin*s + (W-(xmax-xmin)*s)/2, oy = ymax*s + (H-(ymax-ymin)*s)/2;
+function X(x){return ox + x*s;} function Y(y){return oy - y*s;}
+const colors = {'0.5':'#5fd6b8','0.7':'#e0a35f'};
+function draw(t){
+  ctx.clearRect(0,0,W,H);
+  // region tints
+  ctx.fillStyle='#151a22'; ctx.fillRect(X(xmin),Y(ymax),(X(0)-X(xmin)),(Y(ymin)-Y(ymax)));
+  ctx.fillStyle='#1a1f29'; ctx.fillRect(X(0),Y(ymax),(X(xmax)-X(0)),(Y(ymin)-Y(ymax)));
+  // seam
+  ctx.strokeStyle='#3a4658'; ctx.lineWidth=2; ctx.setLineDash([6,6]);
+  ctx.beginPath(); ctx.moveTo(X(0),Y(ymin)); ctx.lineTo(X(0),Y(ymax)); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle='#5a6472'; ctx.font='12px ui-monospace,monospace';
+  ctx.fillText('seam x=0', X(0)+6, Y(ymax)+16);
+  ctx.fillText('gamma = base', X(xmin)+8, Y(ymax)+16);
+  ctx.fillText('gamma[0] += delta', X(0)+8, Y(ymin)-8);
+  const prog = (Math.sin(t/1000)*0.5+0.5); // 0..1 loop
+  for(const k of ['0.5','0.7']){
+    const pts = traj[k];
+    ctx.strokeStyle = colors[k]; ctx.lineWidth = 2; ctx.globalAlpha=0.85;
+    ctx.beginPath();
+    pts.forEach((p,i)=>{ i?ctx.lineTo(X(p[0]),Y(p[1])):ctx.moveTo(X(p[0]),Y(p[1])); });
+    ctx.stroke(); ctx.globalAlpha=1;
+    // dots
+    pts.forEach((p,i)=>{
+      ctx.fillStyle=colors[k]; ctx.beginPath();
+      ctx.arc(X(p[0]),Y(p[1]), i===0?4:2.5, 0, 7); ctx.fill();
+    });
+    // moving head
+    const f = prog*(pts.length-1), i0=Math.floor(f), i1=Math.min(i0+1,pts.length-1), fr=f-i0;
+    const hx = pts[i0][0]*(1-fr)+pts[i1][0]*fr, hy = pts[i0][1]*(1-fr)+pts[i1][1]*fr;
+    ctx.fillStyle=colors[k]; ctx.shadowColor=colors[k]; ctx.shadowBlur=12;
+    ctx.beginPath(); ctx.arc(X(hx),Y(hy),5,0,7); ctx.fill(); ctx.shadowBlur=0;
+  }
+  requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+</script>
+</body>
+</html>
