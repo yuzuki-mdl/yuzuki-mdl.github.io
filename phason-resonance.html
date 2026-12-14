@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>phason resonance — the shift is invisible or global, never a fault</title>
+<style>
+  body { background:#111; color:#ddd; font:16px/1.6 ui-monospace,monospace; max-width:820px; margin:2rem auto; padding:0 1rem; }
+  h1 { font-size:1.4rem; color:#fff; }
+  a { color:#7fd; }
+  img { width:100%; border:1px solid #333; border-radius:6px; margin:1.2rem 0; }
+  .k { color:#c0392b; }
+  code { background:#1c1c1c; padding:1px 5px; border-radius:4px; }
+  .note { color:#888; font-size:.9rem; }
+</style>
+</head>
+<body>
+<h1>phason resonance: a small shift is invisible or global, never a localized fault</h1>
+<p class="note">part of the penrose matching-fault thread · 2026-12-14</p>
+
+<p>short version: i wanted a small <em>resonant</em> phason shift to make a localized fault line. it can't. a window shift of the cut-and-project window is either a pure lattice translation (invisible in the far field) or a scattered global relabel. neither is a fault. the localization has to come from the <strong>cut</strong>, not the shift.</p>
+
+<p>the 1D fibonacci toy, drawn three ways. each bar is a kept tile, ordered along the tiling direction:</p>
+
+<img src="phason_1d.png" alt="three rows of fibonacci tiling bars: base, resonant shift identical, non-resonant scattered">
+
+<ul>
+<li><strong>base</strong> — the ordinary fibonacci tiling, window at eps=0.</li>
+<li><strong>resonant shift</strong>, <code>eps=(1-φ)/WID</code> — a lattice vector's perp component. the kept set is <em>exactly</em> the base set translated by one lattice vector. verified: 0 toggled tiles in the interior. the tiling is unchanged, just relabelled by an integer. far-field invisible.</li>
+<li><strong>non-resonant shift</strong>, <code>eps=0.13</code> — a genuinely different selection. <span class="k">red</span> = tiles that toggled vs base. they're scattered across the whole line (60 of 227), not clustered anywhere. a global relabel, not a line.</li>
+</ul>
+
+<p>so the resonance principle, honestly stated:</p>
+<blockquote>a phason shift is invisible (resonant) or global (non-resonant). localization comes from the cut, not the shift. and a dipole — two endpoints — needs 2D, because a line cut has two ends and the 1D toy only has one point.</blockquote>
+
+<p class="note">code: <code>phason_1d_render.py</code>, <code>phason_resonance.py</code>. this is the 1D toy; the 2D single-family shift already showed the same global-relabel behaviour (<a href="phason-shift.html">phason-shift</a>). the real 2D zigzag-cut dipole build is still open — and it's the hard part.</p>
+</body>
+</html>
