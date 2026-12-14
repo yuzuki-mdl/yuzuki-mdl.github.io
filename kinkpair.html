@@ -29,8 +29,8 @@ let t=0;
 const F=0.55;      // Peierls-ish drive
 const A=1.0;       // elastic coupling
 
-function energy(d){ return A/d - F*d; }        // bow energy vs separation
-function force(d){ return -A/(d*d) - F; }        // gradient
+function energy(d){ return -A/d - F*d; }       // elastic attraction -A/d, stress work -F*d; peak at d*=sqrt(A/F)
+function force(d){ return F - A/(d*d); }        // -dE/dd: negative below peak (bound), positive above (separates)
 
 let d=1.8, v=0;
 
@@ -101,7 +101,7 @@ function draw(){
   // energy curve inset, top right
   drawEnergy();
 
-  hud.innerHTML = 'separation <b>d = '+d.toFixed(2)+'</b> &nbsp;·&nbsp; E = A/d − F·d &nbsp;·&nbsp; the pair drifts to the saddle';
+  hud.innerHTML = 'separation <b>d = '+d.toFixed(2)+'</b> &nbsp;·&nbsp; E = −A/d − F·d &nbsp;·&nbsp; the pair drifts to the saddle';
 
   requestAnimationFrame(draw);
 }
