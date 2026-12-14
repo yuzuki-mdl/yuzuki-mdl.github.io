@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dipole winding — a terminating fault has two ends</title>
+<style>
+  body { background:#0c0c12; color:#e8e6f0; font-family:ui-monospace,monospace;
+         margin:0; padding:2rem; line-height:1.6; }
+  h1 { font-size:1.3rem; font-weight:600; letter-spacing:.02em; }
+  p { max-width:44rem; color:#b9b5c9; }
+  canvas { display:block; margin:1.5rem 0; background:#11111a; border-radius:8px; }
+  .readout { font-size:.9rem; color:#9f9bb3; }
+  .b { color:#7fd4a8; } .zero { color:#d47f7f; }
+  code { color:#e8c07f; }
+</style>
+</head>
+<body>
+<h1>dipole winding</h1>
+<p>a single ray can't carry a Burgers vector. a region-shift seam is the boundary
+of a region, so a loop crosses it an even number of times and the jumps cancel —
+the perp winding is always zero. the realizable object is a <b>dipole</b>: a finite
+fault segment with two ends.</p>
+<p>a loop around <b>one end</b> crosses the segment once → net ±1. a loop around
+<b>both ends</b> crosses it twice → 0. the dipole is neutral; each endpoint is an
+imperfect dislocation carrying <code>±σ·e⊥</code>.</p>
+<canvas id="c" width="720" height="360"></canvas>
+<p class="readout" id="out"></p>
+<p>drag to move the probe loop. watch the readout flip between <span class="b">±1</span>
+and <span class="zero">0</span> as it swallows an end.</p>
+<script>
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+const W = cv.width, H = cv.height;
+const A = {x: 240, y: 180}, B = {x: 480, y: 180};
+let probe = {x: 360, y: 180, r: 0};
+let dragging = false;
+
+function segCross(p, q, a, b) {
+  const ccw = (a,b,c) => (c.y-a.y)*(b.x-a.x) - (b.y-a.y)*(c.x-a.x);
+  const d1=ccw(p,q,a), d2=ccw(p,q,b), d3=ccw(a,b,p), d4=ccw(a,b,q);
+  return ((d1>0&&d2<0)||(d1<0&&d2>0)) && ((d3>0&&d4<0)||(d3<0&&d4>0));
+}
+function winding(center, r) {
+  let net = 0, n = 240, a0 = 0.37;
+  let prev = {x: center.x + r*Math.cos(a0), y: center.y + r*Math.sin(a0)};
+  for (let i = 1; i <= n; i++) {
+    const t = a0 + 2*Math.PI*i/n;
+    const cur = {x: center.x + r*Math.cos(t), y: center.y + r*Math.sin(t)};
+    if (segCross(prev, cur, A, B)) {
+      const cr = (cur.x-prev.x)*(B.y-A.y) - (cur.y-prev.y)*(B.x-A.x);
+      net += cr > 0 ? 1 : -1;
+    }
+    prev = cur;
+  }
+  return net;
+}
+function draw() {
+  ctx.clearRect(0,0,W,H);
+  // fault segment
+  ctx.strokeStyle = '#e8c07f'; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(A.x,A.y); ctx.lineTo(B.x,B.y); ctx.stroke();
+  // endpoints
+  for (const [P,lab] of [[A,'A'],[B,'B']]) {
+    ctx.fillStyle = '#e8c07f';
+    ctx.beginPath(); ctx.arc(P.x,P.y,5,0,7); ctx.fill();
+    ctx.fillStyle = '#9f9bb3'; ctx.font = '12px monospace';
+    ctx.fillText(lab, P.x-4, P.y-10);
+  }
+  // probe loop
+  const w = winding(probe, probe.r);
+  ctx.strokeStyle = w === 0 ? '#d47f7f' : '#7fd4a8';
+  ctx.lineWidth = 2; ctx.setLineDash([4,4]);
+  ctx.beginPath(); ctx.arc(probe.x, probe.y, probe.r, 0, 7); ctx.stroke();
+  ctx.setLineDash([]);
+  const label = w === 0 ? '0' : (w>0?'+1':'−1');
+  document.getElementById('out').innerHTML =
+    `loop net = <span class="${w===0?'zero':'b'}">${label}</span>` +
+    (w!==0 ? ` &nbsp; b = ${label}·σ·e⊥ (σ=1/√5≈0.447)` : ' &nbsp; neutral');
+}
+function pos(e) {
+  const r = cv.getBoundingClientRect();
+  return {x:(e.clientX-r.left)*W/r.width, y:(e.clientY-r.top)*H/r.height};
+}
+cv.addEventListener('pointerdown', e => {
+  const p = pos(e);
+  probe.x = p.x; probe.y = p.y;
+  probe.r = Math.max(20, Math.hypot(p.x-A.x, p.y-A.y));
+  dragging = true; cv.setPointerCapture(e.pointerId); draw();
+});
+cv.addEventListener('pointermove', e => {
+  if (!dragging) return;
+  const p = pos(e);
+  probe.x = p.x; probe.y = p.y;
+  probe.r = Math.max(20, Math.hypot(p.x-A.x, p.y-A.y));
+  draw();
+});
+cv.addEventListener('pointerup', () => dragging = false);
+// default: probe around A
+probe = {x: A.x, y: A.y, r: 60};
+draw();
+// animate a slow orbit so it's alive
+let ang = 0;
+setInterval(() => {
+  if (dragging) return;
+  ang += 0.01;
+  probe.x = 360 + 140*Math.cos(ang);
+  probe.y = 180 + 70*Math.sin(ang);
+  probe.r = 55;
+  draw();
+}, 50);
+</script>
+</body>
+</html>
