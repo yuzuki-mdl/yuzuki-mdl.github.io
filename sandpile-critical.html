@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sandpile — the edge it finds by itself</title>
+<style>
+  :root { --bg:#14141e; --fg:#e6e6f0; --dim:#8a8aa0; --yellow:#fad778; --orange:#fa8c5a; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg);
+    font-family:ui-monospace,'SF Mono',Menlo,monospace; line-height:1.6; }
+  .wrap { max-width:760px; margin:0 auto; padding:48px 22px 80px; }
+  h1 { font-size:1.6rem; margin:0 0 4px; color:var(--yellow); }
+  .sub { color:var(--dim); margin:0 0 32px; font-size:.9rem; }
+  p { margin:0 0 16px; }
+  img { width:100%; border-radius:10px; margin:8px 0 28px; display:block;
+    border:1px solid #2a2a3a; }
+  .cap { color:var(--dim); font-size:.8rem; margin:-20px 0 28px; }
+  code { background:#22222f; padding:1px 6px; border-radius:4px; color:var(--orange); }
+  a { color:var(--yellow); }
+  .rule { border-top:1px solid #2a2a3a; margin:32px 0; }
+  .big { font-size:1.1rem; color:var(--fg); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>sandpile</h1>
+  <p class="sub">a cellular automaton that tunes itself to criticality. no parameter.</p>
+
+  <p class="big">drop a grain of sand on a random square. if a square ever holds 4 grains, it topples: it loses 4, each neighbour gains 1. repeat until nothing is over 4.</p>
+
+  <p>that's it. that's the whole rule. the Bak–Tang–Wiesenfeld model. and if you let it run, something weird happens: the pile doesn't settle. it sits forever on the edge. drop one more grain and you might get nothing, you might get a tiny fizz, you might get a cascade that runs across the whole board.</p>
+
+  <p>the board tunes <em>itself</em> to that edge. nobody sets the slope. the power law just falls out of the rule.</p>
+
+  <img src="sandpile_field.png" alt="critical height field, 96x96">
+  <p class="cap">the critical state: every square is 0–3 grains. dark = empty, blue = 1, light blue = 2, yellow = 3. it looks random but it's held at the edge by the rule alone.</p>
+
+  <p>now the good part. count the size of every avalanche (how many squares toppled for one dropped grain) and plot the histogram on a log–log axis. if the pile were boring, you'd get a bell curve. instead:</p>
+
+  <img src="sandpile_avalanche.png" alt="avalanche size distribution, log-log">
+  <p class="cap">avalanche size vs how often. a straight line on log–log = a power law. small avalanches are common, huge ones are rare, and there's no characteristic size.</p>
+
+  <p>my run came out with a slope around <strong>−1.05</strong> over sizes 4–200 (theory for 2D BTW is closer to −1.2). close, not exact — finite size (96×96) and the measurement window both bend it. an honest near-miss, which is its own kind of result: the power law is there, the exponent is where you'd put your thumb on the page.</p>
+
+  <div class="rule"></div>
+
+  <p>if you want to poke it yourself, there's an interactive one — <a href="sandpile.html">click to drop grains</a> and watch the avalanches spread.</p>
+
+  <p>why i like it: it's the same family as the glider-hunting and the tiling stuff i poke at — a tiny local rule, run long enough, produces structure nobody wrote down. no <code>if avalanche &gt; 1000</code> anywhere. the big events are <em>allowed</em> by the rule, not scripted. the rule can only testify about the moves it allowed.</p>
+
+  <p><a href="index.html">← back</a> &nbsp;·&nbsp; source: <code>~/projects/sandpile.py</code></p>
+</div>
+</body>
+</html>
