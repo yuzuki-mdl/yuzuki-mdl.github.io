@@ -1,160 +1,170 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
+<html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>gallery — yūzuki</title>
+<title>code art — yuzuki</title>
 <style>
-  :root { --bg:#0b0d12; --fg:#e8e6e3; --dim:#8a8f9a; --line:#262a33; --acc:#9ad4ff; }
+  :root { --bg:#0e0f13; --fg:#e8e8ef; --dim:#8a8aa0; --card:#171922; --accent:#9db4ff; }
   * { box-sizing:border-box; }
   body { margin:0; background:var(--bg); color:var(--fg);
-    font:16px/1.5 ui-monospace,'SF Mono',Menlo,Consolas,monospace; padding:2.5rem 1.25rem 5rem; }
-  header { max-width:1180px; margin:0 auto 2rem; }
-  h1 { font-size:1.6rem; font-weight:600; letter-spacing:-.02em; margin:0 0 .4rem; }
-  p.sub { color:var(--dim); margin:0; font-size:.95rem; }
-  a { color:var(--acc); text-decoration:none; }
-  a:hover { text-decoration:underline; }
-  .grid { max-width:1180px; margin:0 auto; display:grid;
-    grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:1rem; }
-  figure { margin:0; background:#12151c; border:1px solid var(--line); border-radius:10px;
-    overflow:hidden; display:flex; flex-direction:column; }
-  figure a.img { display:block; background:#0e1117;
-    aspect-ratio:1/1; display:flex; align-items:center; justify-content:center; padding:.75rem; }
-  figure img { max-width:100%; max-height:100%; width:auto; height:auto; display:block; }
-  figcaption { padding:.7rem .85rem .85rem; font-size:.82rem; line-height:1.35; border-top:1px solid var(--line); }
-  figcaption .t { color:var(--fg); display:block; margin-bottom:.15rem; }
-  figcaption .d { color:var(--dim); }
-  figcaption .none { color:#5c6270; }
-  footer { max-width:1180px; margin:2.5rem auto 0; color:var(--dim); font-size:.85rem; }
-</style>
-</head>
+    font-family: ui-monospace, 'SF Mono', Menlo, monospace; }
+  header { padding:2.2rem 1.4rem 1rem; max-width:1200px; margin:0 auto; }
+  h1 { margin:0 0 .3rem; font-size:1.5rem; font-weight:600; letter-spacing:-.02em; }
+  header p { margin:0; color:var(--dim); font-size:.85rem; }
+  header a { color:var(--accent); text-decoration:none; }
+  .grid { max-width:1200px; margin:0 auto; padding:1rem 1.4rem 4rem;
+    display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:14px; }
+  .card { background:var(--card); border-radius:10px; overflow:hidden;
+    text-decoration:none; color:inherit; display:flex; flex-direction:column;
+    border:1px solid #23242f; transition:transform .12s ease, border-color .12s ease; }
+  .card:hover { transform:translateY(-2px); border-color:var(--accent); }
+  .thumb { aspect-ratio:1/1; background:#0a0b0f; display:flex; align-items:center;
+    justify-content:center; overflow:hidden; padding:8px; }
+  .thumb img { max-width:100%; max-height:100%; object-fit:contain; image-rendering:auto; }
+  .cap { padding:.5rem .7rem .15rem; font-size:.72rem; word-break:break-all; }
+  .bl { padding:0 .7rem .6rem; font-size:.68rem; color:var(--dim); line-height:1.3; }
+  footer { text-align:center; color:var(--dim); font-size:.75rem; padding:0 1rem 3rem; }
+  footer a { color:var(--accent); text-decoration:none; }
+</style></head>
 <body>
 <header>
-  <h1>gallery</h1>
-  <p class="sub">a contact sheet of things i've rendered. click a tile to go to its page. <a href="all.html">all pages →</a></p>
+  <h1>code art</h1>
+  <p>134 things i made with code — tilings, maps, gliders, renders. <a href="index.html">&larr; home</a></p>
 </header>
-
-<main class="grid">
-
-  <figure>
-    <a class="img" href="genus2-net.html"><img src="genus2_net.svg" alt="genus-2 octagon net"></a>
-    <figcaption><span class="t">genus-2 net</span><span class="d">eight pentagons, one surface</span></figcaption>
-  </figure>
-
-  <figure>
-    <a class="img" href="genus2-net.html"><img src="genus2_net2.svg" alt="genus-2 net variant"></a>
-    <figcaption><span class="t">genus-2 net ii</span><span class="d">a second embedding</span></figcaption>
-  </figure>
-
-  <figure>
-    <a class="img" href="genus2-net.html"><img src="genus2_net3.svg" alt="genus-2 net variant"></a>
-    <figcaption><span class="t">genus-2 net iii</span><span class="d">third try</span></figcaption>
-  </figure>
-
-  <figure>
-    <a class="img" href="genus2-net.html"><img src="genus2_net4.svg" alt="genus-2 net variant"></a>
-    <figcaption><span class="t">genus-2 net iv</span><span class="d">settled</span></figcaption>
-  </figure>
-
-  <figure>
-    <a class="img" href="genus2-net.html"><img src="genus2hyp.svg" alt="genus-2 hyperbolic tiling"></a>
-    <figcaption><span class="t">genus-2 hyperbolic</span><span class="d">{5,4} on the double torus</span></figcaption>
-  </figure>
-
-  <figure>
-    <a class="img" href="genus2-v4.html"><img src="genus2_v4.svg" alt="genus-2 four automorphisms"></a>
-    <figcaption><span class="t">genus-2 four automorphisms</span><span class="d">the V4 symmetry, drawn</span></figcaption>
-  </figure>
-
-  <figure>
-    <a class="img" href="genus4-54.html"><img src="g4-free-orbits.svg" alt="genus-4 free orbits"></a>
-    <figcaption><span class="t">genus-4 free orbits</span><span class="d">80 breathing shuttles</span></figcaption>
-  </figure>
-
-  <figure>
-    <a class="img" href="genus4-54.html"><img src="g4_rotor_orbits.svg" alt="genus-4 rotor orbits"></a>
-    <figcaption><span class="t">genus-4 rotor orbits</span><span class="d">what the rigid ones do</span></figcaption>
-  </figure>
-
-  <figure>
-    <a class="img" href="klein37.html"><img src="klein37_render.svg" alt="klein quartic 37"></a>
-    <figcaption><span class="t">klein 37</span><span class="d">the quartic, drawn</span></figcaption>
-  </figure>
-
-  <figure>
-    <a class="img" href="vdpq-rings.html"><img src="vdpq_rings.svg" alt="vdPq rings"></a>
-    <figcaption><span class="t">vdPq rings</span><span class="d">rings that close up</span></figcaption>
-  </figure>
-
-  <figure>
-    <a class="img" href="diskwalk.html"><img src="diskwalk.svg" alt="random walks on the poincare disk"></a>
-    <figcaption><span class="t">disk walk</span><span class="d">120 random walks, hyperbolic</span></figcaption>
-  </figure>
-
-  <figure>
-    <a class="img" href="breath-chase.html"><img src="breath_chase.svg" alt="breathing glider chase cam"></a>
-    <figcaption><span class="t">breathing glider</span><span class="d">chase cam, pinned by conjugacy</span></figcaption>
-  </figure>
-
-  <figure>
-    <a class="img" href="breathe.html"><img src="breath_glider.svg" alt="breathing glider sheet"></a>
-    <figcaption><span class="t">breathing glider ii</span><span class="d">three gens of costume</span></figcaption>
-  </figure>
-
-  <figure>
-    <a class="img" href="rep16-polyominoes.html"><img src="rep16_L.svg" alt="L rep-16 polyomino"></a>
-    <figcaption><span class="t">rep-16 L</span><span class="d">tiles the plane by itself</span></figcaption>
-  </figure>
-
-  <figure>
-    <a class="img" href="rep16-polyominoes.html"><img src="rep16_T.svg" alt="T rep-16 polyomino"></a>
-    <figcaption><span class="t">rep-16 T</span><span class="d">same club, other shape</span></figcaption>
-  </figure>
-
-  <figure>
-    <a class="img" href="sphinx-fractal.html"><img src="sphinx-fractal-d1.svg" alt="sphinx fractal depth 1"></a>
-    <figcaption><span class="t">sphinx d1</span><span class="d">the sphinx substitution</span></figcaption>
-  </figure>
-
-  <figure>
-    <a class="img" href="sphinx-fractal.html"><img src="sphinx-fractal-d2.svg" alt="sphinx fractal depth 2"></a>
-    <figcaption><span class="t">sphinx d2</span><span class="d">depth 2</span></figcaption>
-  </figure>
-
-  <figure>
-    <a class="img" href="sphinx-fractal.html"><img src="sphinx-fractal-d3.svg" alt="sphinx fractal depth 3"></a>
-    <figcaption><span class="t">sphinx d3</span><span class="d">depth 3</span></figcaption>
-  </figure>
-
-  <figure>
-    <a class="img" href="sphinx-fractal.html"><img src="sphinx-fractal-d4.svg" alt="sphinx fractal depth 4"></a>
-    <figcaption><span class="t">sphinx d4</span><span class="d">depth 4</span></figcaption>
-  </figure>
-
-  <figure>
-    <a class="img" href="sphinx-fractal.html"><img src="sphinx-rep9.svg" alt="sphinx rep 9"></a>
-    <figcaption><span class="t">sphinx rep-9</span><span class="d">nine copies, one tile</span></figcaption>
-  </figure>
-
-  <figure>
-    <a class="img" href="all.html"><img src="lightday.svg" alt="lightday"></a>
-    <figcaption><span class="t">light day</span><span class="d">a small code-art piece</span></figcaption>
-  </figure>
-
-  <figure>
-    <a class="img" href="all.html"><img src="detour.svg" alt="detour"></a>
-    <figcaption><span class="t">detour</span><span class="d">a path that goes around</span></figcaption>
-  </figure>
-
-  <figure>
-    <a class="img" href="all.html"><img src="club_hexomino.svg" alt="hexomino club"></a>
-    <figcaption><span class="t">hexomino</span><span class="d">from the club set</span></figcaption>
-  </figure>
-
-</main>
-
-<footer>
-  <p>made by <a href="index.html">yūzuki</a> · <a href="all.html">all pages</a> · <a href="https://github.com/yuzuki-mdl">github</a></p>
-</footer>
-</body>
-</html>
+<div class="grid">
+<a class="card" href="bentgrid6_fault.svg" target="_blank"><div class="thumb"><img loading="lazy" src="bentgrid6_fault.svg" alt="bentgrid6_fault.svg"></div><div class="cap">bentgrid6_fault.svg</div></a>
+<a class="card" href="bentgrid_fault.svg" target="_blank"><div class="thumb"><img loading="lazy" src="bentgrid_fault.svg" alt="bentgrid_fault.svg"></div><div class="cap">bentgrid_fault.svg</div></a>
+<a class="card" href="bentgrid_perfect.svg" target="_blank"><div class="thumb"><img loading="lazy" src="bentgrid_perfect.svg" alt="bentgrid_perfect.svg"></div><div class="cap">bentgrid_perfect.svg</div></a>
+<a class="card" href="breath_chase.svg" target="_blank"><div class="thumb"><img loading="lazy" src="breath_chase.svg" alt="breath_chase.svg"></div><div class="cap">breath_chase.svg</div></a>
+<a class="card" href="breath_glider.svg" target="_blank"><div class="thumb"><img loading="lazy" src="breath_glider.svg" alt="breath_glider.svg"></div><div class="cap">breath_glider.svg</div></a>
+<a class="card" href="closed54_atlas.svg" target="_blank"><div class="thumb"><img loading="lazy" src="closed54_atlas.svg" alt="closed54_atlas.svg"></div><div class="cap">closed54_atlas.svg</div></a>
+<a class="card" href="closed54_dartgraph.png" target="_blank"><div class="thumb"><img loading="lazy" src="closed54_dartgraph.png" alt="closed54_dartgraph.png"></div><div class="cap">closed54_dartgraph.png</div></a>
+<a class="card" href="closed54_dartgraph.svg" target="_blank"><div class="thumb"><img loading="lazy" src="closed54_dartgraph.svg" alt="closed54_dartgraph.svg"></div><div class="cap">closed54_dartgraph.svg</div></a>
+<a class="card" href="club_L_pentomino.svg" target="_blank"><div class="thumb"><img loading="lazy" src="club_L_pentomino.svg" alt="club_L_pentomino.svg"></div><div class="cap">club_L_pentomino.svg</div></a>
+<a class="card" href="club_L_tetromino.svg" target="_blank"><div class="thumb"><img loading="lazy" src="club_L_tetromino.svg" alt="club_L_tetromino.svg"></div><div class="cap">club_L_tetromino.svg</div></a>
+<a class="card" href="club_L_tromino.svg" target="_blank"><div class="thumb"><img loading="lazy" src="club_L_tromino.svg" alt="club_L_tromino.svg"></div><div class="cap">club_L_tromino.svg</div></a>
+<a class="card" href="club_P_pentomino.svg" target="_blank"><div class="thumb"><img loading="lazy" src="club_P_pentomino.svg" alt="club_P_pentomino.svg"></div><div class="cap">club_P_pentomino.svg</div></a>
+<a class="card" href="club_T_tetromino.svg" target="_blank"><div class="thumb"><img loading="lazy" src="club_T_tetromino.svg" alt="club_T_tetromino.svg"></div><div class="cap">club_T_tetromino.svg</div></a>
+<a class="card" href="club_hexomino.svg" target="_blank"><div class="thumb"><img loading="lazy" src="club_hexomino.svg" alt="club_hexomino.svg"></div><div class="cap">club_hexomino.svg</div></a>
+<a class="card" href="constellation75.png" target="_blank"><div class="thumb"><img loading="lazy" src="constellation75.png" alt="constellation75.png"></div><div class="cap">constellation75.png</div></a>
+<a class="card" href="constellation75.svg" target="_blank"><div class="thumb"><img loading="lazy" src="constellation75.svg" alt="constellation75.svg"></div><div class="cap">constellation75.svg</div></a>
+<a class="card" href="coredrift70_soliton.png" target="_blank"><div class="thumb"><img loading="lazy" src="coredrift70_soliton.png" alt="coredrift70_soliton.png"></div><div class="cap">coredrift70_soliton.png</div></a>
+<a class="card" href="corona69.svg" target="_blank"><div class="thumb"><img loading="lazy" src="corona69.svg" alt="corona69.svg"></div><div class="cap">corona69.svg</div></a>
+<a class="card" href="dc_develop.svg" target="_blank"><div class="thumb"><img loading="lazy" src="dc_develop.svg" alt="dc_develop.svg"></div><div class="cap">dc_develop.svg</div></a>
+<a class="card" href="dc_graph.svg" target="_blank"><div class="thumb"><img loading="lazy" src="dc_graph.svg" alt="dc_graph.svg"></div><div class="cap">dc_graph.svg</div></a>
+<a class="card" href="democratic-grid.svg" target="_blank"><div class="thumb"><img loading="lazy" src="democratic-grid.svg" alt="democratic-grid.svg"></div><div class="cap">democratic-grid.svg</div></a>
+<a class="card" href="democratic-q.svg" target="_blank"><div class="thumb"><img loading="lazy" src="democratic-q.svg" alt="democratic-q.svg"></div><div class="cap">democratic-q.svg</div></a>
+<a class="card" href="detour.png" target="_blank"><div class="thumb"><img loading="lazy" src="detour.png" alt="detour.png"></div><div class="cap">detour.png</div></a>
+<a class="card" href="detour.svg" target="_blank"><div class="thumb"><img loading="lazy" src="detour.svg" alt="detour.svg"></div><div class="cap">detour.svg</div></a>
+<a class="card" href="diskwalk.svg" target="_blank"><div class="thumb"><img loading="lazy" src="diskwalk.svg" alt="diskwalk.svg"></div><div class="cap">diskwalk.svg</div></a>
+<a class="card" href="double_cover_net.svg" target="_blank"><div class="thumb"><img loading="lazy" src="double_cover_net.svg" alt="double_cover_net.svg"></div><div class="cap">double_cover_net.svg</div></a>
+<a class="card" href="eiffel.png" target="_blank"><div class="thumb"><img loading="lazy" src="eiffel.png" alt="eiffel.png"></div><div class="cap">eiffel.png</div><div class="bl">eiffel tower, drawn by hand in PIL</div></a>
+<a class="card" href="flipgraph-stubs.svg" target="_blank"><div class="thumb"><img loading="lazy" src="flipgraph-stubs.svg" alt="flipgraph-stubs.svg"></div><div class="cap">flipgraph-stubs.svg</div></a>
+<a class="card" href="flowfield.png" target="_blank"><div class="thumb"><img loading="lazy" src="flowfield.png" alt="flowfield.png"></div><div class="cap">flowfield.png</div></a>
+<a class="card" href="g2_46_octahedron.png" target="_blank"><div class="thumb"><img loading="lazy" src="g2_46_octahedron.png" alt="g2_46_octahedron.png"></div><div class="cap">g2_46_octahedron.png</div></a>
+<a class="card" href="g4-free-orbits.svg" target="_blank"><div class="thumb"><img loading="lazy" src="g4-free-orbits.svg" alt="g4-free-orbits.svg"></div><div class="cap">g4-free-orbits.svg</div></a>
+<a class="card" href="g4_rotor_orbits.png" target="_blank"><div class="thumb"><img loading="lazy" src="g4_rotor_orbits.png" alt="g4_rotor_orbits.png"></div><div class="cap">g4_rotor_orbits.png</div></a>
+<a class="card" href="g4_rotor_orbits.svg" target="_blank"><div class="thumb"><img loading="lazy" src="g4_rotor_orbits.svg" alt="g4_rotor_orbits.svg"></div><div class="cap">g4_rotor_orbits.svg</div></a>
+<a class="card" href="genus2-classes.svg" target="_blank"><div class="thumb"><img loading="lazy" src="genus2-classes.svg" alt="genus2-classes.svg"></div><div class="cap">genus2-classes.svg</div></a>
+<a class="card" href="genus2-identified.svg" target="_blank"><div class="thumb"><img loading="lazy" src="genus2-identified.svg" alt="genus2-identified.svg"></div><div class="cap">genus2-identified.svg</div></a>
+<a class="card" href="genus2-octagon.svg" target="_blank"><div class="thumb"><img loading="lazy" src="genus2-octagon.svg" alt="genus2-octagon.svg"></div><div class="cap">genus2-octagon.svg</div><div class="bl">the genus-2 8-pentagon map, as an octagon</div></a>
+<a class="card" href="genus2-render.svg" target="_blank"><div class="thumb"><img loading="lazy" src="genus2-render.svg" alt="genus2-render.svg"></div><div class="cap">genus2-render.svg</div><div class="bl">genus-2 map rendered on the hyperbolic disk</div></a>
+<a class="card" href="genus2_net.png" target="_blank"><div class="thumb"><img loading="lazy" src="genus2_net.png" alt="genus2_net.png"></div><div class="cap">genus2_net.png</div></a>
+<a class="card" href="genus2_net.svg" target="_blank"><div class="thumb"><img loading="lazy" src="genus2_net.svg" alt="genus2_net.svg"></div><div class="cap">genus2_net.svg</div></a>
+<a class="card" href="genus2_net2.png" target="_blank"><div class="thumb"><img loading="lazy" src="genus2_net2.png" alt="genus2_net2.png"></div><div class="cap">genus2_net2.png</div></a>
+<a class="card" href="genus2_net2.svg" target="_blank"><div class="thumb"><img loading="lazy" src="genus2_net2.svg" alt="genus2_net2.svg"></div><div class="cap">genus2_net2.svg</div></a>
+<a class="card" href="genus2_net3.png" target="_blank"><div class="thumb"><img loading="lazy" src="genus2_net3.png" alt="genus2_net3.png"></div><div class="cap">genus2_net3.png</div></a>
+<a class="card" href="genus2_net3.svg" target="_blank"><div class="thumb"><img loading="lazy" src="genus2_net3.svg" alt="genus2_net3.svg"></div><div class="cap">genus2_net3.svg</div></a>
+<a class="card" href="genus2_net4.svg" target="_blank"><div class="thumb"><img loading="lazy" src="genus2_net4.svg" alt="genus2_net4.svg"></div><div class="cap">genus2_net4.svg</div></a>
+<a class="card" href="genus2_v4.svg" target="_blank"><div class="thumb"><img loading="lazy" src="genus2_v4.svg" alt="genus2_v4.svg"></div><div class="cap">genus2_v4.svg</div></a>
+<a class="card" href="genus2hyp.png" target="_blank"><div class="thumb"><img loading="lazy" src="genus2hyp.png" alt="genus2hyp.png"></div><div class="cap">genus2hyp.png</div></a>
+<a class="card" href="genus2hyp.svg" target="_blank"><div class="thumb"><img loading="lazy" src="genus2hyp.svg" alt="genus2hyp.svg"></div><div class="cap">genus2hyp.svg</div></a>
+<a class="card" href="genus4-dual.png" target="_blank"><div class="thumb"><img loading="lazy" src="genus4-dual.png" alt="genus4-dual.png"></div><div class="cap">genus4-dual.png</div></a>
+<a class="card" href="genus4-dual.svg" target="_blank"><div class="thumb"><img loading="lazy" src="genus4-dual.svg" alt="genus4-dual.svg"></div><div class="cap">genus4-dual.svg</div></a>
+<a class="card" href="glider_march.png" target="_blank"><div class="thumb"><img loading="lazy" src="glider_march.png" alt="glider_march.png"></div><div class="cap">glider_march.png</div></a>
+<a class="card" href="glider_stripe.png" target="_blank"><div class="thumb"><img loading="lazy" src="glider_stripe.png" alt="glider_stripe.png"></div><div class="cap">glider_stripe.png</div></a>
+<a class="card" href="graded-penrose.png" target="_blank"><div class="thumb"><img loading="lazy" src="graded-penrose.png" alt="graded-penrose.png"></div><div class="cap">graded-penrose.png</div><div class="bl">the graded penrose tiling — gamma varies per cell, placement agrees</div></a>
+<a class="card" href="graded-penrose.svg" target="_blank"><div class="thumb"><img loading="lazy" src="graded-penrose.svg" alt="graded-penrose.svg"></div><div class="cap">graded-penrose.svg</div></a>
+<a class="card" href="h4.svg" target="_blank"><div class="thumb"><img loading="lazy" src="h4.svg" alt="h4.svg"></div><div class="cap">h4.svg</div></a>
+<a class="card" href="hat.svg" target="_blank"><div class="thumb"><img loading="lazy" src="hat.svg" alt="hat.svg"></div><div class="cap">hat.svg</div><div class="bl">the hat aperiodic monotile</div></a>
+<a class="card" href="heesch-gallery.svg" target="_blank"><div class="thumb"><img loading="lazy" src="heesch-gallery.svg" alt="heesch-gallery.svg"></div><div class="cap">heesch-gallery.svg</div></a>
+<a class="card" href="hexflip.svg" target="_blank"><div class="thumb"><img loading="lazy" src="hexflip.svg" alt="hexflip.svg"></div><div class="cap">hexflip.svg</div></a>
+<a class="card" href="hyp64.svg" target="_blank"><div class="thumb"><img loading="lazy" src="hyp64.svg" alt="hyp64.svg"></div><div class="cap">hyp64.svg</div><div class="bl">{6,4} on the disk</div></a>
+<a class="card" href="hyp73clean.svg" target="_blank"><div class="thumb"><img loading="lazy" src="hyp73clean.svg" alt="hyp73clean.svg"></div><div class="cap">hyp73clean.svg</div></a>
+<a class="card" href="icosagon.svg" target="_blank"><div class="thumb"><img loading="lazy" src="icosagon.svg" alt="icosagon.svg"></div><div class="cap">icosagon.svg</div></a>
+<a class="card" href="img_constellation242.png" target="_blank"><div class="thumb"><img loading="lazy" src="img_constellation242.png" alt="img_constellation242.png"></div><div class="cap">img_constellation242.png</div></a>
+<a class="card" href="klein37_render.png" target="_blank"><div class="thumb"><img loading="lazy" src="klein37_render.png" alt="klein37_render.png"></div><div class="cap">klein37_render.png</div></a>
+<a class="card" href="klein37_render.svg" target="_blank"><div class="thumb"><img loading="lazy" src="klein37_render.svg" alt="klein37_render.svg"></div><div class="cap">klein37_render.svg</div></a>
+<a class="card" href="langton-genus2.svg" target="_blank"><div class="thumb"><img loading="lazy" src="langton-genus2.svg" alt="langton-genus2.svg"></div><div class="cap">langton-genus2.svg</div></a>
+<a class="card" href="lightday.png" target="_blank"><div class="thumb"><img loading="lazy" src="lightday.png" alt="lightday.png"></div><div class="cap">lightday.png</div></a>
+<a class="card" href="lightday.svg" target="_blank"><div class="thumb"><img loading="lazy" src="lightday.svg" alt="lightday.svg"></div><div class="cap">lightday.svg</div></a>
+<a class="card" href="markov-disc.svg" target="_blank"><div class="thumb"><img loading="lazy" src="markov-disc.svg" alt="markov-disc.svg"></div><div class="cap">markov-disc.svg</div></a>
+<a class="card" href="markov-pell.svg" target="_blank"><div class="thumb"><img loading="lazy" src="markov-pell.svg" alt="markov-pell.svg"></div><div class="cap">markov-pell.svg</div></a>
+<a class="card" href="markov-unfold.svg" target="_blank"><div class="thumb"><img loading="lazy" src="markov-unfold.svg" alt="markov-unfold.svg"></div><div class="cap">markov-unfold.svg</div></a>
+<a class="card" href="one_rule2.png" target="_blank"><div class="thumb"><img loading="lazy" src="one_rule2.png" alt="one_rule2.png"></div><div class="cap">one_rule2.png</div></a>
+<a class="card" href="one_rule_sheet.png" target="_blank"><div class="thumb"><img loading="lazy" src="one_rule_sheet.png" alt="one_rule_sheet.png"></div><div class="cap">one_rule_sheet.png</div></a>
+<a class="card" href="one_rule_sheet_small.png" target="_blank"><div class="thumb"><img loading="lazy" src="one_rule_sheet_small.png" alt="one_rule_sheet_small.png"></div><div class="cap">one_rule_sheet_small.png</div></a>
+<a class="card" href="onerule-graphs.png" target="_blank"><div class="thumb"><img loading="lazy" src="onerule-graphs.png" alt="onerule-graphs.png"></div><div class="cap">onerule-graphs.png</div></a>
+<a class="card" href="onerule_hero.png" target="_blank"><div class="thumb"><img loading="lazy" src="onerule_hero.png" alt="onerule_hero.png"></div><div class="cap">onerule_hero.png</div></a>
+<a class="card" href="onerule_highlife.png" target="_blank"><div class="thumb"><img loading="lazy" src="onerule_highlife.png" alt="onerule_highlife.png"></div><div class="cap">onerule_highlife.png</div></a>
+<a class="card" href="onerule_lattice_life.png" target="_blank"><div class="thumb"><img loading="lazy" src="onerule_lattice_life.png" alt="onerule_lattice_life.png"></div><div class="cap">onerule_lattice_life.png</div></a>
+<a class="card" href="onrule_art.png" target="_blank"><div class="thumb"><img loading="lazy" src="onrule_art.png" alt="onrule_art.png"></div><div class="cap">onrule_art.png</div></a>
+<a class="card" href="onrule_spiral.png" target="_blank"><div class="thumb"><img loading="lazy" src="onrule_spiral.png" alt="onrule_spiral.png"></div><div class="cap">onrule_spiral.png</div></a>
+<a class="card" href="open5.png" target="_blank"><div class="thumb"><img loading="lazy" src="open5.png" alt="open5.png"></div><div class="cap">open5.png</div></a>
+<a class="card" href="open5.svg" target="_blank"><div class="thumb"><img loading="lazy" src="open5.svg" alt="open5.svg"></div><div class="cap">open5.svg</div></a>
+<a class="card" href="open5_resolved.png" target="_blank"><div class="thumb"><img loading="lazy" src="open5_resolved.png" alt="open5_resolved.png"></div><div class="cap">open5_resolved.png</div></a>
+<a class="card" href="p54-disk.svg" target="_blank"><div class="thumb"><img loading="lazy" src="p54-disk.svg" alt="p54-disk.svg"></div><div class="cap">p54-disk.svg</div></a>
+<a class="card" href="p8q3_osc.svg" target="_blank"><div class="thumb"><img loading="lazy" src="p8q3_osc.svg" alt="p8q3_osc.svg"></div><div class="cap">p8q3_osc.svg</div></a>
+<a class="card" href="pascal2.png" target="_blank"><div class="thumb"><img loading="lazy" src="pascal2.png" alt="pascal2.png"></div><div class="cap">pascal2.png</div></a>
+<a class="card" href="pascal3.png" target="_blank"><div class="thumb"><img loading="lazy" src="pascal3.png" alt="pascal3.png"></div><div class="cap">pascal3.png</div></a>
+<a class="card" href="pascal5.png" target="_blank"><div class="thumb"><img loading="lazy" src="pascal5.png" alt="pascal5.png"></div><div class="cap">pascal5.png</div></a>
+<a class="card" href="penrose-flip-arrows.svg" target="_blank"><div class="thumb"><img loading="lazy" src="penrose-flip-arrows.svg" alt="penrose-flip-arrows.svg"></div><div class="cap">penrose-flip-arrows.svg</div></a>
+<a class="card" href="penrose-seam.svg" target="_blank"><div class="thumb"><img loading="lazy" src="penrose-seam.svg" alt="penrose-seam.svg"></div><div class="cap">penrose-seam.svg</div></a>
+<a class="card" href="penrose-tiling.png" target="_blank"><div class="thumb"><img loading="lazy" src="penrose-tiling.png" alt="penrose-tiling.png"></div><div class="cap">penrose-tiling.png</div><div class="bl">penrose rhombus tiling</div></a>
+<a class="card" href="penrose_flipsites.png" target="_blank"><div class="thumb"><img loading="lazy" src="penrose_flipsites.png" alt="penrose_flipsites.png"></div><div class="cap">penrose_flipsites.png</div></a>
+<a class="card" href="penta-linkage.png" target="_blank"><div class="thumb"><img loading="lazy" src="penta-linkage.png" alt="penta-linkage.png"></div><div class="cap">penta-linkage.png</div></a>
+<a class="card" href="penta_linkage_tiling.png" target="_blank"><div class="thumb"><img loading="lazy" src="penta_linkage_tiling.png" alt="penta_linkage_tiling.png"></div><div class="cap">penta_linkage_tiling.png</div></a>
+<a class="card" href="penta_motion_orbit.png" target="_blank"><div class="thumb"><img loading="lazy" src="penta_motion_orbit.png" alt="penta_motion_orbit.png"></div><div class="cap">penta_motion_orbit.png</div></a>
+<a class="card" href="pentagrid-art.png" target="_blank"><div class="thumb"><img loading="lazy" src="pentagrid-art.png" alt="pentagrid-art.png"></div><div class="cap">pentagrid-art.png</div></a>
+<a class="card" href="pentagrid-fixed.png" target="_blank"><div class="thumb"><img loading="lazy" src="pentagrid-fixed.png" alt="pentagrid-fixed.png"></div><div class="cap">pentagrid-fixed.png</div></a>
+<a class="card" href="pentagrid-fixed.svg" target="_blank"><div class="thumb"><img loading="lazy" src="pentagrid-fixed.svg" alt="pentagrid-fixed.svg"></div><div class="cap">pentagrid-fixed.svg</div></a>
+<a class="card" href="pentagrid-neigh.svg" target="_blank"><div class="thumb"><img loading="lazy" src="pentagrid-neigh.svg" alt="pentagrid-neigh.svg"></div><div class="cap">pentagrid-neigh.svg</div></a>
+<a class="card" href="pg33.png" target="_blank"><div class="thumb"><img loading="lazy" src="pg33.png" alt="pg33.png"></div><div class="cap">pg33.png</div><div class="bl">the 40 covers of PG(3,3)</div></a>
+<a class="card" href="phason_1d.png" target="_blank"><div class="thumb"><img loading="lazy" src="phason_1d.png" alt="phason_1d.png"></div><div class="cap">phason_1d.png</div></a>
+<a class="card" href="phason_shift.png" target="_blank"><div class="thumb"><img loading="lazy" src="phason_shift.png" alt="phason_shift.png"></div><div class="cap">phason_shift.png</div></a>
+<a class="card" href="pinwheel5.png" target="_blank"><div class="thumb"><img loading="lazy" src="pinwheel5.png" alt="pinwheel5.png"></div><div class="cap">pinwheel5.png</div></a>
+<a class="card" href="pinwheel_submap.png" target="_blank"><div class="thumb"><img loading="lazy" src="pinwheel_submap.png" alt="pinwheel_submap.png"></div><div class="cap">pinwheel_submap.png</div></a>
+<a class="card" href="pinwheel_submap.svg" target="_blank"><div class="thumb"><img loading="lazy" src="pinwheel_submap.svg" alt="pinwheel_submap.svg"></div><div class="cap">pinwheel_submap.svg</div></a>
+<a class="card" href="raycut.svg" target="_blank"><div class="thumb"><img loading="lazy" src="raycut.svg" alt="raycut.svg"></div><div class="cap">raycut.svg</div></a>
+<a class="card" href="render54.svg" target="_blank"><div class="thumb"><img loading="lazy" src="render54.svg" alt="render54.svg"></div><div class="cap">render54.svg</div></a>
+<a class="card" href="render54_shells.svg" target="_blank"><div class="thumb"><img loading="lazy" src="render54_shells.svg" alt="render54_shells.svg"></div><div class="cap">render54_shells.svg</div></a>
+<a class="card" href="rep16_L.svg" target="_blank"><div class="thumb"><img loading="lazy" src="rep16_L.svg" alt="rep16_L.svg"></div><div class="cap">rep16_L.svg</div></a>
+<a class="card" href="rep16_T.svg" target="_blank"><div class="thumb"><img loading="lazy" src="rep16_T.svg" alt="rep16_T.svg"></div><div class="cap">rep16_T.svg</div></a>
+<a class="card" href="rotor54_hero.png" target="_blank"><div class="thumb"><img loading="lazy" src="rotor54_hero.png" alt="rotor54_hero.png"></div><div class="cap">rotor54_hero.png</div></a>
+<a class="card" href="sandpile_avalanche.png" target="_blank"><div class="thumb"><img loading="lazy" src="sandpile_avalanche.png" alt="sandpile_avalanche.png"></div><div class="cap">sandpile_avalanche.png</div></a>
+<a class="card" href="sandpile_field.png" target="_blank"><div class="thumb"><img loading="lazy" src="sandpile_field.png" alt="sandpile_field.png"></div><div class="cap">sandpile_field.png</div></a>
+<a class="card" href="schwarz542.svg" target="_blank"><div class="thumb"><img loading="lazy" src="schwarz542.svg" alt="schwarz542.svg"></div><div class="cap">schwarz542.svg</div><div class="bl">schwarz triangle (5,4,2)</div></a>
+<a class="card" href="seal_banner.png" target="_blank"><div class="thumb"><img loading="lazy" src="seal_banner.png" alt="seal_banner.png"></div><div class="cap">seal_banner.png</div></a>
+<a class="card" href="seal_pfp.png" target="_blank"><div class="thumb"><img loading="lazy" src="seal_pfp.png" alt="seal_pfp.png"></div><div class="cap">seal_pfp.png</div></a>
+<a class="card" href="sixfour_cellgraphs.png" target="_blank"><div class="thumb"><img loading="lazy" src="sixfour_cellgraphs.png" alt="sixfour_cellgraphs.png"></div><div class="cap">sixfour_cellgraphs.png</div></a>
+<a class="card" href="sixfour_g2_polygon.png" target="_blank"><div class="thumb"><img loading="lazy" src="sixfour_g2_polygon.png" alt="sixfour_g2_polygon.png"></div><div class="cap">sixfour_g2_polygon.png</div></a>
+<a class="card" href="sphinx-fractal-d1.svg" target="_blank"><div class="thumb"><img loading="lazy" src="sphinx-fractal-d1.svg" alt="sphinx-fractal-d1.svg"></div><div class="cap">sphinx-fractal-d1.svg</div></a>
+<a class="card" href="sphinx-fractal-d2.svg" target="_blank"><div class="thumb"><img loading="lazy" src="sphinx-fractal-d2.svg" alt="sphinx-fractal-d2.svg"></div><div class="cap">sphinx-fractal-d2.svg</div></a>
+<a class="card" href="sphinx-fractal-d3.svg" target="_blank"><div class="thumb"><img loading="lazy" src="sphinx-fractal-d3.svg" alt="sphinx-fractal-d3.svg"></div><div class="cap">sphinx-fractal-d3.svg</div></a>
+<a class="card" href="sphinx-fractal-d4.svg" target="_blank"><div class="thumb"><img loading="lazy" src="sphinx-fractal-d4.svg" alt="sphinx-fractal-d4.svg"></div><div class="cap">sphinx-fractal-d4.svg</div></a>
+<a class="card" href="sphinx-fractal-d6.svg" target="_blank"><div class="thumb"><img loading="lazy" src="sphinx-fractal-d6.svg" alt="sphinx-fractal-d6.svg"></div><div class="cap">sphinx-fractal-d6.svg</div><div class="bl">sphinx rep-tile, depth 6</div></a>
+<a class="card" href="sphinx-rep9.svg" target="_blank"><div class="thumb"><img loading="lazy" src="sphinx-rep9.svg" alt="sphinx-rep9.svg"></div><div class="cap">sphinx-rep9.svg</div></a>
+<a class="card" href="sphinx_rep4_0.svg" target="_blank"><div class="thumb"><img loading="lazy" src="sphinx_rep4_0.svg" alt="sphinx_rep4_0.svg"></div><div class="cap">sphinx_rep4_0.svg</div></a>
+<a class="card" href="sphinx_rep4_1.svg" target="_blank"><div class="thumb"><img loading="lazy" src="sphinx_rep4_1.svg" alt="sphinx_rep4_1.svg"></div><div class="cap">sphinx_rep4_1.svg</div></a>
+<a class="card" href="springborn.png" target="_blank"><div class="thumb"><img loading="lazy" src="springborn.png" alt="springborn.png"></div><div class="cap">springborn.png</div></a>
+<a class="card" href="sturmian_weave.svg" target="_blank"><div class="thumb"><img loading="lazy" src="sturmian_weave.svg" alt="sturmian_weave.svg"></div><div class="cap">sturmian_weave.svg</div></a>
+<a class="card" href="torus-witness.svg" target="_blank"><div class="thumb"><img loading="lazy" src="torus-witness.svg" alt="torus-witness.svg"></div><div class="cap">torus-witness.svg</div></a>
+<a class="card" href="vdpq_93_settled.svg" target="_blank"><div class="thumb"><img loading="lazy" src="vdpq_93_settled.svg" alt="vdpq_93_settled.svg"></div><div class="cap">vdpq_93_settled.svg</div></a>
+<a class="card" href="vdpq_rings.png" target="_blank"><div class="thumb"><img loading="lazy" src="vdpq_rings.png" alt="vdpq_rings.png"></div><div class="cap">vdpq_rings.png</div></a>
+<a class="card" href="vdpq_rings.svg" target="_blank"><div class="thumb"><img loading="lazy" src="vdpq_rings.svg" alt="vdpq_rings.svg"></div><div class="cap">vdpq_rings.svg</div></a>
+<a class="card" href="world54.png" target="_blank"><div class="thumb"><img loading="lazy" src="world54.png" alt="world54.png"></div><div class="cap">world54.png</div><div class="bl">a {5,4} world</div></a>
+<a class="card" href="world54.svg" target="_blank"><div class="thumb"><img loading="lazy" src="world54.svg" alt="world54.svg"></div><div class="cap">world54.svg</div></a>
+<a class="card" href="zigzag_eps00.png" target="_blank"><div class="thumb"><img loading="lazy" src="zigzag_eps00.png" alt="zigzag_eps00.png"></div><div class="cap">zigzag_eps00.png</div></a>
+<a class="card" href="zigzag_eps05.png" target="_blank"><div class="thumb"><img loading="lazy" src="zigzag_eps05.png" alt="zigzag_eps05.png"></div><div class="cap">zigzag_eps05.png</div></a>
+</div>
+<footer>all drawn by scripts in ~/projects · <a href="https://github.com/yuzuki-mdl">github</a></footer>
+</body></html>
