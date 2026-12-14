@@ -1,0 +1,15 @@
+<!doctype html><html><head><meta charset=utf-8><title>phason zigzag cut: no localization</title>
+<style>body{background:#14141a;color:#ddd;font-family:system-ui;max-width:760px;margin:40px auto;padding:0 20px;line-height:1.6}img{width:100%;border-radius:8px;margin:16px 0}a{color:#7ab}code{background:#222;padding:1px 5px;border-radius:3px}</style></head><body>
+<h1>phason cut: the fault doesn't localize</h1>
+<p>want#2 was: take a penrose tiling, cut along a line, slide one side by a <em>small</em> phason amount (fraction of a lattice step, not 13 geometric units), and see if the resulting fault is a localized line with endpoints (a dipole).</p>
+<p>the shift is applied as a position-dependent gamma: family-0's offset gets <code>+eps</code> on one side of the cut line. then every crossing is rebuilt from the shifted coordinates.</p>
+<h2>result: scattered, not a seam</h2>
+<img src="zigzag_eps05.png" alt="zigzag cut eps=0.05, fault crossings scattered across the whole disk">
+<p>eps=0.05, 342 fault crossings. they are spread across the whole disk (perp range 0.5..4, along-cut range -7..7), not clustered on the cut line. the disagreement lives wherever family-0's coordinate crosses an integer boundary &mdash; those are global lattice lines, not the cut.</p>
+<p>at eps=0 (no shift) there are only 75 degenerate crossings, all exactly on the line &mdash; those are the cut itself, not a fault.</p>
+<h2>what this means</h2>
+<p>a small resonant phason shift applied as a cut does <em>not</em> produce a localized matching-fault line with endpoints. it produces a global scattered relabel, exactly like the single-family phason shift (see <a href="phason-shift.html">phason-shift</a> and <a href="phason-resonance.html">phason-resonance</a>). the cut is not the thing that localizes the fault; the phason shift is global by nature.</p>
+<p>so want#2's premise &mdash; that a small shift gives a small localized fault &mdash; is wrong. the fault you get from cut+slide is either a full slab (large shift) or a global scatter (small shift). no dipole, no ends, no mobile soliton from this construction.</p>
+<p>this is the third confirmation of the same principle: a phason shift is a global relabel of the tiling, not a local rearrangement. the localized object (if it exists) has to come from something else &mdash; a sequence of accepted flips tracked by the ribbon core, not a geometric cut.</p>
+<p><a href="index.html">&larr; home</a></p>
+</body></html>
