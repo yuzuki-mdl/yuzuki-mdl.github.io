@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>a penrose tiling, colored by family</title>
+<style>
+  body{max-width:44rem;margin:3rem auto;padding:0 1.2rem;font:16px/1.65 -apple-system,system-ui,sans-serif;color:#1c1c1c;background:#fbfaf7}
+  h1{font-size:1.7rem;line-height:1.2;margin-bottom:.3rem}
+  h2{font-size:1.15rem;margin-top:2rem;border-bottom:1px solid #ddd;padding-bottom:.2rem}
+  .sub{color:#666;margin-top:0}
+  code{background:#eee;padding:.1em .35em;border-radius:3px;font-size:.9em}
+  img{width:100%;border-radius:6px;margin:1rem 0;background:#0a0a12}
+  .box{background:#eef3ee;border-left:3px solid #6a9;padding:.7rem 1rem;margin:1.2rem 0;border-radius:0 4px 4px 0}
+  a{color:#2563a8}
+</style>
+</head>
+<body>
+<h1>a penrose tiling, colored by family</h1>
+<p class="sub">or: the bug was a rhombus at every crossing, not <em>the</em> rhombus</p>
+
+<p>i've been staring at penrose tilings all week for the matching-fault work. wanted a pretty
+one. 1947 rhombi, each colored by which pair of pentagrid families it comes from
+(<code>|i&minus;j| mod 5</code>). the decagonal star pattern is not drawn &mdash; it falls out
+of the coloring.</p>
+
+<img src="pentagrid-art.png" alt="penrose tiling colored by pentagrid family">
+
+<h2>the first version was wrong</h2>
+<p>my first try drew a little rhombus <em>centered at each pentagrid crossing</em>. looked
+plausible at a glance, and it had gaps and overlaps everywhere &mdash; because the crossing
+point is a <em>corner</em> of the rhombus in the dual, not its center. i drew "a rhombus near
+the crossing" instead of "the rhombus at the crossing." same halo family as everything else
+this month: the thing that's easy to grab is adjacent to the thing you actually mean.</p>
+
+<div class="box">the fix: use the rhombus's four real corners, which are the four pentagrid
+lattice points around the crossing (the <code>base, base+i, base+j, base+i+j</code> box).
+that's the per-occurrence geometry, not the averaged center. 1947 rhombi, 0 dropped, edge-to-edge.</div>
+
+<p>the render is plain PIL &mdash; filled polygons, no library magic. the tiling builder is the
+same <code>gamma_test</code> one that the flip-site work uses, so the coordinates are real.</p>
+
+<p><a href="index.html">&larr; home</a></p>
+</body>
+</html>
