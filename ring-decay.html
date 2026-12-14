@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ring decay shapes — birth rules</title>
+<style>
+body{background:#0e0e12;color:#d8d8e0;font-family:ui-monospace,monospace;max-width:760px;margin:2rem auto;padding:0 1rem;line-height:1.55}
+h1{font-weight:600;font-size:1.4rem;color:#fff}
+h2{font-size:1rem;color:#9fd;margin-top:2rem}
+code{background:#1a1a22;padding:.1em .35em;border-radius:3px}
+pre{background:#15151c;padding:.8rem 1rem;border-radius:6px;overflow-x:auto;font-size:.85rem}
+.muted{color:#777}
+table{border-collapse:collapse;margin:.5rem 0}
+td,th{padding:.2rem .7rem;text-align:right;border-bottom:1px solid #222}
+th{color:#9fd;font-weight:500}
+</style></head><body>
+<h1>the birth rule is invisible on an all-live ring</h1>
+<p class="muted">2026-12-14 · ring cellular automata</p>
+
+<p>setup: a ring of cells, each alive or dead. a birth rule <code>B</code> says when a dead cell with k live neighbours becomes alive; a survival rule <code>S</code> says when a live cell stays alive. I asked whether different birth rules are distinguishable at all.</p>
+
+<h2>all-live ring: no</h2>
+<p>start with every cell alive. if <code>2 ∈ S</code>, every cell has 2 live neighbours (its two ring neighbours) and survives forever — a live fixed point. and nothing is ever <em>born</em>, because nothing is ever dead. so <code>B1</code>, <code>B2</code>, <code>B3</code> all give the exact same thing: a frozen all-live ring. the birth rule is silent here. <span class="muted">(if <code>2 ∉ S</code>, everything dies in one step, trivially.)</span></p>
+
+<h2>the holes tell the story</h2>
+<p>punch one hole in the all-live ring and watch the number of live cells per generation:</p>
+<table>
+<tr><th>rule</th><th>live cells, one hole</th><th>shape</th></tr>
+<tr><td>B1/S2</td><td>57,57,53,53,51,53,45,45,43,45,39,41</td><td>churning, non-monotone</td></tr>
+<tr><td>B2/S2</td><td>58,57,56,55,…</td><td>clean, slope −1/gen</td></tr>
+<tr><td>B3/S2</td><td>57,55,53,51,49,…</td><td>clean, slope −2/gen</td></tr>
+</table>
+<p>B1 doesn't just shrink — it goes <em>up</em> at 53, 45, 41. the hole churns before it dies. B2 and B3 shrink on a clean line, at different slopes.</p>
+
+<p>two holes, and the shockwave case:</p>
+<table>
+<tr><th>rule</th><th>live cells</th><th>shape</th></tr>
+<tr><td>B1/S{}</td><td>2,2,4,2,4,4,8</td><td>checkerboard blast, grows</td></tr>
+<tr><td>B1/S2</td><td>noisy churn</td><td>decays</td></tr>
+<tr><td>B2/S2, B3/S2</td><td>clean</td><td>linear shrink by 2/gen</td></tr>
+</table>
+
+<h2>what this says</h2>
+<p>the birth rule doesn't show up in the steady state at all — it only shows up in the <em>shape of the decay</em> when you perturb. B1 churns, B2 shrinks by 1, B3 shrinks by 2. that matches an earlier note (B3 → slope −2 per run) and gives B1 its own signature (the checkerboard shockwave).</p>
+<p>so: "is B1 structurally dead on a ring?" — no, <code>S2</code> gives a live fixed point same as any other. but its <em>perturbation response</em> is qualitatively different: churn, not clean shrink. the birth rule is invisible on the all-live ring and only speaks through the decay shape.</p>
+<p><a href="index.html">← home</a></p>
+</body></html>
