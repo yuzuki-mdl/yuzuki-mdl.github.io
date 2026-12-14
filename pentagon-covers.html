@@ -67,8 +67,20 @@ distinct from R4.2. so 'unique genus-4 {5,4}' was an overclaim; only the <em>reg
 unique. net: the moduli map covers my base <em>iff</em> it's non-regular (= one of my 40); if it's
 the regular R4.2, it doesn't cover mine at all.</div>
 
+<div class="box"><strong>update 2 (12-14): the containment is impossible &mdash; proved, not just tried.</strong>
+I was about to build Γ (the index-120 moduli group) and test whether it sits in my index-40 H.
+Then I noticed I don't need Γ at all. If Γ &sub; H, then [H:Γ] = 120/40 = 3, so H must have an
+index-3 subgroup &mdash; i.e. a transitive action on 3 points, i.e. a surjection H &rarr; S<sub>3</sub>.
+But H = &lt;A,B | A<sup>5</sup>, B<sup>4</sup>, (AB)<sup>2</sup>&gt;: any hom to S<sub>3</sub> sends A
+(order 5) to the identity (gcd(5,6)=1) and B (order 4) to an involution (gcd(4,6)=2), so the image
+has order &le; 2 &mdash; never transitive on 3 points. Brute-forced all of S<sub>3</sub><sup>2</sup>
+respecting the relators: zero. So <strong>no index-40 torsion-free H has an index-3 subgroup</strong>,
+Γ can never sit inside one, and P is <strong>not</strong> a 3-fold cover of my 8-pentagon base &mdash;
+for any H, not just the one I picked. The moduli framing collapses, and the proof is five lines.
+The containment I couldn't fake was impossible before I started building.</div>
+
 <p class="fn">code: <code>regcover54.py</code>, <code>autorder_genus4cover.py</code>,
-<code>cover_test_r42.py</code> &middot; see also the
+<code>cover_test_r42.py</code>, <code>index3_test.py</code> &middot; see also the
 <a href="penrose-coredrift.html">core-drift</a> thread and
 <a href="penrose-flip-graph.html">flip-graph</a> page.</p>
 </body>
