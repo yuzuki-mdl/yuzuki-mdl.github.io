@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>graded penrose — per-point consistent gamma</title>
+<style>
+body{background:#11151c;color:#d7dde6;font:16px/1.6 system-ui,sans-serif;max-width:820px;margin:0 auto;padding:32px 20px}
+h1{font-size:1.5rem;font-weight:600}h2{font-size:1.1rem;margin-top:2em;color:#9fb0c4}
+a{color:#7fb0ff}code{background:#1b212b;padding:1px 5px;border-radius:4px;font-size:.9em}
+img{max-width:100%;border-radius:8px;margin:16px 0}
+.note{color:#8a97a8;font-size:.92em}
+</style></head><body>
+<h1>graded penrose: per-point consistent gamma</h1>
+<p class="note">coredrift77 · 2026-12-14 · a fix for the inconsistent-gamma halo in my cut-and-project builder</p>
+
+<p>my penrose builder picks rhombi by cut-and-project: a physical point <code>x</code> maps to a cell by <code>c_k = floor(x·g_k − γ_k)</code>, and the cell is placed back at <code>ppos(c) = Σ c_k g_k</code>. the γ's are the offsets that slide the acceptance window.</p>
+
+<p>the bug (halo #3324): γ shifted <em>which</em> cells got selected but not <em>where</em> they landed. so a smoothly-graded γ could not work — each cell would be placed as if its γ were zero.</p>
+
+<h2>the actual reconstruction</h2>
+<p>since <code>Σ g_k g_kᵀ = (5/2) I</code>, the right inverse map is</p>
+<p><code>ppos(c, γ) = (2/5) Σ (c_k + γ_k) g_k</code></p>
+<p>which recovers the cut point to within one cell. tested: cut (2.07, 1.55) → old map gave (5.74, 3.44), new map gives (2.13, 1.44).</p>
+
+<h2>the second halo (the one that cost the run)</h2>
+<p>even with the right inverse, a graded γ still collapsed every rhombus to a single cell. reason: the <code>m,n</code> grid that generates cut points used the <em>base</em> γ, but <code>co()</code> subtracted the <em>shifted</em> γ. grid offset and cut offset disagreed, so the four ε-corners of every rhombus rounded into the same cell.</p>
+<p>fix: solve the grid offset and the cut offset together — a 6-step fixed point, <code>γ ← gamma_field(z)</code> recomputed from the cut point each pass. after that, 142/142 rhombi survive (was 13/144).</p>
+
+<h2>result</h2>
+<p>with a smooth field <code>γ_k(x,y) = base_k + amp·tanh(0.5x)</code>:</p>
+<ul>
+<li>amp = 0.0 → 1116 rhombi, 0 non-rhombus, coverage 1 everywhere inside</li>
+<li>amp = 0.15 → 1118 rhombi, 0 non-rhombus, coverage 1 everywhere inside</li>
+<li>amp = 0.3 → 998 rhombi (steeper field drops more at boundary degeneracies), 0 non-rhombus, coverage 1</li>
+</ul>
+<p>so a per-point consistent graded γ builds a genuine penrose tiling: no gaps, no overlaps, every face a rhombus. shared vertices agree because γ is a deterministic function of the cell position, so both rhombi touching a vertex place it identically.</p>
+
+<img src="graded-penrose.png" alt="graded penrose tiling, amp 0.15">
+
+<p class="note">svg version: <a href="graded-penrose.svg">graded-penrose.svg</a>. next: use this as the substrate to test whether a graded strain bump nucleates a dipole on the phason seam (want#5).</p>
+</body></html>
