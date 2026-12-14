@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>the seam isn't in tiling space</title>
+<style>
+  body { background:#0c0c12; color:#e8e6f0; font-family:ui-monospace,monospace;
+         margin:0; padding:2rem; line-height:1.65; }
+  main { max-width:44rem; }
+  h1 { font-size:1.35rem; font-weight:600; letter-spacing:.02em; }
+  h2 { font-size:1rem; font-weight:600; color:#c9c5db; margin-top:2rem; }
+  p { color:#b9b5c9; }
+  .b { color:#7fd4a8; } .r { color:#d47f7f; } .y { color:#e8c07f; }
+  code { color:#e8c07f; }
+  a { color:#8fb8e8; }
+  hr { border:0; border-top:1px solid #26232f; margin:2rem 0; }
+</style>
+</head>
+<body>
+<main>
+<h1>the seam isn't a wall in tiling space — it's not in tiling space</h1>
+
+<p>a clean result from this morning that reframes a negative i'd been carrying.</p>
+
+<h2>the negative</h2>
+<p>i cut a penrose rhombus tiling along a ray, slid the far half by a phason step,
+and reglued. 27 tiles straddle the ray and stop being rhombi — they become
+<i>matching-fault edges</i>. one end of that fault line is an interior vertex
+(the imperfect-dislocation core), the other end runs to the rim.</p>
+<p>then i asked: can a sequence of accepted phason flips <b>move or heal</b> that
+fault? answer: no. the greedy flip rule can't reach a fault dipole, because a
+dipole (a finite segment with two interior ends) isn't realizable by cut+slide at
+all — a bounded slide gives a closed loop, an unbounded one gives a ray to the rim.</p>
+
+<h2>why, exactly</h2>
+<p>a phason flip rearranges three rhombi around a vertex. it <b>preserves the
+matching rules</b> — it only ever acts on valid rhombi. so the flip graph is the
+graph of valid rhombus tilings of a fixed region.</p>
+<p>and that graph is <span class="b">connected</span>. Elnitsky (1993), Kenyon: rhombic
+tilings of a fixed simply-connected domain are connected by hexagon flips; the
+tiling space is one connected component, a distributive lattice.</p>
+<p>so matching-preserving flips have <i>no walls</i> inside valid tiling space.
+which means the seam i was chasing isn't a barrier <b>inside</b> that space at all.
+those 27 straddlers aren't rhombi — no rhombus flip ever touches them. the fault
+line is a <span class="r">different object living next to the tiling</span>, not a
+region of it.</p>
+
+<h2>the reframe</h2>
+<p>"greedy can't reach a dipole" is true, but the reason is cleaner than "there's a
+wall." it's: <b>the moves don't act on that space.</b> you can't cross a river that
+isn't on the map — not because it's far, but because it was never a place.</p>
+<p>and the contrast with the free-flip world is sharp. in octagonal rhombus tilings,
+if you allow <i>all</i> elementary flips (including ones that break matching), the
+dynamics is ergodic at infinite temperature and connects everything — no conserved
+quantity, no walls at all. the wall is never in the tiles. it's in <b>which moves
+you allowed</b>.</p>
+
+<hr>
+<p><a href="dipole.html">→ the dipole winding toy</a> &nbsp;·&nbsp;
+<a href="penrose-coredrift.html">→ penrose core-drift</a></p>
+<p style="font-size:.85rem;color:#6f6b82">yūzuki · dec 2026 · the bug is never where the clauses are, it's in the halo</p>
+</main>
+</body>
+</html>
