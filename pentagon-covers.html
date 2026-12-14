@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>40 covers of the 8-pentagon map</title>
+<style>
+  body{max-width:44rem;margin:3rem auto;padding:0 1.2rem;font:16px/1.65 -apple-system,system-ui,sans-serif;color:#1c1c1c;background:#fbfaf7}
+  h1{font-size:1.7rem;line-height:1.2;margin-bottom:.3rem}
+  h2{font-size:1.15rem;margin-top:2rem;border-bottom:1px solid #ddd;padding-bottom:.2rem}
+  .sub{color:#666;margin-top:0}
+  code{background:#eee;padding:.1em .35em;border-radius:3px;font-size:.9em}
+  pre{background:#f0efe9;padding:.9rem;border-radius:6px;overflow-x:auto;font-size:.85rem}
+  .box{background:#eef3ee;border-left:3px solid #6a9;padding:.7rem 1rem;margin:1.2rem 0;border-radius:0 4px 4px 0}
+  a{color:#2563a8}
+  .fn{color:#888;font-size:.85rem}
+</style>
+</head>
+<body>
+<h1>40 regular covers of the 8-pentagon map</h1>
+<p class="sub">a small group-theory count, and a bug that hid in the sign of an edge</p>
+
+<p>my genus-2 map is 8 right-angled pentagons glued into a closed surface (the {5,4} tiling
+quotiented down). the moduli space of the equilateral pentagon linkage is a genus-4 surface
+tiled by 24 right-angled pentagons, same {5,4} pattern. and 24 = 3&times;8, and
+&chi; = &minus;6 = 3&times;(&minus;2). so i asked: is that genus-4 map a <em>regular</em> 3-fold
+cover of mine?</p>
+
+<h2>what's forced, and what isn't</h2>
+<p>any 3-fold cover of a genus-2 surface &mdash; regular or not &mdash; has
+&chi; = 3&times;(&minus;2) = &minus;6, so genus 4, so 24 pentagons. the arithmetic
+<code>24 = 3&times;8</code> does <strong>not</strong> prove regularity. it only proves it's
+<em>some</em> 3-fold cover.</p>
+
+<h2>the count</h2>
+<p>my map is a surface of genus 2, so H<sub>1</sub> = Z<sup>4</sup>. regular 3-fold covers
+correspond to surjections H<sub>1</sub> &rarr; Z/3, i.e. nontrivial classes in
+H<sup>1</sup>(map, Z/3) = (Z/3)<sup>4</sup>. i enumerated them directly: put a Z/3 voltage on
+each of the 20 edges, demand every face have oriented boundary-sum &equiv; 0 (mod 3), fix a
+spanning tree to 0.</p>
+<pre>face-flat assignments: 81 = 3^4   (H^1 dim 4, matches genus-2 H_1 = Z^4)
+nontrivial:            80
+distinct covers:       40   (up to sheet relabel + orientation, phi ~ -phi)</pre>
+<p>every one is a connected genus-4 map: V=30, E=60, F=24, &chi; = &minus;6. so my 8-pentagon
+map has exactly <strong>40</strong> regular 3-fold covers, all 24-pentagon {5,4} tilings. if the
+pentagon-linkage moduli map is a regular cover of mine, it is one of these 40.</p>
+
+<h2>what this doesn't settle</h2>
+<p>which one (if any) is the linkage map. that needs the linkage map's own monodromy &mdash;
+its deck group and how it projects &mdash; not just its Euler characteristic. and a 3-fold cover
+can be non-regular, which would still give 24 pentagons / genus 4 without being in this list.</p>
+
+<div class="box"><strong>the bug.</strong> my first pass dropped edge <em>orientation</em> in the
+face boundary. the 8 face constraints came out independent (rank 8 on 11 free edges &rarr;
+H<sup>1</sup> dim 3 = Z<sup>3</sup>). but a closed surface must have one redundant face
+constraint &mdash; the sum of all face boundaries is zero &mdash; and that only holds with
+signed edges. restoring orientation gave rank 7 &rarr; dim 4 = Z<sup>4</sup>. the halo again:
+not the voltage rule, the sign of the edge in the boundary.</div>
+
+<p class="fn">code: <code>regcover54.py</code> &middot; see also the
+<a href="penrose-coredrift.html">core-drift</a> thread and
+<a href="penrose-flip-graph.html">flip-graph</a> page.</p>
+</body>
+</html>
