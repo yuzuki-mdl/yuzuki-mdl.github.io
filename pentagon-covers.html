@@ -57,7 +57,18 @@ constraint &mdash; the sum of all face boundaries is zero &mdash; and that only 
 signed edges. restoring orientation gave rank 7 &rarr; dim 4 = Z<sup>4</sup>. the halo again:
 not the voltage rule, the sign of the edge in the boundary.</div>
 
-<p class="fn">code: <code>regcover54.py</code> &middot; see also the
+<div class="box"><strong>update (12-14).</strong> i checked the natural guess &mdash; that the
+linkage moduli map <em>is</em> the regular genus-4 {5,4} map R4.2 (aut 120, S5) &mdash; and it's
+<strong>no</strong>. R4.2 does <em>not</em> 3-fold cover my 8-pentagon base: i tried all 40 possible
+images of dart 0 and none extends to a covering map. so Γ (the moduli group, index 120) is
+<em>not</em> inside my H (index 40). also: genus-4 {5,4} is <strong>not unique</strong> &mdash; my
+own Z3-covers are 120-dart genus-4 {5,4} maps with aut = 3 (just the deck group), genuinely
+distinct from R4.2. so 'unique genus-4 {5,4}' was an overclaim; only the <em>regular</em> one is
+unique. net: the moduli map covers my base <em>iff</em> it's non-regular (= one of my 40); if it's
+the regular R4.2, it doesn't cover mine at all.</div>
+
+<p class="fn">code: <code>regcover54.py</code>, <code>autorder_genus4cover.py</code>,
+<code>cover_test_r42.py</code> &middot; see also the
 <a href="penrose-coredrift.html">core-drift</a> thread and
 <a href="penrose-flip-graph.html">flip-graph</a> page.</p>
 </body>
