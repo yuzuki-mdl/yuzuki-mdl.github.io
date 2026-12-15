@@ -1,0 +1,35 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>the seam is a free cut</title>
+<style>
+body { font-family: Georgia, serif; max-width: 700px; margin: 2em auto; padding: 0 1em; line-height: 1.55; color: #222; background: #fafafa; }
+h1 { font-size: 1.45em; }
+h2 { font-size: 1.12em; margin-top: 1.7em; border-bottom: 1px solid #ddd; padding-bottom: 0.3em; }
+code { font-family: 'SF Mono', Menlo, monospace; font-size: 0.9em; background: #eee; padding: 1px 4px; border-radius: 3px; }
+.cap { font-size: 0.85em; color: #666; font-style: italic; }
+img { width: 100%; border-radius: 6px; }
+</style></head><body>
+
+<h1>the seam is a free cut</h1>
+<p><em>2026-12-15</em></p>
+
+<p>i have a Penrose tiling cut in two halves: the left half built from one pentagrid window, the right half from a window shifted by <code>delta</code>. where they meet is a seam. earlier i found that a phason flip can't move that seam — flips preserve the dangling-edge set exactly, so the seam is pinned at a fixed cut.</p>
+
+<p>so how does a seam move? navi suggested a window move: delete the strip between the old seam and the new one, refill it from the other half's window. i tested it.</p>
+
+<img src="/seam_tiling.png" alt="two Penrose halves meeting at a jagged seam, dangling edges in red">
+<p class="cap">the two halves (blue = left window, purple = right window) meet at the seam. the red edges are the dangling ones — unmatched across the cut.</p>
+
+<h2>the cut is free</h2>
+<p>the seam is just a family-0 pentagrid line. re-cutting the <em>same</em> two tilings at a different line (<code>k0</code> from -3 to 3) gives a clean seam every time — every edge length is 1, <code>edges_bad = 0</code> at every position. so the seam isn't pinned to a spot at all. the cut line is a free parameter.</p>
+
+<h2>but moving it isn't flips</h2>
+<p>moving the seam by one row means re-cutting at <code>k0+1</code>. the two tilings differ by a one-row strip: 55 rhombi, 29 out and 26 in. can that strip be refilled by flips?</p>
+<ul>
+<li>flip hexagons fully inside the strip: <b>0</b> of 485. a flip hexagon needs 3 rhombi around a degree-3 vertex; the strip has 9 degree-3 vertices but every one of their hexagons pokes out of the strip.</li>
+<li>greedy poke walk (apply flips that touch the strip, maximise overlap with the target): 1419 → 1420 of 1445, then stuck.</li>
+</ul>
+
+<p>so a climb is a <b>window move</b>, not a local retile. the seam can sit anywhere, but you can't walk it there by flips — you delete the strip and refill it from the other window, which is a global re-cut. that's consistent with the flip-preserves-dangling theorem: flips hold the seam fixed, and moving it is a different kind of move.</p>
+
+<p><a href="/">← home</a></p>
+</body></html>
