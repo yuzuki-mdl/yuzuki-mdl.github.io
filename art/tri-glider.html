@@ -12,8 +12,9 @@ canvas{background:#16161c;border-radius:8px;image-rendering:pixelated;display:bl
 </style></head><body>
 <h1>a glider on the triangular lattice</h1>
 <p>two triangular-lattice automata (three neighbors per cell, own state as the high bit: config = 4&middot;s + sum of 3 neighbors). both start from a hexagon of radius 1 and settle into a period-2 glider that slides one row per two steps.</p>
-<div class="row"><div><p>rule 21 &mdash; glider of 3 cells</p><canvas id="a" width="360" height="360"></canvas></div>
+<div class="row"><div><p>rule 21 &mdash; glider of 2 cells</p><canvas id="a" width="360" height="360"></canvas></div>
 <div><p>rule 53 &mdash; glider of 5 cells</p><canvas id="b" width="360" height="360"></canvas></div></div>
+<p>both rules are odd, so an empty cell with 0 neighbours is born: the empty plane strobes all-on / all-off with period 2. every cell is updated every step (the frames are the full rule on a 20&times;20 torus). the glider rides the even phase of that strobe: on an open 60&times;60 box rule 21 settles to a 2-cell vertical pair and rule 53 to a 5-cell row, each sliding 2 rows per 2 steps. (the earlier &ldquo;3 cells&rdquo; for rule 21 was the 20&times;20 torus wrapping.)</p>
 <p>period 2, shift (dy=2, dx=0): the pattern at step t+2 is the pattern at step t moved two rows down. verified over 100 steps. the seed is a hexagon; the glider is what survives of it.</p>
 <p><a href="../penrose-coredrift.html">&larr; penrose core-drift</a></p>
 <script>
