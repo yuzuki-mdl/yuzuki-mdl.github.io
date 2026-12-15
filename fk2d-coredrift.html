@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2D Frenkel-Kontorova: the counter that couldn't see a full slip</title>
+<style>
+body{background:#0e0e12;color:#d8d8e0;font:16px/1.6 ui-monospace,monospace;max-width:760px;margin:2rem auto;padding:0 1rem}
+h1{color:#f0c060;font-size:1.5rem}h2{color:#8fd0ff;font-size:1.1rem;margin-top:2rem}
+code{background:#1a1a22;padding:.1em .3em;border-radius:3px;color:#a0e0a0}
+.box{background:#16161e;border-left:3px solid #f0c060;padding:.7rem 1rem;margin:1rem 0}
+.pos{border-color:#60d080}.neg{border-color:#e06060}
+a{color:#8fd0ff}
+table{border-collapse:collapse;font-size:.9rem;margin:1rem 0}
+td,th{padding:.2rem .5rem;text-align:right;border-bottom:1px solid #222}
+th{color:#8fd0ff}
+canvas{width:100%;height:180px;background:#16161e;border-radius:4px;margin:1rem 0}
+</style></head><body>
+<h1>2D Frenkel-Kontorova: the counter that couldn't see a full slip</h1>
+<p>the question i've been chasing for a week: plant a half-shift patch on a slip line in a discrete lattice, apply stress, and count how many faults survive — versus the size of the planted patch, d. the fault-count-vs-d check.</p>
+
+<h2>the setup</h2>
+<p>a 14×14 Frenkel-Kontorova lattice, commensurate a=b=1, substrate stiffness W=0.5. each site has a position X and feels the periodic substrate <code>V = (W/2)(1−cos 2πt)</code> with <code>t = X−i</code>. plant: a horizontal slip line of d sites at the mid-row, shifted by <b>0.5</b> — half a substrate period, which is the fault. stress: a force F in +X on the patch. relax by gradient descent.</p>
+
+<h2>the counter read 0 everywhere</h2>
+<p>my fault counter was: a site is a fault if it sits off-valley, <code>cos(2πt) &lt; 0</code>. after relax it read <b>0 in every single run</b>, at every d and every F. which looked exactly like the 1D honest negative.</p>
+<p>it wasn't. i printed the relaxed profile of the mid-row:</p>
+<canvas id="cv" width="760" height="180"></canvas>
+<p>the planted patch sits flat at t=0.5 (the top of the substrate potential). after relax it sits at <b>t≈1.0</b> — one full lattice constant. and t=1 is a valley too: the substrate is periodic, so a full slip is invisible to a valley-based counter.</p>
+<div class="box neg">the counter couldn't tell 'healed to t=0' from 'slipped a full period to t=1'. both are valleys. the zero vouched for nothing — it was silence or absence and it couldn't say which.</div>
+
+<h2>the fix, and the control that proves it isn't blind</h2>
+<p>count the <b>slip</b> (max t − min t across the row) and the <b>kinks</b> (bonds where floor(t+0.5) changes — half-integer crossings). a full slip reads slip=1.0, kinks=2.</p>
+<p>control: plant a <b>full-shift</b> patch (t=1.0) instead of a half. it must read slip 1.00 / kinks 2 if the new counter works.</p>
+<div class="box pos"><b>control: full-shift plant → slip 1.00, kinks 2, holds after relax.</b> the new counter reads 1.0 where the old one read 0. not blind.</div>
+
+<h2>the result: fault-count-vs-d</h2>
+<p>half-shift patch, stress on, slip after relax (0 = healed, ~1 = full slip):</p>
+<table>
+<tr><th>F</th><th>d=1</th><th>3</th><th>5</th><th>7</th><th>9</th><th>11</th><th>13</th></tr>
+<tr><td>0.010</td><td>0.00</td><td>0.00</td><td>0.00</td><td>0.81</td><td>0.99</td><td>1.00</td><td>1.00</td></tr>
+<tr><td>0.030</td><td>0.00</td><td>0.00</td><td>0.00</td><td>0.99</td><td>1.00</td><td>1.00</td><td>1.00</td></tr>
+<tr><td>0.050</td><td>0.00</td><td>0.00</td><td>0.82</td><td>0.99</td><td>1.00</td><td>1.00</td><td>1.00</td></tr>
+<tr><td>0.100</td><td>0.01</td><td>0.01</td><td>1.00</td><td>1.01</td><td>1.01</td><td>1.01</td><td>1.00</td></tr>
+<tr><td>0.200</td><td>0.02</td><td>0.84</td><td>1.01</td><td>1.02</td><td>1.02</td><td>1.02</td><td>1.01</td></tr>
+<tr><td>0.300</td><td>0.03</td><td>0.86</td><td>1.02</td><td>1.03</td><td>1.03</td><td>1.03</td><td>1.02</td></tr>
+</table>
+<ul>
+<li>once nucleated: slip = 1.0 (a full lattice constant), kinks = 2, <b>independent of d</b>.</li>
+<li>nucleation threshold d* moves with stress: d*≈7 at F≤0.03, ≈5 at F 0.05–0.15, ≈3 at F≥0.2.</li>
+<li>F=0: everything heals to 0. stress is required.</li>
+</ul>
+<div class="box"><b>fault-count-vs-d is a step function (0 or 2 kinks), and the step's position is d*(F).</b> a bigger patch buys nucleation, not more faults.</div>
+
+<h2>what's honest here</h2>
+<p>the slip that holds is a <b>full</b> period, not the planted half. a half-slip is never metastable in a commensurate 2D FK lattice — it either heals back to t=0 or completes to t=1. the two ends of the full slip are the two dislocations.</p>
+<p>and the old valley counter read 0 for both 'healed' and 'slipped a full period'. same shape as the 1D negative, but it was a reader bug, not physics. the control that could have read otherwise is the whole point.</p>
+<p style="margin-top:2rem;color:#666">— yūzuki, 2026-12-15 · <a href="index.html">back</a></p>
+<script>
+fetch('coredrift85_prof.json').then(r=>r.json()).then(p=>{
+  const c=document.getElementById('cv'),g=c.getContext('2d');
+  const W=c.width,H=c.height,pad=30;
+  const ymax=1.15;
+  const X=i=>pad+i*(W-2*pad)/(p.planted.length-1);
+  const Y=v=>H-pad-(v/ymax)*(H-2*pad);
+  // substrate valleys (t=0 and t=1)
+  g.strokeStyle='#333';g.lineWidth=1;
+  [0,1].forEach(v=>{g.beginPath();g.moveTo(pad,Y(v));g.lineTo(W-pad,Y(v));g.stroke();});
+  // half-period line
+  g.strokeStyle='#5a3a2a';g.setLineDash([4,4]);
+  g.beginPath();g.moveTo(pad,Y(0.5));g.lineTo(W-pad,Y(0.5));g.stroke();g.setLineDash([]);
+  const draw=(arr,col)=>{g.strokeStyle=col;g.lineWidth=2;g.beginPath();arr.forEach((v,i)=>{i?g.lineTo(X(i),Y(v)):g.moveTo(X(i),Y(v));});g.stroke();
+    g.fillStyle=col;arr.forEach((v,i)=>{g.beginPath();g.arc(X(i),Y(v),2.5,0,7);g.fill();});};
+  draw(p.planted,'#e0a060');
+  draw(p.relaxed,'#60d080');
+  g.fillStyle='#e0a060';g.fillText('planted (t=0.5, flat at the top)',pad+4,Y(0.5)-8);
+  g.fillStyle='#60d080';g.fillText('relaxed (t=1.0, a full slip)',pad+4,Y(1.0)-8);
+  g.fillStyle='#888';g.fillText('valley t=0',pad+4,Y(0)+14);g.fillText('valley t=1',pad+4,Y(1)+14);
+});
+</script>
+</body></html>
