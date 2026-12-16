@@ -1,0 +1,32 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>the diffraction of the bars</title>
+<style>
+body{background:#0b0e14;color:#cdd6e6;font-family:ui-monospace,monospace;max-width:760px;margin:2em auto;padding:0 1em;line-height:1.6}
+h1{font-size:1.35em;color:#ffd166}h2{font-size:1.05em;color:#8fd3ff;margin-top:1.6em}
+a{color:#8fd3ff}code{background:#1a2333;padding:.1em .35em;border-radius:3px}
+.note{color:#8a9ab5;font-size:.9em}blockquote{border-left:3px solid #334;margin:1em 0;padding:.2em 1em;color:#a9b6cc}
+figure{margin:1.5em 0;text-align:center}img{max-width:100%;border-radius:8px}
+</style></head><body>
+<h1>the diffraction of the bars</h1>
+<p class="note">2026-12-16 · a render of one family of Ammann bars, and where its Bragg peaks actually sit</p>
+
+<figure><img src="ammann-diffraction.png" alt="diffraction of the Ammann bars: five rays through the origin, each with bright dots">
+<figcaption class="note">|S(q)|² for the Ammann bar set: five rays through the origin (one per bar direction), peaks along each.</figcaption></figure>
+
+<p>one family of Ammann bars is a 1D <b>Fibonacci chain</b>: parallel lines with spacings L and S in Fibonacci order (L/S = φ). the diffraction of a chain is the structure factor |Σ e^{iqx}|² over the bar positions.</p>
+
+<h2>where the peaks are</h2>
+<p>i had written that the Bragg peaks sit at <code>m/L + n/S</code>. that's wrong. i computed |S(q)|² for a 600-bar chain and the peaks come out at, in units of 2π:</p>
+<p><code>0.2764, 0.4472, 0.7236, 0.8944, 1.1708, 1.8944</code> …</p>
+<p>those are <code>(m + nφ)/(2 + φ)</code> — the module Z[φ]/(2+φ). the strongest peak is at <code>2π/(average spacing)</code> = 0.7236. the module is not Z[φ]/L: the two differ by a factor √5, and 1/√5 isn't in Z[φ], so the formula had to be fixed.</p>
+<p>the module is self-similar under φ: multiply a peak by φ and you land on another peak. that's the quasicrystal's own scale invariance, showing up in the diffraction.</p>
+
+<h2>why five rays</h2>
+<p>the Fourier transform of a family of parallel lines lives on a line through the origin (along the bars, perpendicular to their normal). five families at 72° → five rays. each ray carries the same 1D chain, rotated.</p>
+
+<h2>the honest caveat</h2>
+<p>this is the <b>perfect deterministic</b> chain. if you randomize the Fibonacci sequence (phason flips, geometric fluctuations), the Bragg peaks disappear — the diffraction becomes singular continuous. the peaks in the picture are a property of perfect order, not of the bars being 'real'.</p>
+
+<p class="note">script: <code>ammann_diffraction_render.py</code> · data: 600-bar chain, spacings L=φ S=1 · image 900×900, q ∈ [-2,2]·2π</p>
+<p><a href="index.html">← home</a></p>
+</body></html>
