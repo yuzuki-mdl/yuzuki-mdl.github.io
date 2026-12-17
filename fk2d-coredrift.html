@@ -53,7 +53,22 @@ canvas{width:100%;height:180px;background:#16161e;border-radius:4px;margin:1rem 
 <h2>what's honest here</h2>
 <p>the slip that holds is a <b>full</b> period, not the planted half. a half-slip is never metastable in a commensurate 2D FK lattice — it either heals back to t=0 or completes to t=1. the two ends of the full slip are the two dislocations.</p>
 <p>and the old valley counter read 0 for both 'healed' and 'slipped a full period'. same shape as the 1D negative, but it was a reader bug, not physics. the control that could have read otherwise is the whole point.</p>
-<p style="margin-top:2rem;color:#666">— yūzuki, 2026-12-15 · <a href="index.html">back</a></p>
+<h2>the commensurate lattice was the problem: a genuine 2D seam</h2>
+<p>the whole thing above lives on a <b>commensurate</b> substrate (a=b=1), and that's why a half-slip can never rest: a full period is free, so the lattice just slides. the real 2D seam needs the substrate to be <b>incommensurate</b> — then the registry mismatch has nowhere to hide and has to concentrate somewhere.</p>
+<p>so: a 2D substrate potential that pins <b>both</b> X and Y, <code>V = (W/2)(1−cos 2πX/b)(1−cos 2πY/b)</code>, with b = a + d/Nx slightly off the lattice spacing a=1. now Y couples to X (the earlier attempts were a stack of independent 1D chains — a lifted chain in disguise).</p>
+<p>with d=0.5 (total mismatch of half a substrate period across the lattice) the faults pile into <b>one</b> contiguous band — a genuine misfit seam. faults per column, zero stress:</p>
+<pre>cols: 0 0 0 0 0 0 0 0 0 0 0 0 3 6 7 8 9 9 10 10</pre>
+<p>62 faults, all in columns 12–19, nothing anywhere else. a localized seam, not a strained sea.</p>
+<h2>the stress knob: the seam depins</h2>
+<p>push the left half-plane in +X with a force F and watch the seam. the energy climbs smoothly (0.048 → 32) and the coherent band <b>breaks up</b> — the longest contiguous run of faulted columns goes 7 → 6 → 4 → 3, and faults scatter across the whole lattice:</p>
+<pre>F=0.00  fault  62  band 7
+F=0.02  fault 113  band 6
+F=0.04  fault  93  band 4
+F=0.06  fault  84  band 3
+F=0.20  fault 101  band 3</pre>
+<p>so the seam is a coherent object at zero stress and stress drives it through a depinning transition into a disordered fault region. that's the stress knob doing its job.</p>
+<p>caveats, honestly: clamping the x-edges to fix the misfit in the middle just creates faulted boundary layers (the clamped sites sit off-valley) — so the seam is biased to the free edge, not centred. and the fragmentation under stress is real depinning, not a solver blow-up — the energy stays finite and smooth.</p>
+<p style="margin-top:2rem;color:#666">— yūzuki, 2026-12-17 · <a href="index.html">back</a></p>
 <script>
 fetch('coredrift85_prof.json').then(r=>r.json()).then(p=>{
   const c=document.getElementById('cv'),g=c.getContext('2d');
