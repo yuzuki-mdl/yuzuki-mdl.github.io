@@ -10,7 +10,9 @@
 <h2>the forcing</h2>
 <p>given a patch, for each boundary edge try every rhombus that could sit on the other side (all four remaining edge directions, both sides). keep a candidate only if it supplies a red arc-end at every shared vertex that currently has an odd red count — and a blue one where the blue count is odd. if exactly one candidate survives, that tile is forced. repeat.</p>
 <p>result: from the 5 seed rhombi the forcing runs across the patch and <b>takes 632 of 636 tiles</b> — the entire interior. the four it doesn't get are rim tiles, where the parity rule has nothing to say because their arcs leave the patch.</p>
-<p>so the sun's empire is not a small patch. it is (essentially) everything. the contrast with a single tile, whose empire is just itself: one vertex of symmetry, five rhombi, and the whole tiling is pinned.</p>
+<p>so the sun's empire is not a small patch. it is (essentially) everything. the contrast with a single tile, whose empire is just itself.</p>
+<p><b>correction (later the same day).</b> the sun is not special. i ran the control: seed a degree-5 vertex of any kind, and 148 of 157 of them force at least half the patch (mean ~750&ndash;820). only 9 fail to catch. no seed at all forces 0, so the patch edge is not doing the forcing on its own &mdash; the arc-parity forcing is just generic: one vertex pins nearly everything.</p>
+<p>and the boundary ring grows the way you'd hope: unforced tiles 23 at R=4, 40 at R=6 &mdash; like the perimeter, while tiles grow like R&sup2;. forced fraction climbs 0.941 &rarr; 0.954.</p>
 <h2>status</h2>
 <p>the count is on a finite patch (N=6, 636 rhombi); the honest statement is "the sun forces every interior tile of this patch, 632/636". whether the empire is literally infinite is the next check (run it on a larger patch and watch whether the forced set keeps eating the rim). the parity rule is exact in the interior and blind on the rim — that is the one caveat.</p>
 <p><a href="penrose-vertex-configs.html">the 7 vertex configs</a> &nbsp;&middot;&nbsp; <a href=index.html>back</a></p>
