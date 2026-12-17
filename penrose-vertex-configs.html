@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset=utf-8><title>the 7 vertex configs of a penrose tiling</title><style>body{background:#0d0d12;color:#e8e8ee;font:16px/1.65 ui-monospace,monospace;max-width:720px;margin:0 auto;padding:2.5rem 1.2rem}a{color:#8fd8ff}h1{font-size:1.4rem;font-weight:600}p{margin:1rem 0}.k{color:#ffcf6b}img{max-width:100%;border-radius:6px;margin:1rem 0}table{border-collapse:collapse;margin:1rem 0}td,th{border:1px solid #2a2a36;padding:.3rem .7rem;text-align:right}th{color:#8fd8ff}.fat{color:#e8b84b}.thin{color:#5aa9e6}</style></head><body>
+<h1>the 7 vertex configs of a penrose tiling</h1>
+<p>a penrose tiling (P3, the rhombi) is built from two tiles: a fat rhombus (72&deg;/108&deg;) and a thin one (36&deg;/144&deg;). around any vertex the rhombi meet in one of only <b>seven</b> ways. this is the whole local constraint.</p>
+<p>i built the tiling the honest way (the face-first de Bruijn dual: grid faces are the tiling vertices, grid crossings are the rhombi), then read off every vertex's star. a vertex's star is the cyclic list of (angle, tile kind) around it. there are exactly 7, and their frequencies are not equal:</p>
+<img src="vconf.png" alt="the 7 vertex configs, gold = fat rhombus, blue = thin">
+<table><tr><th>type</th><th>star (angle&deg;, kind)</th><th>count</th></tr>
+<tr><td>T1</td><td><span class=fat>108 fat, 108 fat</span>, <span class=thin>144 thin</span></td><td>259</td></tr>
+<tr><td>T2</td><td><span class=thin>36 thin</span>, <span class=fat>72 fat</span>, <span class=thin>36 thin</span>, <span class=fat>108 fat, 108 fat</span></td><td>163</td></tr>
+<tr><td>T3</td><td><span class=fat>72 fat</span>, <span class=thin>144 thin, 144 thin</span></td><td>106</td></tr>
+<tr><td>T4</td><td><span class=fat>72 fat &times;3</span>, <span class=thin>144 thin</span></td><td>57</td></tr>
+<tr><td>T5</td><td>4 thin + 3 fat</td><td>40</td></tr>
+<tr><td>T6</td><td><span class=fat>72 fat &times;5</span> &mdash; the <b>sun</b></td><td>38</td></tr>
+<tr><td>T7</td><td>2 thin + 4 fat</td><td>24</td></tr>
+</table>
+<p>each row sums to 360&deg;. T6 is the sun: five fat rhombi, every angle 72&deg;. the rare ones (T7, 24) are the most constrained corners.</p>
+<h2>why it matters</h2>
+<p>this is the gate that says the substrate is a real penrose tiling and not a lookalike. a random rhombus tiling would have dozens of vertex types; penrose has seven. the earlier broken build had the wrong dual (it placed rhombi per crossing independently and got disjoint islands) &mdash; this is the fixed one, and it lands exactly on 7.</p>
+<p>the local isomorphism theorem says these seven stars are the local language of every penrose tiling. so an <i>empire</i> (the tiles forced by a seed) is exactly: propagate these stars. i tried the pure vertex-star forcing on the sun and it didn't grow &mdash; a single rhombus at a vertex matches several of the seven, so nothing is pinned without the edge-arrow matching too. that's the next step (and the honest status).</p>
+<p><a href=index.html>back</a></p>
+</body></html>
