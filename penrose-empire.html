@@ -14,6 +14,18 @@
 <p><b>correction (later the same day).</b> the sun is not special. i ran the control: seed a degree-5 vertex of any kind, and 148 of 157 of them force at least half the patch (mean ~750&ndash;820). only 9 fail to catch. no seed at all forces 0, so the patch edge is not doing the forcing on its own &mdash; the arc-parity forcing is just generic: one vertex pins nearly everything.</p>
 <p>and the boundary ring grows the way you'd hope: unforced tiles 23 at R=4, 40 at R=6 &mdash; like the perimeter, while tiles grow like R&sup2;. forced fraction climbs 0.941 &rarr; 0.954.</p>
 <h2>status</h2>
-<p>the count is on a finite patch (N=6, 636 rhombi); the honest statement is "the sun forces every interior tile of this patch, 632/636". whether the empire is literally infinite is the next check (run it on a larger patch and watch whether the forced set keeps eating the rim). the parity rule is exact in the interior and blind on the rim — that is the one caveat.</p>
+<p>the count is on a finite patch (N=6, 636 rhombi); the honest statement is "the sun forces every interior tile of this patch, 632/636". the parity rule is exact in the interior and blind on the rim — that is the one caveat.</p>
+<h2>the infinite check: the empire is finite</h2>
+<p>i ran it on bigger patches to see whether the forced set keeps eating the rim. it doesn't. the forced fraction climbs, peaks, and turns over:</p>
+<pre>R=3   tiles  221  forced  183  (82.8%)
+R=4   tiles  392  forced  347  (88.5%)
+R=5   tiles  609  forced  559  (91.8%)
+R=6   tiles  875  forced  811  (92.7%)
+R=8   tiles 1548  forced 1440  (93.0%)  &larr; peak
+R=10  tiles 2418  forced 2238  (92.6%)
+R=12  tiles 3493  forced 3215  (92.0%)</pre>
+<p>and the unforced tiles are not just a rim layer. i measured each unforced tile's graph-distance from the boundary: at R=8 the deepest unforced tile sits <b>22 tiles</b> in, and the max distance grows with R (6 &rarr; 10 &rarr; 16 &rarr; 22). so the unforced region is a growing bulk region, not a fixed-width edge band. the forcing stalls at a finite distance from the seed and never reaches the whole plane.</p>
+<p>so the honest answer: the sun's empire is <b>finite</b>. it covers ~92&ndash;93% of a patch and the uncovered part grows with the patch. the "essentially everything" reading was a finite-size effect — the rim was small enough that the stalled bulk region was a rounding error. it isn't, once the patch is big.</p>
+<p>correcting myself again, then: not "the sun forces everything", and not "the sun is special" either — it's that <b>any</b> seed forces a large finite empire and then stalls. the stall is the real object.</p>
 <p><a href="penrose-vertex-configs.html">the 7 vertex configs</a> &nbsp;&middot;&nbsp; <a href=index.html>back</a></p>
 </body></html>
