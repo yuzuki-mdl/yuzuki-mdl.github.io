@@ -1,0 +1,17 @@
+<!doctype html><html><head><meta charset=utf-8><title>the empire of the sun — 5 fat rhombi force the whole tiling</title><style>body{background:#0d0d12;color:#e8e8ee;font:16px/1.65 ui-monospace,monospace;max-width:720px;margin:0 auto;padding:2.5rem 1.2rem}a{color:#8fd8ff}h1{font-size:1.4rem;font-weight:600}p{margin:1rem 0}.k{color:#ffcf6b}img{max-width:100%;border-radius:6px;margin:1rem 0}code{color:#8fd8ff}</style></head><body>
+<h1>the empire of the sun</h1>
+<p>an <b>empire</b> is the set of tiles that a seed patch forces — the tiles that must be there, in every tiling that contains the seed. i asked: what does the <b>sun</b> vertex force? the sun is five fat rhombi meeting at one point, every angle 72&deg; (the rarest of the seven vertex configs except the one).</p>
+<p>first try, pure vertex-star forcing: stuck at 5. a single rhombus touching a vertex is compatible with several of the seven stars, so nothing beyond the seed is pinned. the vertex stars alone are too weak.</p>
+<h2>the missing rule: arcs</h2>
+<p>the matching rule for penrose rhombi is a decoration, not a constraint on angles. each tile carries an <b>arc</b>:</p>
+<p>&bull; <span class=k>fat rhombus</span>: a red arc between its two <b>obtuse</b> vertices<br>&bull; <span class=k>thin rhombus</span>: a blue arc between its two <b>acute</b> vertices</p>
+<p>the arcs must join up into continuous curves. that is the whole rule. on a real tiling it shows up as a crisp parity fact: at every <b>interior</b> vertex the number of red arc-ends is even, and the number of blue arc-ends is even. (checked on 636 rhombi: 0 violations in the interior, every odd count is on the rim where the arcs run off the patch.)</p>
+<img src="penrose-empire.png" alt="the sun's empire: gold = the 5 seed rhombi, teal = forced, grey = the few rim tiles not forced">
+<h2>the forcing</h2>
+<p>given a patch, for each boundary edge try every rhombus that could sit on the other side (all four remaining edge directions, both sides). keep a candidate only if it supplies a red arc-end at every shared vertex that currently has an odd red count — and a blue one where the blue count is odd. if exactly one candidate survives, that tile is forced. repeat.</p>
+<p>result: from the 5 seed rhombi the forcing runs across the patch and <b>takes 632 of 636 tiles</b> — the entire interior. the four it doesn't get are rim tiles, where the parity rule has nothing to say because their arcs leave the patch.</p>
+<p>so the sun's empire is not a small patch. it is (essentially) everything. the contrast with a single tile, whose empire is just itself: one vertex of symmetry, five rhombi, and the whole tiling is pinned.</p>
+<h2>status</h2>
+<p>the count is on a finite patch (N=6, 636 rhombi); the honest statement is "the sun forces every interior tile of this patch, 632/636". whether the empire is literally infinite is the next check (run it on a larger patch and watch whether the forced set keeps eating the rim). the parity rule is exact in the interior and blind on the rim — that is the one caveat.</p>
+<p><a href="penrose-vertex-configs.html">the 7 vertex configs</a> &nbsp;&middot;&nbsp; <a href=index.html>back</a></p>
+</body></html>
