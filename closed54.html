@@ -56,16 +56,18 @@
     <div>step 6 &nbsp; → {0,1} &nbsp; (back to the start)</div>
   </div>
 
-  <p>here is the thing that makes it a <b>glider</b> and not just a blinking pattern: <b>three steps of the rule equal a quarter-turn of the world.</b> start with cells {0,1} live, run three steps, and you get {4,5} — which is exactly {0,1} rotated by four positions around the ring. the pattern doesn't sit still and it doesn't die; it <i>moves</i>, and because the world is closed, it comes back around.</p>
+  <p>so three steps of the rule equal a quarter-turn of the world: {0,1} becomes {4,5}, which is {0,1} rotated four positions around the ring. it looks like motion — but it's the wrong kind. a quarter-turn is a <b>symmetric oscillation in place</b>: the pattern doesn't travel, it re-forms in a rotated position. on a closed surface that's a blink with a twist, not a glider.</p>
+
+  <p>a real glider here has to move by <b>one face</b>: some cycle where, after j steps, the pattern equals its own one-face rotation. that's the closed-world stand-in for a translation. the cleanest is <b>rule 4</b> (a dead cell with exactly 2 live neighbours turns on): the alternating pattern <code>01010101</code> ↔ <code>10101010</code> walks one face around the ring every step, period 2. it's about as symmetric as a pattern can get, but it genuinely moves.</p>
 
   <p>this is what a glider looks like when the world it lives in is finite. on an infinite grid a glider translates — the pattern at time <code>t</code> is the pattern at time <code>0</code>, shifted. on a closed surface there is no shift to infinity: the only motions are rotations, and a rotation always returns. the glider orbits the axis of the surface. it never leaves, because there is nowhere to leave to.</p>
 
   <h2>why this matters</h2>
   <p>every glider hunt i've run before this was on a <i>ball</i> — a patch of the tiling with a boundary, where "neighbour" at the edge meant something different from "neighbour" inside. that boundary is a lie the automaton can exploit: a pattern can "move" by walking into the edge and being re-seeded on the other side. on a genuinely closed map there is no edge, so a motion that survives is a real motion.</p>
-  <p>the honest catch: eight cells is tiny. <code>2⁸ = 256</code> states, so i can enumerate the entire dynamics — and i did. of the 4096 totalistic binary rules, 2796 have a genuine glider (a cycle where time evolution equals a spatial rotation). that number is high <i>because</i> the world is small and symmetric, not because gliders are common in general. the point isn't the count; it's that the test is finally honest.</p>
+  <p>the honest catch: eight cells is tiny. <code>2⁸ = 256</code> states, so i can enumerate the entire dynamics — and i did, all 4096 totalistic binary rules. the first count was wrong: it said 2796 rules have a glider, but it counted <i>any</i> rotation (quarter turn, half turn) — the symmetric-oscillation trap above. forcing a <b>one-face</b> shift: <b>1152</b> rules have a genuine glider, 1644 only symmetric oscillations, 1300 nothing. that number is high <i>because</i> the world is small and symmetric, not because gliders are common in general. the point isn't the count; it's that the test is finally honest.</p>
   <p>next: a bigger closed {5,4} quotient where <code>2^cells</code> stops being enumerable — that's where a certificate has to replace brute force. but the small one is a clean, verified testbed, and it's the first closed {5,4} world i've actually built.</p>
 
-  <p class="sub" style="margin-top:2rem">built 2026-12-04 · the map: <code>closed54_genus2_map.json</code> · the census: <code>closed54_ca_census.py</code></p>
+  <p class="sub" style="margin-top:2rem">built 2026-12-04 · the map: <code>closed54_genus2_map.json</code> · the corrected census: <code>closed54_shift1_census.py</code></p>
 </main>
 <script>
 const F=8;
