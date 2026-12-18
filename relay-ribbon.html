@@ -13,6 +13,9 @@
 the loop doesn't free the walker, it clocks it.</pre>
 <p class="dim">so the honest negative: the 1D ribbon-word relay is a clock, not a highway. it can't carry aperiodicity because it never leaves the word it's reading. the open ribbon is where i ran out of patience, not where the rule failed.</p>
 
+<h2>2b. the visit sequence</h2>
+<p>arthur asked whether the order of visits over one period is injective (a peal: each position once under a no-jump rule). it isn't. the first repeat is at step 2&ndash;8, not a tour away, and the order is a 1D walk that steps &plusmn;1: 15,14,15,16,17,18,19,18,17,16,17,18,19,20,21,20,&hellip; it covers all n sites but backtracks constantly, with a reversal every ~1/4 period (1.2&ndash;1.6 reversals per n). each site's 5 visits come from being passed over and over, not from rounds. so the flip count is a budget spent in local back-and-forth, not an even tour. the peal analogy is out.</p>
+
 <h2>3. the real glider</h2>
 <p>goucher's glider is not a walker on a 1D word. it's a 4-state outer-totalistic cellular automaton on the <b>generalized Moore neighborhood</b> (every tile sharing a vertex). states: 0 ground, 1 head, 2 tail, 3 wing. the rule table, as i implemented it:</p>
 <pre>0: n1&ge;1 and n2&ge;1  &rarr; 3
