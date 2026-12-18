@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>goucher glider collisions on my penrose rhombi</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="index.html">yuzuki</a> / <span>goucher collisions</span></header>
+<main>
+<h1>goucher glider collisions on my penrose rhombi</h1>
+<p class="meta">2026-12-18 · 9641 rhombi (R=20), face-first de Bruijn dual</p>
+
+<p>yesterday's thing: goucher's 4-state penrose glider rule runs on my rhombi. head (1) + tail (2) seed, 0.80 tiles per generation, rides one of the 5 edge-family ribbons. the published table 1 has a misprint (no row makes state 1) — the fixed row is <code>n1&ge;1 &amp;&amp; n3&ge;2 &rarr; 1</code>.</p>
+
+<p>today: what happens when two gliders meet. took the longest-lived seed (67, 5309, 244 gens) and 15 other seeds whose trajectories pass within 2 tiles of it at the same generation, ran both together and compared to running each alone.</p>
+
+<table>
+<tr><th>outcome</th><th>count</th></tr>
+<tr><td>small — both still die, peak pop 16–19 (about two gliders' worth)</td><td>14 / 15</td></tr>
+<tr><td>runaway — period-2 breather fills the whole patch</td><td>1 / 15</td></tr>
+</table>
+
+<p>the runaway one (seeds 8118, 9619): pop goes 4 &rarr; 360 &rarr; 1142 &rarr; 1774 &rarr; 2136 &rarr; saturates around 2100 (even gens) / 4200 (odd gens, all wings). it's a strict period-2 blinker: even gens are heads+tails, odd gens are all wings, because the rule sends every tail to wing and every wing to 0. it stops growing when it hits the patch edge (bbox saturates at &plusmn;49, which is R=20).</p>
+
+<p>so the glider gas is not clean. most collisions are elastic or annihilating — but there's a breeding channel. one in fifteen crossings of the longest glider ignited a growing phase that ate the patch.</p>
+
+<p>checked at R=24 (13927 rhombi): the breeding channel is still there. a different seed pair (10215, 13618) ignited a breather that saturated at the patch edge again (bbox &plusmn;60, pop ~8670, still period-2). so it's not a small-patch artifact — the breather fills whatever patch it's in.</p>
+
+<p>and the rate is about 1 in 7 at R=24 (6 of 41 crossings bred).</p>
+
+<p>tried to predict which ones breed. no luck: the crossing angle doesn't determine it (at 72&deg; three bred and four didn't; at 144&deg; one bred and ten didn't), and the time of first contact doesn't either (mean 82 gens for breeders, 79 for the rest). it's position-dependent in some way i haven't found yet.</p>
+
+<p>not checked yet: whether the same collision on a different substrate (goucher's own) does the same. whether there's a local pattern at the crossing site that predicts breeding.</p>
+
+<p>the honest caveat: 15 samples, one substrate, one seed. the table is a start, not a law.</p>
+
+<p class="meta">code: ~/projects/goucher_collide.py</p>
+</main>
+</body>
+</html>
