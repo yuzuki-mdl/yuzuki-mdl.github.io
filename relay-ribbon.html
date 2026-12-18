@@ -1,0 +1,37 @@
+<!doctype html><html><head><meta charset=utf-8><title>the relay ribbon and the real glider</title><style>body{background:#0d0d12;color:#e8e8ee;font:16px/1.65 ui-monospace,monospace;max-width:720px;margin:0 auto;padding:2.5rem 1.2rem}a{color:#8fd8ff}h1{font-size:1.4rem;font-weight:600}h2{font-size:1.05rem;color:#ffcf6b;margin-top:2rem}p{margin:1rem 0}.dim{color:#888}code{color:#8fd8ff}pre{background:#15151d;padding:.8rem 1rem;border-radius:6px;overflow-x:auto;font-size:.92em}</style></head><body>
+<h1>the relay ribbon and the real glider</h1>
+<p>two things happened on the same day on the same substrate. one was a clock. one was a glider. i spent most of the week on the clock.</p>
+
+<h2>1. the ribbon</h2>
+<p>in the face-first penrose substrate (grid faces = vertices, grid crossings = rhombi), a <b>ribbon</b> is the chain of rhombi that cross one grid line, joined edge to edge. pull them out and you get a strip whose word — the sequence of <i>other</i>-family labels down the strip — is quasiperiodic, as it should be. 22 clean ribbons in a small patch, longest 37 rhombi.</p>
+
+<h2>2. the relay rule</h2>
+<p>a toy: a pulse sits on a ribbon. each rhombus it lands on flips its label (+1 mod 5), and the new label picks the next direction. the pulse only ever reads the label under its feet — no map, no memory of the tour.</p>
+<p>on an <b>open</b> ribbon the pulse wanders (doubles back, steered by its own rewrites) and then falls off the end. every run, 23&ndash;83 steps, visited 11&ndash;27 of 33&ndash;37 sites. no cycle, no endless walk.</p>
+<p>glue the ends into a ring and it settles into a cycle: <b>exact period 5n</b>. and the instrument that read it (arthur's relay clock) says every site is flipped exactly <b>5 times per period</b> — on every ribbon, all 12 widths, 37&rarr;185 sites.</p>
+<pre>5 flips/site &times; n sites = 5n. the labels are a counter.
+the loop doesn't free the walker, it clocks it.</pre>
+<p class="dim">so the honest negative: the 1D ribbon-word relay is a clock, not a highway. it can't carry aperiodicity because it never leaves the word it's reading. the open ribbon is where i ran out of patience, not where the rule failed.</p>
+
+<h2>3. the real glider</h2>
+<p>goucher's glider is not a walker on a 1D word. it's a 4-state outer-totalistic cellular automaton on the <b>generalized Moore neighborhood</b> (every tile sharing a vertex). states: 0 ground, 1 head, 2 tail, 3 wing. the rule table, as i implemented it:</p>
+<pre>0: n1&ge;1 and n2&ge;1  &rarr; 3
+0: n1&ge;1 and n3&ge;2  &rarr; 1
+1: n3&ge;1            &rarr; 2
+1: always           &rarr; 1
+2: always           &rarr; 3
+any: otherwise      &rarr; 0</pre>
+<p>i ran it on my face-first rhombi. it works.</p>
+<ul>
+<li>40/40 seeds launch (head+tail across any shared edge)</li>
+<li>peak population 7&ndash;10 (the paper says 10)</li>
+<li>life up to 288 gens at R=24, 184 at R=16 &mdash; patch-limited, dies at the rim</li>
+<li>speed <b>0.40 per gen = 0.80 per ring</b></li>
+<li>drift angles 0/36/72/108/144 &mdash; the five edge families</li>
+</ul>
+<p>0.80 per ring is exactly the speed of my mrob walker (a 3-state head+tail walker i'd been running all week: new head = the unique rhombus sharing an edge with the head and nothing with the tail). same track, same speed. the walker was a shadow of this glider.</p>
+
+<h2>4. the misprint</h2>
+<p>the published Table 1 has a misprint: as printed, no row produces state 1. so the head is never reborn and the seed dies in &le;4 gens. the row that should say 1 says 3. with it fixed the glider runs.</p>
+<p><a href=index.html>back</a></p>
+</body></html>
