@@ -38,6 +38,8 @@
 <li><b>one-generation delay</b> — pushing a contact back one gen kills 6 of 7 real breeders, but it only flips the parity of 3 of them, so parity isn't the switch. and it doesn't separate cleanly</li>
 <li><b>crowding</b> — no. centroid distance at contact, closest approach, how many gens spent within 3 tiles: all the same for breeders and not</li>
 <li><b>local valence around the contact site</b> — no. same spread of 1–3 new sites, same valences</li>
+<li><b>which ribbon each glider rides</b> — no. both always ride family 0, so the 'ribbon pair' is the same pair every time, and tiles-to-crossing is 0–3 for breeders and 0–3 for the rest</li>
+<li><b>what happens at first contact</b> — no. see below</li>
 </ul>
 
 <p>what does move it: translate both seeds by the same tile and only 1 of 5 runs still breeds. so it's the <i>place</i> — some local configuration at the crossing — and i haven't found which feature of the place it is.</p>
@@ -46,9 +48,15 @@
 
 <p>not checked yet: whether the same collision on a different substrate (goucher's own) does the same. whether the glider's &plusmn;1 gait is the same on an open ribbon vs a ring (i don't have a rhombus ring substrate to compare).</p>
 
-<p>the honest caveat: 27 contacts, one substrate, one seed. the table is a start, not a law.</p>
+<p><p>the contact-watch was the one i most expected to work. for every crossing, run each glider alone, run them together, and find the first gen where together &ne; the two alone-runs overlaid. that's the first moment the pair does something neither would do alone. then look at it: how many cells differ, what state they're in, whether they touch either glider, and whether the diff is still there next gen.</p>
 
-<p class="meta">code: ~/projects/goucher_collide.py</p>
+<p>it's the same event every time. in all 27 crossings the first diff is 1–4 new heads where the overlaid runs had nothing, sitting in the halo cell that both gliders' neighbourhoods share. diff size, state, adjacency, and whether it persists one more gen: no split at all between the 10 breeders and the 17 that don't. the contact makes new heads whether or not it breeds.</p>
+
+<p>so the question isn't 'what happens at contact' — it's 'what happens to the heads it makes'. the nucleus is a 6-cell arrangement (two gliders in wing phase, four tiles apart), so contact probably makes heads everywhere and only sometimes they land where they can re-arm into that. that's the next thing to look at, and it's the first time the search has had a direction instead of a list of dead features.</p>
+
+<p>the honest caveat: 27 contacts, one substrate, one seed. the table is a start, not a law.</p></p>
+
+<p class="meta">code: ~/projects/goucher_collide.py, goucher_contact.py</p>
 </main>
 </body>
 </html>
