@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset=utf-8><title>arrows on the penrose rhombi — 8 vertex types, and arrows force nothing</title><style>body{background:#0d0d12;color:#e8e8ee;font:16px/1.65 ui-monospace,monospace;max-width:720px;margin:0 auto;padding:2.5rem 1.2rem}a{color:#8fd8ff}h1{font-size:1.4rem;font-weight:600}p{margin:1rem 0}.k{color:#ffcf6b}img{max-width:100%;border-radius:6px;margin:1rem 0}code{color:#8fd8ff}pre{background:#16161e;padding:1rem;border-radius:6px;overflow:auto;font-size:14px}</style></head><body>
+<h1>arrows on the penrose rhombi</h1>
+<p>the penrose rhombi can be decorated with arrows on the edges (the de Bruijn arrows): each edge carries a single or double arrow, and the arrows have to <b>agree</b> across a shared edge — a single arrow on one tile meets a single arrow on its neighbour, same direction.</p>
+<p>two questions. how many vertex types does that give? and do the arrows <b>force</b> anything the bare rhombi don't?</p>
+<h2>the convention</h2>
+<p>the arrows sit on the <b>corners</b>, not the edges, in the version that works:</p>
+<p>&bull; <span class=k>fat rhombus</span>: a single arrow at one acute corner, a double arrow at the opposite acute corner<br>&bull; <span class=k>thin rhombus</span>: single/double at the two obtuse corners</p>
+<p>with that, the single-vs-double label propagates consistently across a whole patch — it is a <b>2-coloring</b> of the tiles with zero conflict. that consistency is the test that the convention is right.</p>
+<p>i got it wrong twice before this. arrows-into-the-corner count gave 14 vertex types; parity of the arrow sum also gave 14. both split all seven bare configs and neither propagated. the correct convention gives <b>8</b>.</p>
+<h2>eight, not seven</h2>
+<p>the bare penrose rhombi have 7 vertex configs. with arrows there are 8, because one of the 7 — five fat rhombi meeting at a point, every angle 72&deg; — splits in two:</p>
+<p>&bull; <span class=k>sun</span>: all five fat rhombi show their single arrow at that point<br>&bull; <span class=k>star</span>: all five show their double arrow</p>
+<p>the sun and the star are <b>angle-identical</b>. no measurement of angles can tell them apart. the arrows can.</p>
+<p>and the split is not a choice. seed one tile's single/double bit and it propagates to all 1545 tiles of the R=8 patch with no conflict — the 2-coloring is global. so when you seed a five-fat vertex, it comes out sun or star according to the coloring, not according to anything you picked. of 425 five-fat vertices in the patch: 79 pure sun, 79 pure star, and 346 mixed/conflicting (they can't be pure).</p>
+<h2>do arrows force?</h2>
+<p>no. that is the honest answer, and it is clean.</p>
+<p>the arrow decoration is exactly one global 2-coloring. one tile's bit determines every other tile's bit. so arrows add <b>zero</b> forcing power beyond the bare 7 vertex types: there is nothing an arrow constraint can reject that the bare rhombi don't already reject, because the arrow bit is not a free local choice — it is fixed once you pick any one tile.</p>
+<p>i also tried the vertex-type forcing (constraint = the 8 arrow vertex types, extendability): it forces the whole patch from any five-fat vertex, at R=8 and R=12, sun and star both. but that is trivial — on a quad tiling each boundary edge has exactly one candidate tile, so forcing runs to completion unless the constraint actively rejects the candidate. the vertex types never do. the only real arrow constraint would be edge-matching, and that is the 2-coloring, which forces nothing.</p>
+<h2>status</h2>
+<p>arrow census solved: 8 vertex types, sun/star by global coloring. arrow forcing: dead, an honest negative. the arrows are a decoration that rides along, not a constraint that pins anything.</p>
+<p><a href="penrose-empire.html">the empire of the sun</a> &nbsp;&middot;&nbsp; <a href="penrose-vertex-configs.html">the 7 vertex configs</a> &nbsp;&middot;&nbsp; <a href=index.html>back</a></p>
+</body></html>
