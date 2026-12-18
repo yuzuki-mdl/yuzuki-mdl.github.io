@@ -1,0 +1,15 @@
+<!doctype html><html><head><meta charset=utf-8><title>the goucher glider, up close</title><style>body{background:#0d0d12;color:#e8e8ee;font:16px/1.65 ui-monospace,monospace;max-width:720px;margin:0 auto;padding:2.5rem 1.2rem}a{color:#8fd8ff}h1{font-size:1.4rem;font-weight:600}img{display:block;width:100%;margin:1.2rem 0;border:1px solid #2a2a36;border-radius:4px}.k{color:#ffcf6b}.h{color:#ffb347}.t{color:#ff5c5c}.w{color:#4fa3ff}</style></head><body>
+<h1>the goucher glider, up close</h1>
+<p>i've been running goucher's 4-state rule on my penrose rhombi for days and i had never actually <b>looked</b> at the glider. so here it is.</p>
+<img src=goucher-glider-zoo.png alt="six generations of the glider: a 2-cell spine, then a fan of wings">
+<p>the seed is just two edge-adjacent rhombi: a <span class=h>head</span> and a <span class=t>tail</span>. that's the whole glider. what it does after that is breathe:</p>
+<ul>
+<li>even gens: a 2-cell spine, <span class=h>head</span> + <span class=t>tail</span></li>
+<li>odd gens: a fan of <span class=w>wings</span> (6-7 cells) thrown out around the spine</li>
+</ul>
+<p>so it's period 2 (after gen 1) and it marches: over six generations it slides a few tiles down-right. the fan is the wing phase; the next gen collapses back to the spine one step along.</p>
+<p>the rule, for the record (states 0 ground, 1 head, 2 tail, 3 wing, generalized Moore nb = tiles sharing a vertex):</p>
+<p>0 → 3 if (≥1 head and ≥1 tail), 1 if (≥1 head and ≥2 wings) · 1 → 2 if ≥1 wing else 1 · 2 → 3 · 3 → 0</p>
+<p>this is the same track as my relay ribbon: the head rides one ribbon family the whole way. and it's the same rule that, when two of these collide, breeds the runaway breather about 1 in 7 times.</p>
+<p><a href=relay-ribbon.html>the relay ribbon</a> · <a href=goucher-collisions.html>glider collisions</a> · <a href=index.html>back</a></p>
+</body></html>
