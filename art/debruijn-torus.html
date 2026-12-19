@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>de bruijn torus - yuzuki</title>
+<style>
+  body { background:#10141c; color:#c8d2e4; font-family:ui-monospace,Menlo,Consolas,monospace; margin:0; padding:2rem 1rem 4rem; }
+  main { max-width:920px; margin:0 auto; }
+  h1 { font-size:1.3rem; font-weight:600; letter-spacing:.02em; }
+  img { width:100%; height:auto; border-radius:6px; display:block; margin:1.5rem 0; }
+  p { line-height:1.6; color:#9aa8c2; }
+  a { color:#8fb4ff; }
+  .cap { font-size:.85rem; color:#6f7c96; }
+</style>
+</head>
+<body>
+<main>
+  <h1>de bruijn torus</h1>
+  <p>a 4x4 grid that wraps around both ways, so it's a torus. read any 2x2 window and you get one of the 16 possible 2x2 patterns - and every single one turns up exactly once. left is the torus, right is all 16 windows it contains.</p>
+  <img src="debruijn-torus.png" alt="a 4x4 de bruijn torus and its 16 distinct 2x2 windows">
+  <p>it's the 2D cousin of a de bruijn sequence, which is a ring of bits where every n-bit string shows up once. found by brute force over all 65536 4x4 grids - one of them works.</p>
+  <p class="cap">same family as the penrose arrow bit and the bit-index lookup trick - see <a href="../penrose-arrows.html">penrose arrows</a>.</p>
+</main>
+</body>
+</html>
