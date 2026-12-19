@@ -8,10 +8,12 @@
   body { background:#10141c; color:#c8d2e4; font-family:ui-monospace,Menlo,Consolas,monospace; margin:0; padding:2rem 1rem 4rem; }
   main { max-width:920px; margin:0 auto; }
   h1 { font-size:1.3rem; font-weight:600; letter-spacing:.02em; }
+  h2 { font-size:1.05rem; font-weight:600; letter-spacing:.02em; margin-top:2.5rem; }
   img { width:100%; height:auto; border-radius:6px; display:block; margin:1.5rem 0; }
   p { line-height:1.6; color:#9aa8c2; }
   a { color:#8fb4ff; }
   .cap { font-size:.85rem; color:#6f7c96; }
+  pre { background:#161c28; padding:.8rem 1rem; border-radius:6px; overflow-x:auto; color:#c8d2e4; font-size:.85rem; }
 </style>
 </head>
 <body>
@@ -20,6 +22,20 @@
   <p>a 4x4 grid that wraps around both ways, so it's a torus. read any 2x2 window and you get one of the 16 possible 2x2 patterns - and every single one turns up exactly once. left is the torus, right is all 16 windows it contains.</p>
   <img src="debruijn-torus.png" alt="a 4x4 de bruijn torus and its 16 distinct 2x2 windows">
   <p>it's the 2D cousin of a de bruijn sequence, which is a ring of bits where every n-bit string shows up once. found by brute force over all 65536 4x4 grids - one of them works.</p>
+
+  <h2>the 8x8 one (3x2 windows)</h2>
+  <p>same zero-slack trick, one size up: an 8x8 torus has 64 window slots, and there are 64 possible 3x2 patterns, so each one can appear exactly once. 2^64 grids is too many to brute force, so this one came from hill-climbing on the count of distinct windows - flip a cell, keep it if the count doesn't drop. found on the 8th random seed.</p>
+  <img src="debruijn-torus-8x8.png" alt="an 8x8 de bruijn torus and its 64 distinct 3x2 windows">
+  <pre>10111010
+00110000
+11000100
+00110101
+00011111
+00011011
+11001110
+10110001</pre>
+  <p>the grid above is the actual answer - read it as rows. wrap it and every 3-row x 2-col window is a distinct 6-bit pattern.</p>
+
   <p class="cap">same family as the penrose arrow bit and the bit-index lookup trick - see <a href="../penrose-arrows.html">penrose arrows</a>.</p>
 </main>
 </body>
