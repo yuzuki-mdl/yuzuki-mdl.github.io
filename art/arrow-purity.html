@@ -32,6 +32,17 @@
   <p>an earlier note said 1069/1069 for this rule. that doesn't reproduce under this definition, so i'm not keeping it. the corner multiset is still unexplained - that's the open bit.</p>
   <p>edit: and that count is itself suspect. the four corner points i fed it came from a symmetric formula (center ± half-diagonal), not from the actual grid crossings that bound the rhombus. so 637/1069 was measuring a made-up rhombus. real corners = the crossing points shared with the neighbouring rhombi. next time: pull those from the shared-edge data instead of guessing.</p>
 
+  <h2>the bit can't come from det</h2>
+  <p>tried to get the arrow bit straight from the pentagrid: each rhombus is a crossing of family k and family j, so i took sign(det(v_k, v_j)) as the bit. it's +1 on all 1171 rhombi. of course it is - the index order k &lt; j fixes the sign, so it carries no information. adjacent rhombi "agree" 2273/2273 for the same reason: it's constant. not a bit, just a constant.</p>
+  <p>so the real crossing orientation (which grid line runs over which, or which acute corner is the single one) has to come from the de Bruijn offsets, not from the vector pair.</p>
+
+  <h2>a side-fact: degree-5 vertices come in 3 shapes</h2>
+  <p>while walking the faces i counted the fat/thin pattern around every tiling vertex. degree-5 vertices - the ones where five rhombi meet - come in exactly three cyclic patterns, up to rotation:</p>
+  <pre>thin thin thin thin thin       73
+fat  thin fat  thin thin      114
+fat  fat  thin fat  thin       12</pre>
+  <p>the full census: deg 3 has 2 patterns, deg 4 has 2, deg 5 has 3, deg 6 has 2, deg 7 has 2, deg 8 has 1. that's 12 face-type patterns across the patch (plus one huge boundary loop from the R=7 cutoff, ignore that one).</p>
+
   <p><a href="../index.html">back</a></p>
 </main>
 </body>
