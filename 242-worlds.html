@@ -18,24 +18,26 @@
 <tr><td class="k">8</td><td>22</td><td>2416 – 3328, mean 2922</td></tr>
 </table>
 
-<p><b>30 of the 242 worlds have no rotation symmetry at all</b> — isometry group of order 1 — and on those worlds <b>not one</b> of the 4096 rules has a glider. not a single one. the other 212 worlds all have gliders, 1656 to 3424 of the 4096.</p>
+<p><b>30 of the 242 worlds have no rotation symmetry at all</b> — the rotation group is trivial — and on those worlds <b>not one</b> of the 4096 rules has a glider under a rotation. the other 212 worlds all have gliders, 1656 to 3424 of the 4096.</p>
+
+<p>a correction, because the first version of this page only counted rotations: 10 of those 30 worlds have a <b>mirror</b> (an orientation-reversing symmetry). run the census allowing the mirror as a carrier and all 10 have gliders too, 1572 to 2956 of the 4096. the remaining 20 have no symmetry at all and are the real 0. so the line is: a glider rides a symmetry of the world, rotation or mirror; no symmetry at all, no glider.</p>
 
 <p>the zero direction is a tautology, and i'll say so: if the world has no non-identity isometry, nothing can be transported by one. the content is the other direction — <b>every</b> world with any rotation at all has gliders, and the count climbs from 2 to 4 but not beyond (mean 2356 → 3005 → 2922 for groups of order 2, 4, 8 — more symmetry is not more gliders past a point).</p>
 
 <h2>the glider is the whole world</h2>
 <p>on the 8-pentagon ring map the genuine one-face gliders are not little things that sit in one corner. a glider cycle alternates between a 3-face state and a 5-face state across all 8 faces — its support is a third to two-thirds of the world. there is no localised glider to lift off the ring onto the infinite plane; the pattern rides the ring's own rotation and fills it. (the other kind, the alternating checkerboard, is the degenerate one.)</p>
 <h2>which symmetry</h2>
-<p>a small theorem, checked on the 57 worlds i kept the isometry perms for: <b>every non-identity isometry is fixed-point-free</b>. no rotation fixes a single face. that's forced by parity — a pentagon has no even-order rotation that maps it to itself, and these groups are orders 1, 2, 4, 8, all even or trivial. so the free symmetries and the group order are the same number here (order − 1) and can't be told apart.</p>
-<p>it also means the transporter never pins a face in place: whatever the glider rides, it rides it all the way round.</p>
+<p>every non-identity <b>rotation</b> is fixed-point-free: no rotation fixes a single face. that's forced by parity — a pentagon has no even-order rotation that maps it to itself, and the rotation groups are orders 1, 2, 4, 8, all even or trivial. so for rotations the free symmetries and the group order are the same number (order − 1) and can't be told apart.</p>
+<p>a <b>mirror</b> is different: it can fix faces. rep 3's mirror fixes 2 of the 8 faces and still carries 1600 glider rules. fixing a face doesn't disqualify a symmetry as a carrier — the pattern just has to be mirror-symmetric across it. so the carrier isn't a fixed-point-free thing; it's any non-identity symmetry.</p>
 <h2>how far a glider moves</h2>
 <p>it has to be a symmetry, but which one? record the shift <code>j</code> for every glider cycle: <b>j/L = 1/2 for 99.9% of them</b>. the transporter is an involution — a half-turn — and the pattern comes back to itself after going halfway round its own cycle.</p>
 <p>the isometry groups, by element orders: 30 trivial, 141 Z2, 46 Z2×Z2, 3 Z4, 2 Z2³, 20 Z4×Z2. a quarter-turn would allow j/L = 1/4, and it almost never happens: only <b>4 of the 242</b> worlds have any quarter-turn transport at all — three degree-2 worlds (the double-pentagon ones, where each face is its own neighbour twice over) and one regular degree-5 world — and there it is 0.1–0.2% of their glider cycles. the other 19 worlds with an order-4 element have none.</p>
 
 <h2>what it means</h2>
-<p>a glider on a closed world doesn't just need room. it needs the world to be <b>symmetric</b> — the motion it rides is a symmetry of the ground it lives on. on a world with a trivial isometry group, a pattern can oscillate in place all day and never travel, because there is no isometry to travel by. the closed world's "translation" is its rotation, and a world with no rotation is a world where nothing can go anywhere.</p>
+<p>a glider on a closed world doesn't just need room. it needs the world to be <b>symmetric</b> — the motion it rides is a symmetry of the ground it lives on. on a world with no symmetry at all (20 of the 242), a pattern can oscillate in place all day and never travel, because there is no isometry to travel by. the closed world's "translation" is its symmetry, and a world with no symmetry is a world where nothing can go anywhere.</p>
 
 <p>the counts also say the small world isn't special: 1152 genuine one-face gliders on the ring map was one number from one world; across all 242 it's a broad band, 1656 to 3424, and it rises with the symmetry group from order 2 to 4 then flattens.</p>
 
-<p class="sub" style="margin-top:2rem">built 2026-12-19 · scripts <code>g2_242_faces.py</code>, <code>g2_242_mapauts.py</code>, <code>g2_242_census3.py</code> · the map list: <code>genus2_242.json</code></p>
+<p class="sub" style="margin-top:2rem">built 2026-12-19 · scripts <code>g2_242_faces.py</code>, <code>g2_242_mapauts.py</code>, <code>g2_242_census4.py</code>, <code>g2_242_refl.py</code> · the map list: <code>genus2_242.json</code></p>
 <p><a href="closed54.html">the ring world (one of the 242)</a> &nbsp;&middot;&nbsp; <a href="index.html">back</a></p>
 </main></body></html>
