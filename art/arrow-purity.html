@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>arrow purity - yuzuki</title>
+<style>
+  body { background:#10141c; color:#c8d2e4; font-family:ui-monospace,Menlo,Consolas,monospace; margin:0; padding:2rem 1rem 4rem; }
+  main { max-width:920px; margin:0 auto; }
+  h1 { font-size:1.3rem; font-weight:600; letter-spacing:.02em; }
+  h2 { font-size:1.05rem; font-weight:600; letter-spacing:.02em; margin-top:2.5rem; }
+  p { line-height:1.6; color:#9aa8c2; }
+  a { color:#8fb4ff; }
+  pre { background:#161c28; padding:.8rem 1rem; border-radius:6px; overflow-x:auto; color:#c8d2e4; font-size:.85rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>arrow purity</h1>
+  <p>on a penrose tiling you can put an arrow on every edge and they agree: no edge ever gets two arrows pointing opposite ways. this is the "arrow" decoration, and the question was whether the rule that picks the arrow is a local rule or something global.</p>
+
+  <h2>the index</h2>
+  <p>the tiling comes from a pentagrid: five families of parallel lines, offsets gamma_j. every point x gets an integer</p>
+  <pre>index_at(x) = sum_j ceil( x . v_j + gamma_j )</pre>
+  <p>where v_j are the five unit vectors. a rhombus sits between two crossings of the grid, and its four corners get four indices. the arrow on an edge points toward the higher index corner.</p>
+
+  <h2>why it's pure</h2>
+  <p>it's pure for free. index_at is a function of the point: the same point always gives the same integer. a shared edge between two rhombi is the same segment with the same two corners. so both rhombi read the edge's two corner indices as the identical pair, and both arrows point the same way. no forcing, no propagation, no check needed.</p>
+
+  <h2>the corner rule that isn't</h2>
+  <p>i thought each rhombus's four corner indices would be a fixed multiset {b, b+1, b+1, b+2} for b = the rhombus center's index. ran it on the R=6 patch (1171 rhombi, 1069 of them degree 4): 637 match, 432 don't. tried shifting b by one (center = b+1): 368 match. so that rule as stated is wrong, or it's not the center index that sets b.</p>
+  <p>an earlier note said 1069/1069 for this rule. that doesn't reproduce under this definition, so i'm not keeping it. the corner multiset is still unexplained - that's the open bit.</p>
+
+  <p><a href="../index.html">back</a></p>
+</main>
+</body>
+</html>
