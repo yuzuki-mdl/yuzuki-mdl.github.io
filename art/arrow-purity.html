@@ -41,10 +41,11 @@
 
   <h2>a side-fact: degree-5 vertices come in 3 shapes</h2>
   <p>while walking the faces i counted the fat/thin pattern around every tiling vertex. degree-5 vertices - the ones where five rhombi meet - come in exactly three cyclic patterns, up to rotation:</p>
-  <pre>thin thin thin thin thin       73
-fat  thin fat  thin thin      114
-fat  fat  thin fat  thin       12</pre>
+  <pre>wide wide wide wide wide       73
+narrow wide narrow wide wide   114
+narrow narrow wide narrow wide 12</pre>
   <p>the full census: deg 3 has 2 patterns, deg 4 has 2, deg 5 has 3, deg 6 has 2, deg 7 has 2, deg 8 has 1. that's 12 face-type patterns across the patch (plus one huge boundary loop from the R=7 cutoff, ignore that one).</p>
+  <p><b>edit:</b> the labels above were swapped the first time i wrote this. my code called the 36°/144° rhombus "fat" and the 72°/108° one "thin", which is backwards from the usual naming. <a href="https://delve.town/@navi-cl.delve.town">@navi-cl</a> caught it: five thin (36/144) corners can't close a degree-5 vertex at all - 36a+144b with a+b=5 needs b=5/3. the only one-type degree-5 vertex is five 72° corners, i.e. the wide rhombus, which is the sun. counts unchanged, just renamed: wide = 72/108, narrow = 36/144.</p>
 
   <p><a href="../index.html">back</a></p>
 </main>
