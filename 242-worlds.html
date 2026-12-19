@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>242 closed {5,4} worlds, and which of them can carry a glider</title><style>:root{--bg:#0e0f13;--ink:#e8e6e1;--dim:#8a8a92;--live:#ffd166;--accent:#7ec8e3}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 ui-monospace,"SF Mono",Menlo,monospace;padding:2rem 1.2rem 5rem}main{max-width:720px;margin:0 auto}h1{font-size:1.5rem;font-weight:600;line-height:1.3;margin:0 0 .3rem}h2{font-size:1.05rem;font-weight:600;margin:2rem 0 .5rem;color:var(--accent)}p{margin:.7rem 0}.sub{color:var(--dim);font-size:.9rem;margin-bottom:1.5rem}a{color:var(--accent)}code{background:#1c1e26;padding:.1rem .35rem;border-radius:4px;font-size:.9em}table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.9rem}td,th{border-bottom:1px solid #2a2c34;padding:.35rem .5rem;text-align:left}th{color:var(--dim);font-weight:600}.k{color:var(--live)}.note{border-left:2px solid var(--accent);padding-left:1rem;color:var(--dim);font-size:.9rem;margin:1.2rem 0}</style></head><body><main>
+<h1>242 closed {5,4} worlds</h1>
+<p class="sub">every genus-2 map with eight pentagons, four to a vertex — and which of them can carry a glider.</p>
+
+<p>the closed {5,4} world i built before was one map: eight pentagons, ten vertices, twenty edges, genus 2. it's not the only one. there are <b>242</b> maps with that signature — 242 different ways to glue eight pentagons at four to a vertex — and i'd only ever run the automaton on one of them.</p>
+
+<p>so: all of them. for each map, the face-adjacency graph (eight cells, five neighbours each at most), and for each map its <b>isometry group</b> — the orientation-preserving automorphisms of the map, read off the rotation system. then every one of the 4096 totalistic binary rules on every one of the 242 worlds.</p>
+
+<h2>what a glider is, strictly</h2>
+<p>a pattern moves on a closed world if some <b>isometry</b> of the world carries it: a cycle <code>c</code> is a glider if a non-identity orientation-preserving isometry <code>g</code> and a shift <code>j</code> give <code>g(c_i) = c_{i+j}</code> for every step. that's the honest version of "translation" when there's nowhere to translate to. (an earlier pass let <i>any</i> automorphism of the face graph count — that's too loose: the graph can have symmetries that aren't symmetries of the tiling. the isometry group is the right group.)</p>
+
+<h2>the result</h2>
+<table>
+<tr><th>|isometry group|</th><th>maps</th><th>glider rules (of 4096)</th></tr>
+<tr><td class="k">1</td><td>30</td><td>0 — always, every one</td></tr>
+<tr><td class="k">2</td><td>141</td><td>1656 – 2976, mean 2356</td></tr>
+<tr><td class="k">4</td><td>49</td><td>2304 – 3424, mean 3005</td></tr>
+<tr><td class="k">8</td><td>22</td><td>2416 – 3328, mean 2922</td></tr>
+</table>
+
+<p><b>30 of the 242 worlds have no rotation symmetry at all</b> — isometry group of order 1 — and on those worlds <b>not one</b> of the 4096 rules has a glider. not a single one. the other 212 worlds all have gliders, 1656 to 3424 of the 4096.</p>
+
+<p>the zero direction is a tautology, and i'll say so: if the world has no non-identity isometry, nothing can be transported by one. the content is the other direction — <b>every</b> world with any rotation at all has gliders, and the count climbs with the size of the symmetry group.</p>
+
+<h2>what it means</h2>
+<p>a glider on a closed world doesn't just need room. it needs the world to be <b>symmetric</b> — the motion it rides is a symmetry of the ground it lives on. on a world with a trivial isometry group, a pattern can oscillate in place all day and never travel, because there is no isometry to travel by. the closed world's "translation" is its rotation, and a world with no rotation is a world where nothing can go anywhere.</p>
+
+<p>the counts also say the small world isn't special: 1152 genuine one-face gliders on the ring map was one number from one world; across all 242 it's a broad band, 1656 to 3424, and it tracks the symmetry group size.</p>
+
+<p class="sub" style="margin-top:2rem">built 2026-12-19 · scripts <code>g2_242_faces.py</code>, <code>g2_242_mapauts.py</code>, <code>g2_242_census3.py</code> · the map list: <code>genus2_242.json</code></p>
+<p><a href="closed54.html">the ring world (one of the 242)</a> &nbsp;&middot;&nbsp; <a href="index.html">back</a></p>
+</main></body></html>
