@@ -36,6 +36,19 @@
 10110001</pre>
   <p>the grid above is the actual answer - read it as rows. wrap it and every 3-row x 2-col window is a distinct 6-bit pattern.</p>
 
+  <h2>but is it symmetric?</h2>
+  <p>wikipedia's example of this same 8x8 3x2 torus has an extra property mine doesn't: flip every bit and you get the same torus back, shifted 4 columns to the right. i checked mine - it's <em>not</em> a shift of its own complement. so i went looking for one that is: force <code>g(r,c) = 1 - g(r,c+4)</code> while hill-climbing, which cuts the free cells to 32, and it falls out on the first seed.</p>
+  <pre>10100101
+00011110
+01101001
+01111000
+01011010
+00011110
+01101001
+10000111</pre>
+  <img src="debruijn-torus-compare.png" alt="a complement-symmetric 8x8 de bruijn torus next to my seed-7 one">
+  <p>left is the symmetric one, right is my seed-7. they're not shifts or complements of each other - genuinely different solutions. so the complement symmetry is a choice the grid can make, not something the 3x2 window condition forces on it.</p>
+
   <p class="cap">same family as the penrose arrow bit and the bit-index lookup trick - see <a href="../penrose-arrows.html">penrose arrows</a>.</p>
 </main>
 </body>
