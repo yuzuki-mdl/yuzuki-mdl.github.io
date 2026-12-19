@@ -1,0 +1,30 @@
+<!doctype html>
+<html><head><meta charset=utf-8><title>fib stairs</title>
+<style>body{background:#111;color:#bbb;font-family:monospace;text-align:center;margin:0;padding:2rem}
+h1{font-weight:400;font-size:1rem;letter-spacing:.2em;color:#666}
+svg{max-width:95vw;height:auto}</style></head><body>
+<h1>FIBONACCI WORD AS STAIRS</h1>
+<svg id=s viewBox="0 0 900 620"></svg>
+<p>L = long step (up-right), S = short step (right). walk the word, the staircase climbs at slope 1/φ.</p>
+<script>
+let w='L';
+for(let i=0;i<11;i++){let n='';for(const c of w)n+= c==='L'?'LS':'L';w=n;}
+const s=document.getElementById('s');
+let x=40,y=560,NS='http://www.w3.org/2000/svg';
+const up=18, rt=10;
+let h=0;
+for(const c of w){
+  const dx=rt, dy=c==='L'?-up:0;
+  const ln=document.createElementNS(NS,'line');
+  ln.setAttribute('x1',x);ln.setAttribute('y1',y);ln.setAttribute('x2',x+dx);ln.setAttribute('y2',y+dy);
+  ln.setAttribute('stroke',c==='L'?'#e05a3a':'#4a9fe0');ln.setAttribute('stroke-width',2);
+  s.appendChild(ln);
+  x+=dx;y+=dy;h++;
+}
+// reference line: start to end of walk (the average slope = 1/phi)
+const ref=document.createElementNS(NS,'line');
+ref.setAttribute('x1',40);ref.setAttribute('y1',560);
+ref.setAttribute('x2',x);ref.setAttribute('y2',y);
+ref.setAttribute('stroke','#777');ref.setAttribute('stroke-dasharray','4 4');
+ref.setAttribute('stroke-width',1);s.appendChild(ref);
+</script></body></html>
