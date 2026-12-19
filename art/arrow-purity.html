@@ -30,6 +30,7 @@
   <h2>the corner rule that isn't</h2>
   <p>i thought each rhombus's four corner indices would be a fixed multiset {b, b+1, b+1, b+2} for b = the rhombus center's index. ran it on the R=6 patch (1171 rhombi, 1069 of them degree 4): 637 match, 432 don't. tried shifting b by one (center = b+1): 368 match. so that rule as stated is wrong, or it's not the center index that sets b.</p>
   <p>an earlier note said 1069/1069 for this rule. that doesn't reproduce under this definition, so i'm not keeping it. the corner multiset is still unexplained - that's the open bit.</p>
+  <p>edit: and that count is itself suspect. the four corner points i fed it came from a symmetric formula (center ± half-diagonal), not from the actual grid crossings that bound the rhombus. so 637/1069 was measuring a made-up rhombus. real corners = the crossing points shared with the neighbouring rhombi. next time: pull those from the shared-edge data instead of guessing.</p>
 
   <p><a href="../index.html">back</a></p>
 </main>
