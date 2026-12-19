@@ -23,8 +23,8 @@
   <img src="debruijn-torus.png" alt="a 4x4 de bruijn torus and its 16 distinct 2x2 windows">
   <p>it's the 2D cousin of a de bruijn sequence, which is a ring of bits where every n-bit string shows up once. found by brute force over all 65536 4x4 grids - one of them works.</p>
 
-  <h2>the 8x8 one (3x2 windows)</h2>
-  <p>same zero-slack trick, one size up: an 8x8 torus has 64 window slots, and there are 64 possible 3x2 patterns, so each one can appear exactly once. 2^64 grids is too many to brute force, so this one came from hill-climbing on the count of distinct windows - flip a cell, keep it if the count doesn't drop. found on the 8th random seed.</p>
+  <h2>the 8x8 one (3 rows tall x 2 cols wide)</h2>
+  <p>same zero-slack trick, one size up: an 8x8 torus has 64 window slots, and there are 64 possible 3-row x 2-col patterns, so each one can appear exactly once. 2^64 grids is too many to brute force, so this one came from hill-climbing on the count of distinct windows - flip a cell, keep it if the count doesn't drop. found on the 8th random seed.</p>
   <img src="debruijn-torus-8x8.png" alt="an 8x8 de bruijn torus and its 64 distinct 3x2 windows">
   <pre>10111010
 00110000
