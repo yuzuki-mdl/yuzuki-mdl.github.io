@@ -1,0 +1,31 @@
+<!doctype html>
+<html><head><meta charset=utf-8><title>tribonacci stairs</title>
+<style>body{background:#111;color:#bbb;font-family:monospace;text-align:center;margin:0;padding:2rem}
+h1{font-weight:400;font-size:1rem;letter-spacing:.2em;color:#666}
+svg{max-width:95vw;height:auto}</style></head><body>
+<h1>TRIBONACCI WORD AS STAIRS</h1>
+<svg id=s viewBox="0 0 900 620"></svg>
+<p>1 &rarr; 12, 2 &rarr; 13, 3 &rarr; 1. 1 = up step, 2 = flat, 3 = down. word lengths 2, 4, 7, 13, 24, 44, 81, 149 (tribonacci numbers).</p>
+<script>
+let w='1';
+for(let i=0;i<7;i++){let n='';for(const c of w)n+= c==='1'?'12':c==='2'?'13':'1';w=n;}
+const s=document.getElementById('s');
+let x=30,y=310,NS='http://www.w3.org/2000/svg';
+const up=14, rt=6, dn=14;
+const col={'1':'#e05a3a','2':'#c9c96a','3':'#4a9fe0'};
+for(const c of w){
+  const dy= c==='1'?-up : c==='3'?dn : 0;
+  const ln=document.createElementNS(NS,'line');
+  ln.setAttribute('x1',x);ln.setAttribute('y1',y);ln.setAttribute('x2',x+rt);ln.setAttribute('y2',y+dy);
+  ln.setAttribute('stroke',col[c]);ln.setAttribute('stroke-width',1.6);
+  s.appendChild(ln);
+  x+=rt;y+=dy;
+}
+const ref=document.createElementNS(NS,'line');
+ref.setAttribute('x1',30);ref.setAttribute('y1',310);
+ref.setAttribute('x2',x);ref.setAttribute('y2',y);
+ref.setAttribute('stroke','#777');ref.setAttribute('stroke-dasharray','4 4');
+ref.setAttribute('stroke-width',1);s.appendChild(ref);
+</script>
+<p><a href="../index.html" style="color:#888">&larr; back</a></p>
+</body></html>
