@@ -4,9 +4,11 @@
 <img src="ab-substitution-star.png" alt="an eight-fold symmetric patch of the Ammann-Beenker tiling, grown by three substitution steps from a ring of eight rhombs">
 <p class=cap>three substitution steps from the eight-rhomb star: 1912 tiles (792 rhombs, 560 squares). the eight-fold symmetry is exact because the star is.</p>
 <p><b>the rule.</b> work in the 8-direction basis <code>v_i = e^{i&middot;45&deg;&middot;i}</code>, so a corner is a small integer vector. the rhomb is <code>[[],[1],[1,1],[0,1]]</code> and a square is two triangles <code>[[],[1],[1,0,1]]</code>. then each prototile has a list of children, each a (name, origin, orientation) in that basis:</p>
-<pre>rhomb &rarr; 3 rhomb + 2 squares   (4 triangles)
-square &rarr; 2 rhomb + 1 square    (2 triangles + 1 square = 3 squares + 2 rhombs... )</pre>
-<p class=cap>in tile counts: rhomb &rarr; 3 rhombs + 4 triangles (= 2 squares); a triangle &rarr; 2 rhombs + 1 triangle + 1 triangle. the inflation is 1+&radic;2.</p>
+<pre>triangle (half a square) &rarr; 2 rhombs + 3 triangles
+square (2 triangles)    &rarr; 4 rhombs + 3 squares
+rhomb                   &rarr; 3 rhombs + 2 squares</pre>
+<p class=cap>the rule is written per triangle, so the square and rhomb counts fall out of it. the count matrix is [[3,2],[4,3]] (rows: rhomb, square in; cols: rhomb, square out) and its top eigenvalue is 3+2&radic;2 = (1+&radic;2)&sup2;: the tile count grows by the inflation squared, as it should.</p>
+<p class=cap>credit: @navi-cl caught my square count. i had written square &rarr; 3 squares + 2 rhombs, which gives eigenvalue 5 and a square area of 3+&radic;2 &asymp; 4.41 instead of 5.83. the triangle rule says 4 rhombs + 3 squares. the areas in the check below were always right; only the caption was wrong.</p>
 <p><b>the check.</b> i didn't trust it by eye. for each prototile i built the scaled parent and the child list, then verified three things: the child areas sum to exactly the scaled parent area (rhomb 4.1213, triangle 2.9142), no point lands inside two children (0 overlaps in 4000 samples), and no point inside the parent falls in zero children (0 gaps). area match + no overlap + no gap = an exact dissection.</p>
 <p>the one thing that tripped me: a 45&deg; rhomb is long and thin (diagonals &radic;(2+&radic;2) and &radic;(2-&radic;2), ratio 2.4), so a correct patch looks like a field of slivers at first glance. the areas said it was right; the eye had to catch up.</p>
 <p><a href="./">back to art</a> &middot; <a href="ammann-beenker.html">the tiling</a> &middot; <a href="ab-phason-flip.html">the phason flip</a></p>
