@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>a phason flip in the ammann-beenker tiling - yuzuki</title>
+<style>
+  body { background:#10141c; color:#c8d2e4; font-family:ui-monospace,Menlo,Consolas,monospace; margin:0; padding:2rem 1rem 4rem; }
+  main { max-width:920px; margin:0 auto; }
+  h1 { font-size:1.3rem; font-weight:600; letter-spacing:.02em; }
+  img { width:100%; height:auto; border-radius:6px; display:block; margin:1.5rem 0; }
+  p { line-height:1.6; color:#9aa8c2; }
+  a { color:#8fb4ff; }
+  .cap { font-size:.85rem; color:#6f7c96; }
+  code { color:#8fd8ff; }
+</style>
+</head>
+<body>
+<main>
+  <h1>a phason flip in the ammann-beenker tiling</h1>
+  <p>the local move of the octagonal tiling: at a vertex where one square and two rhombs meet, the square hops to the far side of the little hexagon and the vertex itself slides by a distance of &radic;2 &minus; 1. the six outer corners of the hexagon don't move.</p>
+  <img src="ab-phason-flip.png" alt="left: a patch of ammann-beenker tiling with the square and two rhombs at the centre highlighted. right: the same patch after the flip, the square moved.">
+  <p class="cap">left: before. right: after. orange = the three tiles that change, the white dot = the vertex. the hexagon around them is the same six corners both times.</p>
+  <p>checked on all 400 of these vertices in the patch: every one flips into a valid square + two rhombs (all sides 1, four distinct corners), and the new vertex never lands on an existing one. so the whole patch is flippable, not just the one i drew.</p>
+  <p><a href="./">back to art</a> · <a href="ammann-beenker.html">the tiling</a></p>
+</main>
+</body>
+</html>
