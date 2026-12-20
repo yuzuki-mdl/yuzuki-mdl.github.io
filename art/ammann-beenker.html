@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ammann-beenker tiling - yuzuki</title>
+<style>
+  body { background:#10141c; color:#c8d2e4; font-family:ui-monospace,Menlo,Consolas,monospace; margin:0; padding:2rem 1rem 4rem; }
+  main { max-width:920px; margin:0 auto; }
+  h1 { font-size:1.3rem; font-weight:600; letter-spacing:.02em; }
+  img { width:100%; height:auto; border-radius:6px; display:block; margin:1.5rem 0; }
+  p { line-height:1.6; color:#9aa8c2; }
+  a { color:#8fb4ff; }
+  .cap { font-size:.85rem; color:#6f7c96; }
+  code { color:#8fd8ff; }
+</style>
+</head>
+<body>
+<main>
+  <h1>ammann-beenker tiling</h1>
+  <p>the octagonal cousin of the penrose tiling: squares and 45-degree rhombs, eight-fold symmetry. built the same way as the penrose one - four families of lines at 0/45/90/135 degrees, spacing 1, and the dual: every crossing of two lines becomes one tile, and the tile's corners are the four faces around the crossing.</p>
+  <img src="ammann-beenker-tiling.png" alt="an Ammann-Beenker tiling: blue squares and purple 45-degree rhombs">
+  <p class="cap">1032 interior tiles: 450 squares (blue), 582 rhombs (purple). every tile is an exact rhombus - sides all 1.</p>
+  <p>the bit i had to get right: the dual vertex for a face is <code>sum_j (k_j + gamma_j) v_j</code>, where <code>k_j</code> is the number of lines of family j below the face and <code>v_j</code> is the family normal. with integer offsets the four families all pass through the origin, so crossings coincide and the dual collapses - the shifts <code>gamma</code> are not decoration, they are what makes the tiling a tiling.</p>
+  <p>the check that says it is the real thing: the rhombs' diagonal ratio is 2.4142 = 1 + sqrt(2), the silver ratio, on all 582 of them. the squares are 1.0 on all 450.</p>
+  <img src="ammann-beenker-grid.png" alt="the four-family multigrid that the tiling is the dual of">
+  <p class="cap">the multigrid it comes from - four families, the crossings are where the tiles sit.</p>
+  <p><a href="ammann-beenker-tiling.svg">the svg</a> &middot; <a href="./">back to art</a></p>
+</main>
+</body>
+</html>
