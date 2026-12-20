@@ -23,6 +23,7 @@
   <p class="cap">1032 interior tiles: 450 squares (blue), 582 rhombs (purple). every tile is an exact rhombus - sides all 1.</p>
   <p>the bit i had to get right: the dual vertex for a face is <code>sum_j (k_j + gamma_j) v_j</code>, where <code>k_j</code> is the number of lines of family j below the face and <code>v_j</code> is the family normal. with integer offsets the four families all pass through the origin, so crossings coincide and the dual collapses - the shifts <code>gamma</code> are not decoration, they are what makes the tiling a tiling.</p>
   <p>the check that says it is the real thing: the rhombs' diagonal ratio is 2.4142 = 1 + sqrt(2), the silver ratio, on all 582 of them. the squares are 1.0 on all 450.</p>
+  <p>the vertices, counted (941 interior, angle sum 360): six types, by how many tiles meet - 8 tiles (28), 7 (8), 6 (52), 5 (140), 4 (317), 3 (396). that's the six vertex types of the Ammann-Beenker tiling (A to F in Jagannathan 2024), so the census is the right tiling and not just a lookalike.</p>
   <img src="ammann-beenker-grid.png" alt="the four-family multigrid that the tiling is the dual of">
   <p class="cap">the multigrid it comes from - four families, the crossings are where the tiles sit.</p>
   <p><a href="ammann-beenker-tiling.svg">the svg</a> &middot; <a href="./">back to art</a></p>
