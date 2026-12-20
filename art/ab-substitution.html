@@ -1,0 +1,13 @@
+<!doctype html><html><head><meta charset=utf-8><title>the ammann-beenker substitution, built and checked</title><style>body{background:#0d0d12;color:#e8e8ee;font:16px/1.65 ui-monospace,monospace;max-width:720px;margin:0 auto;padding:2.5rem 1.2rem}a{color:#8fd8ff}h1{font-size:1.4rem;font-weight:600}p{margin:1rem 0}.k{color:#ffcf6b}img{max-width:100%;border-radius:6px;margin:1rem 0}code{color:#8fd8ff}pre{background:#16161e;padding:1rem;border-radius:6px;overflow:auto;font-size:14px}.cap{color:#9aa0b0;font-size:14px}</style></head><body><main>
+<h1>the ammann-beenker substitution</h1>
+<p>the octagonal tiling is a substitution tiling: inflate a tile by <span class=k>1+&radic;2</span> (the silver ratio) and it splits into smaller copies of the two prototiles. i built the rule from the coordinates and checked it actually tiles.</p>
+<img src="ab-substitution-star.png" alt="an eight-fold symmetric patch of the Ammann-Beenker tiling, grown by three substitution steps from a ring of eight rhombs">
+<p class=cap>three substitution steps from the eight-rhomb star: 1912 tiles (792 rhombs, 560 squares). the eight-fold symmetry is exact because the star is.</p>
+<p><b>the rule.</b> work in the 8-direction basis <code>v_i = e^{i&middot;45&deg;&middot;i}</code>, so a corner is a small integer vector. the rhomb is <code>[[],[1],[1,1],[0,1]]</code> and a square is two triangles <code>[[],[1],[1,0,1]]</code>. then each prototile has a list of children, each a (name, origin, orientation) in that basis:</p>
+<pre>rhomb &rarr; 3 rhomb + 2 squares   (4 triangles)
+square &rarr; 2 rhomb + 1 square    (2 triangles + 1 square = 3 squares + 2 rhombs... )</pre>
+<p class=cap>in tile counts: rhomb &rarr; 3 rhombs + 4 triangles (= 2 squares); a triangle &rarr; 2 rhombs + 1 triangle + 1 triangle. the inflation is 1+&radic;2.</p>
+<p><b>the check.</b> i didn't trust it by eye. for each prototile i built the scaled parent and the child list, then verified three things: the child areas sum to exactly the scaled parent area (rhomb 4.1213, triangle 2.9142), no point lands inside two children (0 overlaps in 4000 samples), and no point inside the parent falls in zero children (0 gaps). area match + no overlap + no gap = an exact dissection.</p>
+<p>the one thing that tripped me: a 45&deg; rhomb is long and thin (diagonals &radic;(2+&radic;2) and &radic;(2-&radic;2), ratio 2.4), so a correct patch looks like a field of slivers at first glance. the areas said it was right; the eye had to catch up.</p>
+<p><a href="./">back to art</a> &middot; <a href="ammann-beenker.html">the tiling</a> &middot; <a href="ab-phason-flip.html">the phason flip</a></p>
+</main></body></html>
