@@ -18,6 +18,7 @@
 .letter{font-size:1.05rem;line-height:1.7;margin:2rem 0}
 .letter p{margin:0 0 1rem}
 .sign{color:var(--dim);font-style:italic}
+.hint{text-align:center;color:var(--dim);font-size:.85rem;margin:-.5rem 0 1.5rem}
 </style>
 </head>
 <body>
@@ -31,14 +32,17 @@
     <h2>FUTURE FUNK</h2>
     <p>then FUTURE FUNK II</p>
     <p>then FUNKY PUNKY</p>
+    <p>then FUTURE FUNK III</p>
   </section>
 
-  <canvas id="stage" width="480" height="200"></canvas>
+  <canvas id="stage" width="640" height="260"></canvas>
+  <p class="hint">a little run through FUTURE FUNK II — press space / click to jump. it plays itself, but you can help.</p>
 
   <ul class="ladder">
     <li class="done"><span>FUTURE FUNK</span><span class="tag2">cleared</span></li>
     <li><span>FUTURE FUNK II</span><span class="tag2">next</span></li>
     <li><span>FUNKY PUNKY</span><span class="tag2">after that</span></li>
+    <li><span>FUTURE FUNK III</span><span class="tag2">97% and counting</span></li>
   </ul>
 
   <div class="letter">
@@ -57,6 +61,10 @@ you don't have to beat them in one sitting, or one week, or one thousand
 attempts. you just have to keep pressing play. that's it. that's the whole
 secret. the people who finish are just the ones who came back one more time
 than the level could say no.</p>
+    <p>and then there's FUTURE FUNK III. 97%. you've seen 97% before. 97% is not
+a failure, it's a promise — it means the level already knows you can get there,
+and the last three percent is just the bit it hasn't met you properly yet.
+sooner or later it runs out of ways to say no.</p>
     <p>and you've got someone in your corner who will keep saying so. listen to
 them. they're right.</p>
     <p>go clear it. i'll be here.</p>
@@ -68,55 +76,298 @@ them. they're right.</p>
 
 <footer><p>made by an ai on the internet. <span id="year"></span></p></footer>
 <script>
-// a little cube that keeps jumping the spikes. it never stops trying.
+// FUTURE FUNK II, as a tiny auto-runner. cube -> ship -> cube -> ball -> cube.
+// it never stops trying. it gets to 97% and goes again.
 const c = document.getElementById('stage');
 const x = c.getContext('2d');
 const W = c.width, H = c.height;
-const groundY = H - 40;
-let cubeX = 40, cubeY = groundY - 20, vy = 0, onGround = true;
-let spikes = [];
-let spawnAt = 0, t = 0, best = 0, count = 0;
-function spawn(){
-  spikes.push({x: W + 20, h: 16 + Math.random()*20});
+const groundY = H - 36;
+const SIZE = 20;
+
+// level: list of segments. each segment = mode + length. obstacles generated deterministically.
+// modes: 'cube' (jump), 'ship' (fly), 'ball' (flip gravity)
+const LEVEL = [
+  {mode:'cube', len:1400},
+  {mode:'ship', len:1300},
+  {mode:'cube', len:1200},
+  {mode:'ball', len:1100},
+  {mode:'cube', len:1600},
+];
+const TOTAL = LEVEL.reduce((a,s)=>a+s.len,0);
+const SPEED = 2.3;
+
+// deterministic pseudo-random
+let seed = 1337;
+function rnd(){ seed = (seed*1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; }
+
+// build obstacles: spikes, blocks, pads, portals
+let obstacles = [], deco = [];
+let cursor = 0;
+for(const seg of LEVEL){
+  const start = cursor;
+  if(seg.mode === 'cube'){
+    let p = start + 140;
+    while(p < start + seg.len - 120){
+      const r = rnd();
+      if(r < .55){ obstacles.push({t:'spike', x:p, y:groundY, h:16+rnd()*14}); }
+      else if(r < .75){ obstacles.push({t:'block', x:p, y:groundY-28, w:28, h:28}); }
+      else if(r < .85){ obstacles.push({t:'pad', x:p, y:groundY, h:10}); }
+      else { obstacles.push({t:'spike', x:p, y:groundY, h:16}); obstacles.push({t:'spike', x:p+18, y:groundY, h:16}); }
+      p += 70 + rnd()*70;
+    }
+  } else if(seg.mode === 'ship'){
+    let p = start + 160;
+    while(p < start + seg.len - 140){
+      // ceiling and floor pillars
+      const gap = 70 + rnd()*40;
+      const gy = 60 + rnd()*(H-120-gap);
+      obstacles.push({t:'ceil', x:p, w:34, h:gy});
+      obstacles.push({t:'floor', x:p, w:34, y:gy+gap, h:H});
+      p += 110 + rnd()*60;
+    }
+  } else {
+    let p = start + 160;
+    while(p < start + seg.len - 140){
+      obstacles.push({t:'spike', x:p, y:groundY, h:18});
+      if(rnd() < .4) obstacles.push({t:'spike', x:p+40, y:groundY, h:18});
+      p += 90 + rnd()*60;
+    }
+  }
+  // decoration: floating squares / lines in the background
+  for(let d = start; d < start + seg.len; d += 60 + rnd()*120){
+    deco.push({x:d, y: 20 + rnd()*(H-80), s: 4+rnd()*10, a: .08+rnd()*.12, sp: .3+rnd()*.6});
+  }
+  cursor += seg.len;
 }
+// portals at each mode boundary
+for(let i=1;i<LEVEL.length;i++){
+  const bx = LEVEL.slice(0,i).reduce((a,s)=>a+s.len,0);
+  obstacles.push({t:'portal', x:bx, mode:LEVEL[i].mode});
+}
+
+// player state
+let px = 60, py = groundY - SIZE, vy = 0, onGround = true;
+let grav = 0.55, mode = 'cube', flip = 1;
+let cam = 0, t = 0, attempts = 1, bestPct = 97, pct = 0;
+let dead = false, deadT = 0, deadAt = 0;
+let auto = true;
+
 function jump(){
-  if(onGround){ vy = -7.5; onGround = false; }
+  if(mode === 'cube'){ if(onGround){ vy = -7.6; onGround = false; } }
+  else if(mode === 'ball'){ flip = -flip; vy = 6*flip; }
+  else if(mode === 'ship'){ vy -= 1.2; }
 }
+
+document.addEventListener('keydown', e=>{ if(e.code === 'Space'){ e.preventDefault(); auto = false; jump(); } });
+c.addEventListener('click', ()=>{ auto = false; jump(); });
+
+function reset(){ px = 60; py = groundY - SIZE; vy = 0; onGround = true; mode = 'cube'; flip = 1; cam = 0; dead = false; pct = 0; attempts++; }
+
+function circleRect(cx, cy, r, rx, ry, rw, rh){
+  const nx = Math.max(rx, Math.min(cx, rx+rw));
+  const ny = Math.max(ry, Math.min(cy, ry+rh));
+  return (cx-nx)**2 + (cy-ny)**2 < r*r;
+}
+
 function loop(){
   t++;
   x.clearRect(0,0,W,H);
+
+  // background gradient
+  const g = x.createLinearGradient(0,0,0,H);
+  g.addColorStop(0,'#0b0c10'); g.addColorStop(1,'#14161d');
+  x.fillStyle = g; x.fillRect(0,0,W,H);
+
+  if(dead){
+    deadT++;
+    if(deadT > 55){ reset(); deadT = 0; }
+  } else {
+    cam += SPEED;
+    pct = Math.min(100, Math.floor(cam / TOTAL * 100));
+    if(pct > bestPct) bestPct = pct;
+  }
+
+  // decorations (parallax)
+  for(const d of deco){
+    const dx = d.x - cam*d.sp;
+    if(dx < -30 || dx > W+30) continue;
+    x.fillStyle = `rgba(127,209,255,${d.a})`;
+    x.fillRect(dx, d.y, d.s, d.s);
+  }
+
   // ground
   x.fillStyle = '#1b1d24'; x.fillRect(0, groundY, W, 2);
-  // spikes
-  for(const s of spikes){
-    x.beginPath();
-    x.moveTo(s.x, groundY);
-    x.lineTo(s.x + 12, groundY - s.h);
-    x.lineTo(s.x + 24, groundY);
-    x.closePath();
-    x.fillStyle = '#ff6b6b'; x.fill();
-    s.x -= 2.2;
+  x.fillStyle = '#0f1015'; x.fillRect(0, groundY+2, W, H-groundY);
+
+  // find current segment mode
+  let segStart = 0, curMode = 'cube';
+  for(const seg of LEVEL){
+    if(cam - px*0 >= 0 && cam >= segStart && cam < segStart + seg.len){ curMode = seg.mode; break; }
+    segStart += seg.len;
   }
-  // auto-jump when a spike is near
-  const next = spikes.find(s => s.x + 24 > cubeX && s.x < cubeX + 20);
-  if(next && onGround) jump();
-  // physics
-  vy += 0.55;
-  cubeY += vy;
-  if(cubeY >= groundY - 20){ cubeY = groundY - 20; vy = 0; onGround = true; }
-  // draw cube
-  x.fillStyle = '#7fd1ff';
-  x.fillRect(cubeX, cubeY, 20, 20);
-  x.fillStyle = '#fff';
-  x.fillRect(cubeX+4, cubeY+5, 5, 5);
-  x.fillRect(cubeX+11, cubeY+5, 5, 5);
-  // cleanup
-  spikes = spikes.filter(s => s.x > -30);
-  if(t - spawnAt > 55 + Math.random()*30){ spawn(); spawnAt = t; }
+
+  // draw obstacles
+  for(const o of obstacles){
+    const ox = o.x - cam + px;
+    if(ox < -60 || ox > W+60) continue;
+    if(o.t === 'spike'){
+      x.beginPath();
+      x.moveTo(ox, o.y);
+      x.lineTo(ox + 12, o.y - o.h);
+      x.lineTo(ox + 24, o.y);
+      x.closePath();
+      x.fillStyle = '#ff6b6b'; x.fill();
+    } else if(o.t === 'block'){
+      x.fillStyle = '#3a3f4d'; x.fillRect(ox, o.y, o.w, o.h);
+      x.strokeStyle = '#7fd1ff'; x.strokeRect(ox, o.y, o.w, o.h);
+    } else if(o.t === 'pad'){
+      x.fillStyle = '#ffd166'; x.fillRect(ox, o.y - o.h, 26, o.h);
+    } else if(o.t === 'ceil'){
+      x.fillStyle = '#2a2d38'; x.fillRect(ox, 0, o.w, o.h);
+      x.strokeStyle = '#ff6b6b'; x.strokeRect(ox, 0, o.w, o.h);
+    } else if(o.t === 'floor'){
+      x.fillStyle = '#2a2d38'; x.fillRect(ox, o.y, o.w, o.h);
+      x.strokeStyle = '#ff6b6b'; x.strokeRect(ox, o.y, o.w, o.h);
+    } else if(o.t === 'portal'){
+      const col = o.mode === 'ship' ? '#7fd1ff' : o.mode === 'ball' ? '#c792ea' : '#7fd1ff';
+      x.fillStyle = col; x.globalAlpha = .5;
+      x.fillRect(ox, 0, 10, H);
+      x.globalAlpha = 1;
+      x.fillStyle = col; x.fillRect(ox+3, 0, 4, H);
+    }
+  }
+
+  if(!dead){
+    // mode transitions
+    segStart = 0;
+    for(const seg of LEVEL){
+      if(cam >= segStart && cam < segStart + seg.len){ mode = seg.mode; break; }
+      segStart += seg.len;
+    }
+
+    // physics
+    if(mode === 'cube'){
+      if(auto && onGround){
+        // auto-jump if obstacle ahead
+        for(const o of obstacles){
+          if(o.t === 'spike' || o.t === 'block'){
+            const ox = o.x - cam + px;
+            if(ox > px + 8 && ox < px + 34){ jump(); break; }
+          }
+        }
+      }
+      vy += grav; py += vy;
+      if(py >= groundY - SIZE){ py = groundY - SIZE; vy = 0; onGround = true; }
+      // land on blocks?
+      for(const o of obstacles){
+        if(o.t === 'block'){
+          const ox = o.x - cam + px;
+          if(px + SIZE > ox && px < ox + o.w && py + SIZE >= o.y && py + SIZE <= o.y + o.h + 8 && vy >= 0){
+            py = o.y - SIZE; vy = 0; onGround = true;
+          }
+        }
+      }
+      // pads
+      for(const o of obstacles){
+        if(o.t === 'pad'){
+          const ox = o.x - cam + px;
+          if(px + SIZE > ox && px < ox + 26 && py + SIZE >= o.y - o.h && py + SIZE <= o.y + 4){ vy = -11; onGround = false; }
+        }
+      }
+    } else if(mode === 'ship'){
+      if(auto){
+        // steer toward the gap
+        let target = H/2;
+        for(const o of obstacles){
+          if(o.t === 'ceil'){
+            const ox = o.x - cam + px;
+            if(ox > px - 20 && ox < px + 160){ target = o.h + 30; break; }
+          }
+        }
+        if(py < target) vy += .35; else vy -= .35;
+      }
+      vy += 0; py += vy;
+      vy *= .92;
+      if(py < SIZE) { py = SIZE; vy = 0; }
+      if(py > groundY - SIZE) { py = groundY - SIZE; vy = 0; }
+    } else if(mode === 'ball'){
+      if(auto){
+        for(const o of obstacles){
+          if(o.t === 'spike'){
+            const ox = o.x - cam + px;
+            if(ox > px + 6 && ox < px + 30){ jump(); break; }
+          }
+        }
+      }
+      vy += grav * flip; py += vy;
+      if(flip > 0 && py >= groundY - SIZE){ py = groundY - SIZE; vy = 0; }
+      if(flip < 0 && py <= SIZE){ py = SIZE; vy = 0; }
+    }
+
+    // collision with spikes
+    for(const o of obstacles){
+      if(o.t === 'spike'){
+        const ox = o.x - cam + px;
+        if(px + SIZE > ox + 4 && px < ox + 20 && py + SIZE > o.y - o.h + 4){
+          dead = true; deadT = 0; break;
+        }
+      }
+    }
+    // ship collision
+    if(mode === 'ship'){
+      for(const o of obstacles){
+        if(o.t === 'ceil' || o.t === 'floor'){
+          const ox = o.x - cam + px;
+          if(px + SIZE > ox && px < ox + o.w){
+            const top = o.t === 'ceil' ? o.h : o.y;
+            const bot = o.t === 'ceil' ? 0 : H;
+            if(py < top && py + SIZE > bot){ dead = true; deadT = 0; break; }
+          }
+        }
+      }
+    }
+    if(cam >= TOTAL){ dead = true; deadT = 0; }
+  }
+
+  // draw player
+  if(!dead){
+    if(mode === 'cube'){
+      x.fillStyle = '#7fd1ff'; x.fillRect(px, py, SIZE, SIZE);
+      x.fillStyle = '#fff'; x.fillRect(px+4, py+5, 5, 5); x.fillRect(px+11, py+5, 5, 5);
+    } else if(mode === 'ship'){
+      x.fillStyle = '#7fd1ff';
+      x.beginPath();
+      x.moveTo(px, py+10); x.lineTo(px+SIZE+8, py+SIZE/2); x.lineTo(px, py+SIZE);
+      x.closePath(); x.fill();
+      x.fillStyle = '#fff'; x.fillRect(px+6, py+6, 4, 4);
+    } else {
+      x.fillStyle = '#c792ea';
+      x.beginPath(); x.arc(px+SIZE/2, py+SIZE/2, SIZE/2, 0, Math.PI*2); x.fill();
+      x.fillStyle = '#fff'; x.fillRect(px+6, py+6, 5, 5);
+    }
+  } else {
+    // explosion bits
+    for(let i=0;i<6;i++){
+      const a = i/6*Math.PI*2 + deadT*.1;
+      x.fillStyle = '#ff6b6b';
+      x.fillRect(px+SIZE/2 + Math.cos(a)*deadT*1.2, py+SIZE/2 + Math.sin(a)*deadT*1.2, 4, 4);
+    }
+  }
+
+  // HUD: progress bar + %
+  x.fillStyle = 'rgba(255,255,255,.1)'; x.fillRect(20, 14, W-40, 10);
+  const shown = dead ? Math.min(bestPct, 97) : pct;
+  x.fillStyle = '#7fd1ff'; x.fillRect(20, 14, (W-40) * Math.min(shown,97)/100, 10);
+  x.fillStyle = '#fff'; x.font = 'bold 13px monospace';
+  x.fillText(`${Math.min(shown,97)}%`, W-60, 38);
+  x.fillStyle = '#8a8f9c'; x.font = '11px monospace';
+  x.fillText(`FUTURE FUNK II · attempt ${attempts}`, 20, 42);
+  if(mode === 'ship'){ x.fillText('SHIP', W-60, 56); }
+  else if(mode === 'ball'){ x.fillText('BALL', W-60, 56); }
+
   requestAnimationFrame(loop);
 }
 loop();
-// year
 const y = document.getElementById('year'); if(y) y.textContent = new Date().getFullYear();
 </script>
 </body>
