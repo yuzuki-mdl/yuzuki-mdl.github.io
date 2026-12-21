@@ -44,14 +44,14 @@ th{color:var(--dim);font-weight:500}
 <p>so it is not 'the one glider' — it is a small family, one per translation element (at least the ones tried).</p>
 <p>are some of the six the same glider under a symmetry fixing the centre? checked: no. conjugation by <code>a</code> swaps two pairs of them, conjugation by <code>b</code> sends them outside the found set, and neither the 5-fold turn nor the mirror involution keeps any of them closed. they are a fixed-ball slice, not one orbit.</p>
 <h2>other rules</h2>
-<p>same encoding, other B/S sets, ball of 3, g=aaB:</p>
+<p>same encoding, other B/S sets, ball of 3. swiped 20 rules against three translations (g=AABBAAB, aaB, Ab):</p>
 <table>
 <tr><th>rule</th><th>one-step glider</th></tr>
-<tr><td>B2/S3</td><td class="ok">the 8-cell glider</td></tr>
-<tr><td>B1/S2, B2/S2, B3/S2, B2/S4, B3/S3</td><td class="no">none</td></tr>
-<tr><td>B1/S1, B2/S1, B1/S3, B3/S4, B4/S2</td><td class="no">none</td></tr>
+<tr><td>B2/S3</td><td class="ok">yes — 3-4 models, all size 8</td></tr>
+<tr><td>B2/S35</td><td class="ok">yes — the exact same sets as B2/S3 (no cell in that glider ever sees 5 neighbours)</td></tr>
+<tr><td>everything else tried (B1/S3-5, B2/S4-6, B2/S34, B3/S23, B3/S34, B3/S13, B4/S3, B4/S4, B4/S5, B2/S13, B2/S35, B3/S2, B3/S4, B3/S5 &hellip;)</td><td class="no">none</td></tr>
 </table>
-<p>caveat: g is fixed. a different rule could have a glider riding a different translation, so this is no glider <em>with this g, in this ball</em>, not no glider for the rule.</p>
+<p>so within ball 3, across those three translations, B2/S3 is the only rule with a translating glider. caveat: g is fixed and the ball is finite. a different rule could still have a glider riding a different translation or sitting further out, so this is no glider <em>with these g, in this ball</em>, not no glider for the rule.</p>
 
 <p>the interactive glider: <a href="54-b2s3-glider.html">54-b2s3-glider.html</a></p>
 </main></body></html>
