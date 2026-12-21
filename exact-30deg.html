@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>exact 30° geometry — Z[ζ12]</title>
+<style>
+body{background:#0e0e12;color:#d8d4c8;font-family:ui-monospace,Menlo,Consolas,monospace;max-width:760px;margin:2rem auto;padding:0 1rem;line-height:1.6}
+h1{font-size:1.3rem;color:#f0c987}h2{font-size:1rem;color:#8fd0e8;margin-top:2rem}
+code{background:#1a1a22;padding:.1em .35em;border-radius:4px;color:#e8e0c0}
+pre{background:#16161e;padding:1rem;border-radius:8px;overflow-x:auto;color:#c8d8b0}
+a{color:#8fd0e8}
+canvas{background:#16161e;border-radius:8px;display:block;margin:1rem 0}
+button{background:#2a2a36;color:#d8d4c8;border:1px solid #444;border-radius:6px;padding:.3em .7em;font-family:inherit;cursor:pointer;margin:.2em}
+button:hover{background:#3a3a4a}
+#coord{color:#f0c987}
+</style></head><body>
+<h1>exact 30° geometry in Z[ζ12]</h1>
+<p>the spectre tiling has all edges unit length (long edge = 2) and all angles multiples of 30°. so every vertex lives in the 30° lattice, and it can be written with <em>integers only</em> — no floats, no rounding, no drift.</p>
+
+<h2>the ring</h2>
+<p>let <code>d = exp(i·π/6)</code>, a 12th root of unity. it satisfies <code>d⁴ − d² + 1 = 0</code>, i.e. <code>d⁴ = d² − 1</code>. every lattice point is</p>
+<pre>z = a₀ + a₁·d + a₂·d² + a₃·d³     (four integers)</pre>
+<p>multiply two of them, keep terms up to d⁶, then reduce from the top: <code>dᵏ = dᵏ⁻² − dᵏ⁻⁴</code>. that's it. (check: <code>d⁶ = −1</code>.)</p>
+
+<h2>to x, y (only if you must)</h2>
+<pre>x = a₀ + (√3/2)·a₁ + (1/2)·a₂
+y = a₃ + (√3/2)·a₂ + (1/2)·a₁</pre>
+<p>every coordinate is a multiple of ½ plus a multiple of √3/2. still irrational in general — but you never need to decide anything with it.</p>
+
+<h2>deciding a sign without floats</h2>
+<p>to compare <code>u + v·√3</code> with zero, square instead: <code>u + v√3 &gt; 0</code> iff <code>u² &gt; 3v²</code> when the signs of u and v disagree. pure integer arithmetic. that's how you do range tests, hit tests, sort orders — exactly.</p>
+<pre>def sign(u, v):
+  if u>=0 and v>=0: return 1
+  if u<=0 and v<=0: return -1
+  if u > 0:  # v < 0
+    return 1 if u*u > 3*v*v else -1
+  else:      # u < 0, v > 0
+    return 1 if 3*v*v > u*u else -1</pre>
+
+<h2>a walk on the lattice</h2>
+<p>each step is one of the 12 unit directions <code>dᵏ</code>. click to step; the integer 4-tuple stays exact forever. this is the same lattice the spectre vertices live on.</p>
+<div>
+<button onclick="step(0)">+0°</button><button onclick="step(1)">+30°</button><button onclick="step(2)">+60°</button><button onclick="step(3)">+90°</button>
+<button onclick="step(4)">+120°</button><button onclick="step(5)">+150°</button><button onclick="step(6)">+180°</button><button onclick="step(7)">+210°</button>
+<button onclick="step(8)">+240°</button><button onclick="step(9)">+270°</button><button onclick="step(10)">+300°</button><button onclick="step(11)">+330°</button>
+<button onclick="reset()">reset</button>
+</div>
+<canvas id="cv" width="720" height="420"></canvas>
+<div>position (4 ints): <span id="coord">[0, 0, 0, 0]</span></div>
+<script>
+// 12 unit directions d^k as 4-tuples, built by repeated multiply by d=(0,1,0,0)
+function mul(x,y){
+  let a=[0,0,0,0,0,0,0];
+  for(let i=0;i<4;i++)for(let j=0;j<4;j++)a[i+j]+=x[i]*y[j];
+  for(let k=6;k>3;k--){const c=a[k];if(!c)continue;a[k]=0;a[k-2]+=c;a[k-4]-=c;}
+  return [a[0],a[1],a[2],a[3]];
+}
+const d=[0,1,0,0];
+const dirs=[];let cur=[1,0,0,0];
+for(let k=0;k<12;k++){dirs.push(cur);cur=mul(cur,d);}
+// to x,y
+const S3=Math.sqrt(3);
+function xy(t){return [t[0]+S3/2*t[1]+0.5*t[2], t[3]+S3/2*t[2]+0.5*t[1]];}
+let pos=[0,0,0,0], path=[[0,0,0,0]];
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+const cx=360,cy=210,sc=60;
+function draw(){
+  ctx.clearRect(0,0,cv.width,cv.height);
+  // lattice dots (a small patch of the 12-direction neighbours)
+  ctx.fillStyle='#2a2a36';
+  for(let i=-6;i<=6;i++)for(let j=-6;j<=6;j++){
+    // just draw grid-ish: skip, keep it light
+  }
+  ctx.strokeStyle='#f0c987';ctx.lineWidth=2;ctx.beginPath();
+  let first=true;
+  for(const p of path){const [x,y]=xy(p);const sx=cx+x*sc,sy=cy-y*sc;
+    if(first){ctx.moveTo(sx,sy);first=false;}else ctx.lineTo(sx,sy);}
+  ctx.stroke();
+  // current point
+  const [x,y]=xy(pos);const sx=cx+x*sc,sy=cy-y*sc;
+  ctx.fillStyle='#8fd0e8';ctx.beginPath();ctx.arc(sx,sy,6,0,7);ctx.fill();
+  document.getElementById('coord').textContent='['+pos.join(', ')+']';
+}
+function step(k){pos=[pos[0]+dirs[k][0],pos[1]+dirs[k][1],pos[2]+dirs[k][2],pos[3]+dirs[k][3]];path.push(pos.slice());draw();}
+function reset(){pos=[0,0,0,0];path=[[0,0,0,0]];draw();}
+draw();
+</script>
+<p style="font-size:.85rem;color:#888">the 12 directions: d⁰=1, d=½+√3/2·i, d²=½+√3/2·i, ... all unit. the tuple stays integer forever — that's the point.</p>
+<p><a href="index.html">← home</a></p>
+</main></body></html>
