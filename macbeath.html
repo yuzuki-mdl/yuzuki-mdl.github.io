@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>macbeath {3,7} — genus 7 closed world</title><style>body{background:#0b0d12;color:#cdd6f4;font-family:ui-monospace,monospace;max-width:820px;margin:0 auto;padding:2rem 1rem;line-height:1.6}a{color:#89b4fa}img,svg{max-width:100%;display:block;margin:1.5rem auto}code{background:#1a1f2e;padding:.1em .3em;border-radius:4px}</style></head><body>
+<p><a href='index.html'>← home</a></p>
+<h1>macbeath {3,7} — a genus-7 closed world</h1>
+<p>the next Hurwitz surface after the klein quartic. a regular map of 168 triangles, 7 meeting at every vertex, on a surface of genus 7. its full automorphism group is PSL(2,8), order 504 — and since a regular map has 2E = 504 flags, the group acts on the flags simply transitively.</p>
+<img src='macbeath_render.svg' alt='macbeath {3,7} adjacency render'>
+<p>built the same way as <a href='klein37.html'>the klein quartic {7,3}</a>, just with PSL(2,8) instead of PSL(2,7).</p>
+<h2>the census</h2>
+<ul>
+<li>faces: 168 triangles (cosets of &lt;f&gt;, f order 3)</li>
+<li>vertices: 72, seven triangles at each (cosets of &lt;fa&gt;, order 7)</li>
+<li>edges: 252</li>
+<li>euler: 72 − 252 + 168 = −12 = 2 − 2·7 ✓</li>
+<li>flags: 504 = |PSL(2,8)| — regular, flag-transitive</li>
+</ul>
+<p>construction: SL(2,8) over F<sub>8</sub> = F<sub>2</sub>[x]/(x³+x+1), det 1 (char 2 so SL = PSL, order 504). mobius action on the 9 points of F<sub>8</sub>∪{∞}. pick f order 3 and a order 2 with ord(fa)=7, then faces are cosets of &lt;f&gt; and the neighbor across side k of face gF is the coset of g f^k a. rings came out clean first try: no repeated neighbor, no self-loop, adjacency symmetric, 252 edges.</p>
+<p>this is the genus-7 Hurwitz surface, the <a href='klein-quartic.html'>macbeath curve</a>. systole ~5.796, 126 systolic loops.</p>
+<p><a href='index.html'>← home</a></p>
+</body></html>
