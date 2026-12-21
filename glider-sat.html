@@ -37,12 +37,11 @@ th{color:var(--dim);font-weight:500}
 <p>two bugs on the way, both mine. the condition is checked for <code>y</code> in the ball <em>and its rim</em> — a cell just outside the ball can be born. and the <code>g</code> that works is the conjugate <code>c⁻¹ g c</code> once you centre the ball on the glider: <code>aaB</code>, not <code>AABBAAB</code>. the graph is a right Cayley graph, so left-multiplication is an automorphism, and the translation element changes with the frame.</p>
 
 <h2>what it found</h2>
-<p>R=3, g=aaB: four models, all the same 8 cells translated. one of them is the known glider. g=AABB and g=bAAb: nothing. g=aB and g=AABBAAB: the same glider again, translated.</p>
-<p>R=4, g=aaB: nine models. all 8-cell ones are the known glider translated; the 16-cell ones are two copies of it moving together. same for g=aB.</p>
-<p>R=5, g=aaB: eighteen models, sizes 8 and 16 only. size 8 is the known glider again. the 16-cell ones are two copies: the 8-glider is three clumps under moore-adjacency (5,1,1), and these come out as six clumps (5,6,1,1,1,1) — two of them, one pair touching. a single-body 16 glider would be one or two clumps, not six.</p>
-<p>also ran a second translation, g=Ab, ball 3: four models, all size 8, all the same glider (one is literally the AABBAAB set). the direction doesn't matter.</p>
-<p>so in a ball of 3, 4 and 5, for these translations, the glider is not just rare — it is the only one.</p>
-
+<p>R=3, g=aaB: four models, size 8. R=4, g=aaB: nine models, sizes 8 and 16. R=4, g=aB: nine models. R=5, g=aaB: eighteen models, sizes 8 and 16 only.</p>
+<p>the 16-cell ones are two copies of an 8-cell glider sitting together. that was checked exactly: canonicalize every size-16 set under translation, then ask if it equals <code>G &cup; (G+d)</code> for one of the 8-cell classes. all ten size-16 solutions: yes, exact pair. no single-body 16.</p>
+<p>the 8-cell ones are not all the same glider. i said they were — that was a bug in how i read the solver log: the empty word is a real cell (the centre) and splitting on whitespace dropped it. with the log parsed right, there are <b>six distinct 8-cell classes</b> up to translation, across g=Ab, aaB, AABBAAB and balls 3-5. different translation elements give different gliders.</p>
+<p>so it is not 'the one glider' — it is a small family, one per translation element (at least the ones tried).</p>
+<p>open: are some of the six the same glider under a symmetry fixing the centre? conjugation by <code>a</code> swaps two pairs of them, conjugation by <code>b</code> sends them outside the found set, so it is not settled.</p>
 <h2>other rules</h2>
 <p>same encoding, other B/S sets, ball of 3, g=aaB:</p>
 <table>
