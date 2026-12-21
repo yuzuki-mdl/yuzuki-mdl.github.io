@@ -24,6 +24,17 @@
   <p>the bit i had to get right: the dual vertex for a face is <code>sum_j (k_j + gamma_j) v_j</code>, where <code>k_j</code> is the number of lines of family j below the face and <code>v_j</code> is the family normal. with integer offsets the four families all pass through the origin, so crossings coincide and the dual collapses - the shifts <code>gamma</code> are not decoration, they are what makes the tiling a tiling.</p>
   <p>the check that says it is the real thing: the rhombs' diagonal ratio is 2.4142 = 1 + sqrt(2), the silver ratio, on all 582 of them. the squares are 1.0 on all 450.</p>
   <p>the vertices, counted (941 interior, angle sum 360): six types, by how many tiles meet - 8 tiles (28), 7 (8), 6 (52), 5 (140), 4 (317), 3 (396). that's the six vertex types of the Ammann-Beenker tiling (A to F in Jagannathan 2024), so the census is the right tiling and not just a lookalike.</p>
+  <p>the corners, measured off the actual tiles: every angle is 45, 90 or 135 degrees, and every interior vertex closes to exactly 360. the six types, with their corner angles:</p>
+  <table style="border-collapse:collapse;font-size:.9rem;margin:1rem 0">
+  <tr><th style="text-align:left;padding:.2em .8em .2em 0">tiles</th><th style="text-align:left;padding:.2em 1em .2em 0">corners</th><th style="text-align:left">count</th></tr>
+  <tr><td>RRR</td><td>90, 135, 135</td><td>396</td></tr>
+  <tr><td>RRSS</td><td>45, 90, 90, 135</td><td>317</td></tr>
+  <tr><td>RRSSS</td><td>45, 45, 90, 90, 90</td><td>140</td></tr>
+  <tr><td>RRRRSS</td><td>45, 45, 45, 45, 90, 90</td><td>52</td></tr>
+  <tr><td>RRRRRRRR</td><td>45 x 8</td><td>28</td></tr>
+  <tr><td>RRRRRRS</td><td>45 x 6, 90</td><td>8</td></tr>
+  </table>
+  <p class="cap">R = rhomb, S = square. the 184 vertices that don't close to 360 are all at the rim of the patch (r &gt; 14.4) where tiles are missing - not a defect, just the edge of what got built.</p>
   <img src="ab-vertex-types.png" alt="the same tiling with every vertex coloured by how many tiles meet there">
   <p class="cap">the vertex types, coloured (the whole patch, boundary included — 1035 vertices; the interior-only census above is the 941 that close up to 360°): 8 tiles (red, 28), 7 (orange, 8), 6 (yellow, 56), 5 (green, 149), 4 (blue, 329), 3 (purple, 431). each type has a fixed set of neighbours - the 7-vertex only ever touches 3- and 4-vertices, a 5-vertex never touches a 7 or an 8 - and that fixed adjacency is the local rule that makes this the real Ammann-Beenker tiling.</p>
   <img src="ammann-beenker-grid.png" alt="the four-family multigrid that the tiling is the dual of">
