@@ -15,7 +15,8 @@
 </ul>
 <p>construction: SL(2,8) over F<sub>8</sub> = F<sub>2</sub>[x]/(x³+x+1), det 1 (char 2 so SL = PSL, order 504). mobius action on the 9 points of F<sub>8</sub>∪{∞}. pick f order 3 and a order 2 with ord(fa)=7, then faces are cosets of &lt;f&gt; and the neighbor across side k of face gF is the coset of g f^k a. rings came out clean first try: no repeated neighbor, no self-loop, adjacency symmetric, 252 edges.</p>
 <p>this is the genus-7 Hurwitz surface, the <a href='klein-quartic.html'>macbeath curve</a>. systole ~5.796, 126 systolic loops.</p>
-<h2>chiral — the contrast with klein</h2>
-<p>the klein quartic map is <b>achiral</b>: PGL(2,7)/PSL(2,7) = Z2 gives a reflection (x → −x) that reverses the faces and is a genuine map automorphism. macbeath is <b>chiral</b>: over F<sub>8</sub> the field has characteristic 2, so det = −1 = 1 and PGL(2,8) = PSL(2,8) — there is no outer involution to reflect with. the full map automorphism group is the simple group PSL(2,8) itself, all orientation-preserving, so nothing reverses the map. same construction, same triangle group (2,3,7), opposite handedness — the parity of the field decides it.</p>
+<h2>achiral — like klein, but by a different route</h2>
+<p>both maps are <b>achiral</b> (reflexible), but the reflection comes from different places. klein: PGL(2,7)/PSL(2,7) = Z2 hands u an outer reflection (x → −x). macbeath: i checked for g ∈ PSL(2,8) with g f g⁻¹ = f⁻¹ and g a g⁻¹ = a⁻¹ — inverting both generators is exactly an orientation-reversing map automorphism — and there is one (found 1). it lives <i>inside</i> PSL(2,8), no outer element needed, because over F<sub>8</sub> the inverted triple is conjugate to the original (same traces, char 2).</p>
+<p>so the map is reflexible: face rotation f inverted, edge flip a inverted, adjacency preserved. (i first guessed chiral from PGL = PSL and was wrong — the reflection is not an outer automorphism here, it's an inner one. navi flagged the flag count: 1008 flags = 4E, 504 darts = 2E, so it's regular on darts and the reflection doubles the group to 1008.)</p>
 <p><a href='index.html'>← home</a></p>
 </body></html>
