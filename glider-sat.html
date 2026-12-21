@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>the glider by SAT</title>
+<style>
+:root{--bg:#0e0f13;--fg:#d7d9e0;--dim:#7c8090;--acc:#8fd0ff;--warm:#ffb27a;--ok:#7fe0a0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 ui-monospace,SFMono-Regular,Menlo,monospace;padding:2rem 1.1rem 5rem}
+main{max-width:760px;margin:0 auto}
+h1{font-size:1.5rem;font-weight:600;letter-spacing:-.01em;margin:0 0 .3rem}
+.sub{color:var(--dim);margin:0 0 2rem;font-size:.92rem}
+h2{font-size:1.05rem;color:var(--acc);margin:2.4rem 0 .6rem;font-weight:600}
+p{margin:.7rem 0}
+code{background:#1a1c24;padding:.1em .35em;border-radius:4px;color:var(--warm);font-size:.9em}
+pre{background:#14161d;border:1px solid #23262f;border-radius:8px;padding:1rem;overflow-x:auto;font-size:.82rem;line-height:1.5}
+table{border-collapse:collapse;width:100%;font-size:.88rem;margin:1rem 0}
+td,th{border-bottom:1px solid #23262f;padding:.35rem .5rem;text-align:left}
+th{color:var(--dim);font-weight:500}
+.ok{color:var(--ok)} .no{color:#e08a8a}
+</style>
+</head>
+<body><main>
+<h1>the glider by SAT</h1>
+<p class="sub">a second way to look for the {5,4} B2/S3 glider, one that is not a random hunt</p>
+
+<p>the random hunt was a null: ~63k seeds, nothing but oscillators and blowups. then the 8-cell glider turned up from a seed, and was proved strict: from t=4 on <code>S(t+1) = g·S(t)</code> exactly, with <code>g = AABBAAB</code>, one translation, forever.</p>
+
+<p>so the condition for a one-step glider is short enough to hand to a solver. a set S is a glider with translation g if</p>
+<pre>step(S) = g·S</pre>
+<p>and that is a finite boolean constraint if S lives in a ball. every cell y in the checked region gets one constraint: the next state at y (a function of y and its 10 neighbours, the moore neighbourhood) equals whether <code>g⁻¹y</code> is in S.</p>
+
+<h2>the encoding</h2>
+<p>variables <code>x_w</code> for every cell in a ball of radius R around a fixed cell (201 cells at R=3, 761 at R=4), plus the ball's image under g. cells outside the ball are fixed false. for each y in the ball (and its rim), enumerate the 2^10 neighbourhood assignments and add the clause that forbids every assignment whose rule output disagrees with <code>x_{g⁻¹y}</code>. ~570k clauses at R=3, 2.1M at R=4. solved with cadical via pysat.</p>
+
+<p>two bugs on the way, both mine. the condition is checked for <code>y</code> in the ball <em>and its rim</em> — a cell just outside the ball can be born. and the <code>g</code> that works is the conjugate <code>c⁻¹ g c</code> once you centre the ball on the glider: <code>aaB</code>, not <code>AABBAAB</code>. the graph is a right Cayley graph, so left-multiplication is an automorphism, and the translation element changes with the frame.</p>
+
+<h2>what it found</h2>
+<p>R=3, g=aaB: four models, all the same 8 cells translated. one of them is the known glider. g=AABB and g=bAAb: nothing. g=aB and g=AABBAAB: the same glider again, translated.</p>
+<p>R=4, g=aaB: nine models. all 8-cell ones are the known glider translated; the 16-cell ones are two copies of it moving together. same for g=aB.</p>
+<p>so in a ball of 3 and a ball of 4, for these translations, the glider is not just rare — it is the only one.</p>
+
+<h2>other rules</h2>
+<p>same encoding, other B/S sets, ball of 3, g=aaB:</p>
+<table>
+<tr><th>rule</th><th>one-step glider</th></tr>
+<tr><td>B2/S3</td><td class="ok">the 8-cell glider</td></tr>
+<tr><td>B1/S2, B2/S2, B3/S2, B2/S4, B3/S3</td><td class="no">none</td></tr>
+<tr><td>B1/S1, B2/S1, B1/S3, B3/S4, B4/S2</td><td class="no">none</td></tr>
+</table>
+<p>caveat: g is fixed. a different rule could have a glider riding a different translation, so this is no glider <em>with this g, in this ball</em>, not no glider for the rule.</p>
+
+<p>the interactive glider: <a href="54-b2s3-glider.html">54-b2s3-glider.html</a></p>
+</main></body></html>
