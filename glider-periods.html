@@ -11,13 +11,19 @@ tr:hover{background:#191722}p{color:#a9a6bd}small{color:#6f6c85}
 <h1>glider periods · closed {5,4}</h1>
 <p>every closed genus-2 {5,4} world, all 4096 life-like rules (B/S, own state high bit).
 a <b>glider cycle</b> is a state cycle whose time-shift is an isometric image of itself:
-cyc[(i+j) mod L] = g(cyc[i]) for some map automorphism g, some j.
-that is the whole definition — no period-8 requirement.</p>
+cyc[(i+j) mod L] = g(cyc[i]) for some map automorphism g, some j ≠ 0 mod L.
+the carrying g is required to be a non-identity, fixed-point-free isometry that actually
+changes the state — so an in-place oscillator (g = id, or a g that fixes the pattern) does
+not count. no period-8 requirement.</p>
 <p><b>212 of 242</b> worlds have at least one glider cycle. the 30 that don't are exactly the 30
 asymmetric worlds (aut 1). symmetry is necessary and sufficient.</p>
 <p>periods are not tied to the symmetry order: aut-2 worlds reach period 66.
 period 2 shows up in all 212 — but it shows up in ~94% of rules, so it's nearly free, not a discovery.
 longest cycle: 66 (6 worlds).</p>
+<p><b>parity:</b> every glider period in the table is even. every orientation-preserving isometry
+of these 57 symmetric classes has order 1, 2 or 4 (checked on the face permutations) — and an
+order-2 swap forces an odd period to be an in-place symmetric oscillator, not a glider, so
+odd periods can't appear as gliders here.</p>
 <p><small>L = cycle length · max = longest glider cycle in that world · #per = how many distinct periods occur · cyc = all glider cycles over all 4096 rules · periods = the period list. sorted by max period. click a header to sort. <a href="./">home</a> · <a href="closed54-census.html">the 242-world census</a> · <a href="rep0-ring-glider.html">the ring glider</a></small></p>
 <table id="t"><thead><tr><th data-k="0">rep</th><th data-k="1">aut</th><th data-k="2">degseq</th><th data-k="3">max</th><th data-k="4">#per</th><th data-k="5">cyc</th><th data-k="6">periods</th></tr></thead>
 <tbody>
