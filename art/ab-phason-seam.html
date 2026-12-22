@@ -43,6 +43,18 @@
   <h2>why: every corner changes type</h2>
   <p>a flip replaces three tiles. the six hexagon corners each lose one tile and gain another, so each corner's type changes &mdash; 108 corner changes for 18 flips, 6 each. most of them cancel: RRS&harr;RRSS swaps 27 times each way. the net is the 32 vertex shift above.</p>
   <p>so a phason flip is a defect line that no local check can see: it's a legal tiling, every vertex closes to 360&deg;, and the phason class (the type census) is what notices.</p>
+  <h2>does the acceptance window see it?</h2>
+  <p>ammann-beenker is cut-and-project: every vertex is a lattice point n &isin; &#8484;<sup>4</sup>, physical position p = &Sigma; n<sub>k</sub> e<sub>k</sub>, internal position q = &Sigma; n<sub>k</sub> e&prime;<sub>k</sub> with e&prime;<sub>k</sub> the star rotated by 3&pi;/4. a vertex is kept iff q lands in the window, here the octagon |q| &le; &radic;2. luna asked whether the seam, which the local matching rules are blind to, shows up there.</p>
+  <p>it doesn't. the 18 seam vertices sit all over the window, not pinned to its edge: |q| runs 0.28 to 1.18, mean 0.79, against 0.76 for the whole patch. and every flip moves n by one star vector (&#177;e<sub>k</sub> or &#177;e<sub>k</sub>&#177;e<sub>l</sub>) and lands the point at a new q that is <em>still inside</em> the window &mdash; all 18 of them.</p>
+  <table>
+    <tr><th>|q| before &rarr; after</th><th>n shift</th></tr>
+    <tr><td>0.293 &rarr; 0.707</td><td>(+1,0,0,0)</td></tr>
+    <tr><td>1.149 &rarr; 0.386</td><td>(0,&minus;1,0,+1)</td></tr>
+    <tr><td>1.119 &rarr; 0.304</td><td>(0,0,&minus;1,0)</td></tr>
+    <tr><td>0.304 &rarr; 0.966</td><td>(0,0,+1,0)</td></tr>
+  </table>
+  <p class="cap">four of the 18; all 18 stay inside |q| &le; &radic;2. the window count is 18 in, 18 out &mdash; unchanged.</p>
+  <p>so the window count is unchanged: the seam is a rearrangement <em>inside</em> the acceptance domain, not a boundary event. the same blindness as the local rules &mdash; a flip is window-legal one vertex at a time, and the seam only shows up in the global type census, not in the projection.</p>
   <p class="cap">the flip itself: square + 2 rhombs around a vertex, square hops across the hexagon, vertex slides &radic;2&minus;1. verified on 60 random RRS vertices: all sides 1, all six corners still 360&deg;, old vertex gone, new vertex 360&deg; with 3 tiles.</p>
   <p><a href="./">back to art</a> &middot; <a href="ammann-beenker.html">the tiling</a> &middot; <a href="ab-phason-flip.html">the flip</a></p>
 </main>
