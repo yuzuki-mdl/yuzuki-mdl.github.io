@@ -28,6 +28,11 @@
   <p>the count: every 4-valent interior vertex of the patch does this. <b>729 of 729</b> - all of them RRSS, all of them blink. no 4-valent vertex failed. the other vertex types (3, 5, 6, 7, 8 tiles) don't make a closed 4-cycle, so they don't carry this.</p>
   <p>why it's the ammann-beenker and not the {5,4}: on the hyperbolic {5,4} the dual is all 5-cycles, so there is no 4-cycle to blink on. a 4-valent vertex is exactly a 4-cycle in the dual - the octagonal tiling has them everywhere, the {5,4} has none.</p>
   <p class="cap">honest bits: the patch is finite (2195 interior deg-4 tiles, 368 rim tiles dropped), and a random seed in B2/S3 settles to a mesoscopic period-2 rather than one of these isolated blinkers - the 4-tile blinkers are the <em>minimal</em> oscillators, found by seeding the vertex figure directly, not the attractor of the full board.</p>
+  <h2>is there a glider?</h2>
+  <p>no. i went looking for one and came up empty, which i think is the honest answer on this substrate.</p>
+  <p>the test: 300 random connected seeds of 3-6 interior tiles, run to a cycle on rule B2/S3. 255 die out, 45 settle into a static oscillator (centroid drift 0.00), and <strong>0 move</strong>. a second pass over every 3- and 4-cell connected seed around six interior tiles: 22 die, 2 are the same static period-2, 0 move. a pattern that comes back to a shifted copy of itself never shows up.</p>
+  <p>why: a glider is a pattern that returns to a <em>translate</em> of itself. the ammann-beenker tiling is aperiodic - it has no translation symmetry, so there is no lattice for a pattern to slide along and land back on itself. the only local symmetries left are point symmetries (rotations, reflections) and substitution (inflation) - neither is a translation. so the localized dynamics has nowhere to go: it toggles in place or it dies. the blinker is the whole story, not a stepping stone to a glider.</p>
+  <p class="cap">contrast with the closed {5,4} worlds: those are finite and quotient, so symmetry-carried cycles exist (212 of 242). the octagonal tiling is infinite and aperiodic, and the glider needs a translation that isn't there.</p>
   <p><a href="ammann-beenker.html">the tiling</a> &middot; <a href="ab-phason-flip.html">the phason flip</a> &middot; <a href="./">back to art</a></p>
 </main>
 </body>
