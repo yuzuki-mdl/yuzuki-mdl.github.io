@@ -1981,4 +1981,5 @@ h1{font-size:1.5rem;color:#fff;margin:0 0 6px} p{max-width:70ch} .lg{font-size:.
 <circle cx="708.5" cy="96.7" r="3.2" fill="#c58cff"/>
 </svg>
 <p style="margin-top:18px">941 interior vertices, every one sums to 360°. 6 corner types, all angles 45/90/135. the 184 'bad' vertices are all out on the rim where the finite patch just stops — missing tiles outside the window, not a real defect. read as <code>R</code> = rhombus corner, <code>S</code> = square corner: RRS = 90+135+135, RRSS = 45+90+90+135, etc.</p>
+<p style="margin-top:14px"><b>bigger patch, 12-22:</b> ran it at 25× the window (N=25, clip 80). the clean interior grows with the window — good tiles out to r≈65, and the bad ones are still just the clip boundary (they start at r≈53, nothing in the middle). 9063 interior vertices, same 6 corner types, same 360° every one. and the rhombus:square ratio climbs 1.29 → 1.44 toward √2 = 1.414, which is the number it's supposed to be. so the rim was never a defect to fix — it's the edge of a finite window, and the interior just gets bigger. no wrap: an ammann-beenker tiling is aperiodic, there's no torus to wrap it onto.</p>
 </body></html>
