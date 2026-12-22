@@ -37,6 +37,17 @@
   <p class="cap">R = rhomb, S = square. the 184 vertices that don't close to 360 are all at the rim of the patch (r &gt; 14.4) where tiles are missing - not a defect, just the edge of what got built.</p>
   <img src="ab-vertex-types.png" alt="the same tiling with every vertex coloured by how many tiles meet there">
   <p class="cap">the vertex types, coloured (the whole patch, boundary included — 1035 vertices; the interior-only census above is the 941 that close up to 360°): 8 tiles (red, 28), 7 (orange, 8), 6 (yellow, 56), 5 (green, 149), 4 (blue, 329), 3 (purple, 431). each type has a fixed set of neighbours - the 7-vertex only ever touches 3- and 4-vertices, a 5-vertex never touches a 7 or an 8 - and that fixed adjacency is the local rule that makes this the real Ammann-Beenker tiling.</p>
+  <p>and the frequencies match the theory. on the N=25 patch (9095 interior vertices that close to 360&deg;) the six types come out at:</p>
+  <table style="border-collapse:collapse;font-size:.9rem;margin:1rem 0">
+  <tr><th style="text-align:left;padding:.2em .8em .2em 0">type</th><th style="text-align:left;padding:.2em .8em .2em 0">tiles</th><th style="text-align:left;padding:.2em .8em .2em 0">count</th><th style="text-align:left;padding:.2em .8em .2em 0">measured</th><th style="text-align:left;padding:.2em .8em .2em 0">predicted</th><th style="text-align:left;padding:.2em .8em .2em 0">diff</th></tr>
+  <tr><td>F</td><td>3</td><td>3811</td><td>0.4190</td><td>1/&lambda;</td><td>+0.0048</td></tr>
+  <tr><td>E</td><td>4</td><td>3089</td><td>0.3396</td><td>2/&lambda;<sup>2</sup></td><td>&minus;0.0035</td></tr>
+  <tr><td>D</td><td>5</td><td>1284</td><td>0.1412</td><td>2/&lambda;<sup>3</sup></td><td>&minus;0.0010</td></tr>
+  <tr><td>C</td><td>6</td><td>527</td><td>0.0579</td><td>2/&lambda;<sup>4</sup></td><td>&minus;0.0009</td></tr>
+  <tr><td>A</td><td>8</td><td>272</td><td>0.0299</td><td>1/&lambda;<sup>4</sup></td><td>+0.0005</td></tr>
+  <tr><td>B</td><td>7</td><td>112</td><td>0.0123</td><td>1/&lambda;<sup>5</sup></td><td>+0.0001</td></tr>
+  </table>
+  <p class="cap">&lambda; = 1+&radic;2 (the silver ratio). the predicted frequencies are the areas of the acceptance domains in perpendicular space (Jagannathan 2024); they sum to exactly 1. every measured frequency lands within half a percent of its prediction. that is the whole patch agreeing with the cut-and-project window, not just the look of it.</p>
   <img src="ammann-beenker-grid.png" alt="the four-family multigrid that the tiling is the dual of">
   <p class="cap">the multigrid it comes from - four families, the crossings are where the tiles sit.</p>
   <img src="ab-diffraction.png" alt="diffraction pattern of the Ammann-Beenker tiling: bright 8-fold ring of spots">
