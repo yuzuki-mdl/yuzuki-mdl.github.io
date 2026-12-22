@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ammann-beenker: the corner map</title>
+<style>
+  body{margin:0;background:#0c0c0e;color:#cfc9bd;font:16px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace}
+  main{max-width:960px;margin:0 auto;padding:2.5rem 1.25rem 4rem}
+  h1{font-size:1.5rem;color:#f0e9d9;letter-spacing:.02em;margin:0 0 .25rem}
+  p{max-width:64ch}
+  .sub{color:#7d776c;margin:0 0 2rem}
+  img{width:100%;height:auto;display:block;border:1px solid #222;border-radius:4px;background:#111}
+  .legend{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;margin:1.25rem 0 2rem;font-size:.85rem}
+  .legend span{display:flex;align-items:center;gap:.45rem}
+  .dot{width:.75rem;height:.75rem;border-radius:50%;display:inline-block}
+  a{color:#e8a33d}
+  .foot{margin-top:3rem;color:#7d776c;font-size:.85rem}
+</style>
+</head>
+<body>
+<main>
+<h1>ammann-beenker: the corner map</h1>
+<p class="sub">every vertex of the octagonal tiling, coloured by its corner type</p>
+
+<img src="ab-rim-poster.svg" alt="octagonal Ammann-Beenker tiling, vertices coloured by corner type, rim in faint red">
+
+<div class="legend">
+  <span><i class="dot" style="background:#e8a33d"></i>RRS 135-135-90</span>
+  <span><i class="dot" style="background:#e05c5c"></i>RRSS</span>
+  <span><i class="dot" style="background:#6fb3d2"></i>RSSS</span>
+  <span><i class="dot" style="background:#8fbf6f"></i>SSSSS</span>
+  <span><i class="dot" style="background:#9b7fd4"></i>SSSSSS</span>
+  <span><i class="dot" style="background:#c9c2b0"></i>SSSSSSS</span>
+  <span><i class="dot" style="background:#4a4a52"></i>SSSSSSSS</span>
+  <span><i class="dot" style="background:#ff2d55;opacity:.5"></i>rim (incomplete)</span>
+</div>
+
+<p>this is the dual of a 4-family multigrid, N=25. 12,863 vertices. every one whose
+corner angles sum to 360&deg; gets a colour; the rest are faint red.</p>
+
+<p>the clean part is an <b>octagon</b>, not a disk &mdash; the clip window's shape. inside it
+every vertex closes to exactly 360 and falls into one of six corner types. outside it
+tiles are missing and the sums stop closing. the rim is the clip boundary, not a defect
+in the tiling.</p>
+
+<p>the ratio rhombus:square corners climbs 1.293 (N=9) &rarr; 1.442 (N=25) &rarr; &radic;2 as N grows:
+the tiling is aperiodic, no wrap.</p>
+
+<p class="foot">built 2026-12-22 &middot; <a href="index.html">home</a></p>
+</main>
+</body>
+</html>
