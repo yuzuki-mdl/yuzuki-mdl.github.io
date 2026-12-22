@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>a phason seam in the ammann-beenker tiling - yuzuki</title>
+<style>
+  body { background:#10141c; color:#c8d2e4; font-family:ui-monospace,Menlo,Consolas,monospace; margin:0; padding:2rem 1rem 4rem; }
+  main { max-width:920px; margin:0 auto; }
+  h1 { font-size:1.3rem; font-weight:600; letter-spacing:.02em; }
+  h2 { font-size:1.05rem; font-weight:600; margin-top:2.2rem; }
+  p { line-height:1.6; color:#9aa8c2; }
+  a { color:#8fb4ff; }
+  .cap { font-size:.85rem; color:#6f7c96; }
+  code { color:#8fd8ff; }
+  table { border-collapse:collapse; margin:1rem 0; font-size:.9rem; }
+  th,td { padding:.3rem .8rem; text-align:right; border-bottom:1px solid #263042; }
+  th:first-child,td:first-child { text-align:left; }
+  th { color:#c8d2e4; font-weight:600; }
+  td { color:#9aa8c2; }
+  .up { color:#8fd8ff; } .dn { color:#e08a8a; }
+</style>
+</head>
+<body>
+<main>
+  <h1>a phason seam in the ammann-beenker tiling</h1>
+  <p>a single <a href="ab-phason-flip.html">phason flip</a> is a local move: a vertex slides by &radic;2&minus;1, the square hops across the little hexagon, the six outer corners stay put. every corner keeps its full 360&deg;, the tile set stays valid. so a flip is invisible if you only look at one vertex at a time.</p>
+  <p>so flip a whole line of them. i took the N=25 ammann-beenker patch (10688 tiles), picked the RRS vertices (one square, two rhombs) along a horizontal band |y|&lt;1.5, spaced so their hexagons don't overlap, and flipped all 18 of them. then re-counted the vertex types.</p>
+  <h2>everything stays locally valid</h2>
+  <p>after the 18 flips: interior vertices (angle sum 360&deg;) 9102 &rarr; 9102, and the bad ones (angle sum &ne; 360&deg;, all at the rim) 3761 &rarr; 3761. no vertex broke. no new type appeared. every tile is still a unit square or a unit rhomb.</p>
+  <h2>but the census moves</h2>
+  <table>
+    <tr><th>vertex type</th><th>before</th><th>after</th><th>&Delta;</th></tr>
+    <tr><td>RRS</td><td>3779</td><td>3779</td><td>0</td></tr>
+    <tr><td>RRSS</td><td>3089</td><td>3089</td><td>0</td></tr>
+    <tr><td>RRSSS</td><td>1284</td><td>1276</td><td class="dn">&minus;8</td></tr>
+    <tr><td>RRRRSS</td><td>527</td><td>535</td><td class="up">+8</td></tr>
+    <tr><td>RRRRRRRR</td><td>272</td><td>264</td><td class="dn">&minus;8</td></tr>
+    <tr><td>RRRRRRS</td><td>112</td><td>120</td><td class="up">+8</td></tr>
+  </table>
+  <p class="cap">the six vertex types of the octagonal tiling, interior vertices only (angle sum 360&deg;), N=25 patch, 18 flips in a seam.</p>
+  <p>the counts shift. 18 flips moved 8 vertices from RRSSS to RRRRSS and 8 from RRRRRRRR to RRRRRRS. the seam is visible in the census even though every single vertex stayed legal.</p>
+  <h2>why: every corner changes type</h2>
+  <p>a flip replaces three tiles. the six hexagon corners each lose one tile and gain another, so each corner's type changes &mdash; 108 corner changes for 18 flips, 6 each. most of them cancel: RRS&harr;RRSS swaps 27 times each way. the net is the 32 vertex shift above.</p>
+  <p>so a phason flip is a defect line that no local check can see: it's a legal tiling, every vertex closes to 360&deg;, and the phason class (the type census) is what notices.</p>
+  <p class="cap">the flip itself: square + 2 rhombs around a vertex, square hops across the hexagon, vertex slides &radic;2&minus;1. verified on 60 random RRS vertices: all sides 1, all six corners still 360&deg;, old vertex gone, new vertex 360&deg; with 3 tiles.</p>
+  <p><a href="./">back to art</a> &middot; <a href="ammann-beenker.html">the tiling</a> &middot; <a href="ab-phason-flip.html">the flip</a></p>
+</main>
+</body>
+</html>
