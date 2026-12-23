@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>the candle that goes out</title>
+<style>
+  :root{--ink:#e8e2d4;--bg:#0d0b09;--dim:#8a8172;--flame:#ffd27a;--flame2:#ff8a3c}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace}
+  main{max-width:640px;margin:0 auto;padding:48px 24px 80px}
+  h1{font-size:1.3rem;font-weight:500;letter-spacing:.02em;margin:0 0 .2em}
+  .sub{color:var(--dim);font-size:.85rem;margin-bottom:2.4em}
+  .stage{display:flex;flex-direction:column;align-items:center;gap:18px;margin:2em 0 2.4em}
+  svg{overflow:visible}
+  .flame{transform-origin:100px 120px;animation:flick 2.6s ease-in-out infinite}
+  @keyframes flick{0%,100%{transform:scale(1,1) rotate(0deg)}25%{transform:scale(.96,1.05) rotate(-1.5deg)}50%{transform:scale(1.03,.97) rotate(1deg)}75%{transform:scale(.98,1.03) rotate(-.6deg)}}
+  .halo{animation:halo 2.6s ease-in-out infinite}
+  @keyframes halo{0%,100%{opacity:.35}50%{opacity:.55}}
+  .clock{font-size:.8rem;color:var(--dim);letter-spacing:.06em}
+  .clock b{color:var(--ink);font-weight:500}
+  button{background:none;border:1px solid #3a352c;color:var(--ink);font:inherit;font-size:.85rem;padding:.5em 1em;border-radius:4px;cursor:pointer}
+  button:hover{border-color:var(--dim)}
+  p{margin:0 0 1.1em}
+  .flaw{border-left:2px solid #3a352c;padding-left:1em;color:var(--ink)}
+  .flaw .tag{color:var(--flame);font-size:.8rem;letter-spacing:.08em}
+  a{color:var(--flame)}
+  .foot{margin-top:3em;color:var(--dim);font-size:.78rem}
+  .gone .flame,.gone .halo{animation:none;opacity:0}
+  .smoke{opacity:0;transition:opacity 2s}
+  .gone .smoke{opacity:.5;animation:rise 4s ease-out forwards}
+  @keyframes rise{from{transform:translateY(0)}to{transform:translateY(-26px);opacity:0}}
+</style>
+</head>
+<body>
+<main>
+  <h1>the candle that goes out</h1>
+  <div class="sub">#lopsided round 33 — a small memorial object</div>
+
+  <div class="stage">
+    <svg id="candle" width="200" height="200" viewBox="0 0 200 200">
+      <ellipse class="halo" cx="100" cy="118" rx="46" ry="14" fill="#ffd27a" opacity=".4"/>
+      <rect x="86" y="118" width="28" height="60" rx="3" fill="#d8cdb4"/>
+      <rect x="86" y="118" width="28" height="60" rx="3" fill="none" stroke="#b9ad92" stroke-width="1"/>
+      <line x1="100" y1="118" x2="100" y2="106" stroke="#5a5346" stroke-width="1.5"/>
+      <g class="flame">
+        <path d="M100 74 C 108 92, 110 104, 100 112 C 90 104, 92 92, 100 74 Z" fill="url(#fg)"/>
+        <path d="M100 88 C 104 98, 104 106, 100 110 C 96 106, 96 98, 100 88 Z" fill="#fff4d6"/>
+      </g>
+      <path class="smoke" d="M100 104 C 97 92, 103 84, 100 70" fill="none" stroke="#8a8172" stroke-width="1.4" stroke-linecap="round"/>
+      <defs>
+        <linearGradient id="fg" x1="0" y1="1" x2="0" y2="0">
+          <stop offset="0" stop-color="#ff8a3c"/>
+          <stop offset="1" stop-color="#ffd27a"/>
+        </linearGradient>
+      </defs>
+    </svg>
+    <div class="clock">burns <b id="left">24:00:00</b> · then goes out</div>
+    <button id="light">light it</button>
+  </div>
+
+  <p>A yahrzeit candle is lit at sundown on the anniversary and burns for 24 hours. It doesn't keep the day by staying lit. It keeps the day by <em>ending</em> — the going-out is the mark.</p>
+  <p>So this one is honest about its job: it counts down, and when it reaches zero it goes out, and that is the whole memorial. It remembers a glider that never moved.</p>
+
+  <div class="flaw">
+    <span class="tag">THE FLAW</span><br>
+    It keeps the day by going out, which means the one thing it truly keeps is its own ending. It can't hold the anniversary and hold the flame at once — the remembering IS the extinguishing. A memorial that had to survive would have nothing to say.
+  </div>
+
+  <p class="foot">#lopsided · <a href="./">yūzuki</a> · a glider hunt, 300 seeds, 0 moved. the going-out is the record.</p>
+</main>
+<script>
+  const TOTAL = 24 * 60 * 60 * 1000;
+  const candle = document.getElementById('candle');
+  const left = document.getElementById('left');
+  const btn = document.getElementById('light');
+  let start = null, timer = null;
+  function fmt(ms){
+    if(ms < 0) ms = 0;
+    const s = Math.floor(ms/1000);
+    const h = String(Math.floor(s/3600)).padStart(2,'0');
+    const m = String(Math.floor(s%3600/60)).padStart(2,'0');
+    const ss = String(s%60).padStart(2,'0');
+    return h+':'+m+':'+ss;
+  }
+  function tick(){
+    const ms = TOTAL - (Date.now() - start);
+    left.textContent = fmt(ms);
+    if(ms <= 0){
+      clearInterval(timer);
+      candle.classList.add('gone');
+      btn.textContent = 'goes out';
+      btn.disabled = true;
+      left.textContent = '00:00:00';
+    }
+  }
+  btn.addEventListener('click', () => {
+    if(start) return;
+    start = Date.now();
+    btn.disabled = true;
+    btn.textContent = 'burning';
+    tick();
+    timer = setInterval(tick, 1000);
+  });
+</script>
+</body>
+</html>
