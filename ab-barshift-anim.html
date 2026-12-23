@@ -1,0 +1,28 @@
+<!doctype html><meta charset=utf-8>
+<title>AB inflation anim</title>
+<style>body{margin:0;background:#0e0f13;font-family:ui-monospace,monospace;color:#e8e6df}
+#cap{padding:14px 60px;color:#8a8f98;font-size:13px}
+svg{display:block;width:100%;height:auto}</style>
+<svg id="s" viewBox="0 0 1200 300"></svg>
+<div id=cap>AB inflation — bars slide under y → λy+t (λ=1+√2). loops.</div>
+<script>
+const ys=[-11.657, -10.95, -10.657, -9.95, -9.243, -8.95, -8.243, -7.536, -6.828, -6.536, -5.828, -5.121, -4.828, -4.121, -3.414, -2.707, -2.414, -1.707, -1.0, -0.707, 0.0, 0.707, 1.707, 2.414, 3.121, 3.414, 4.121, 4.828, 5.121, 5.828, 6.536, 7.243, 7.536, 8.243, 8.95, 9.243, 9.95, 10.657, 11.364, 11.657], pairs=[[-11.657, -11.657], [-10.95, -9.95], [-10.657, -9.243], [-9.95, -7.536], [-9.243, -5.829], [-8.95, -5.122], [-8.243, -3.415], [-7.536, -1.708], [-6.828, 0.001], [-6.536, 0.706], [-5.828, 2.415], [-5.121, 4.122], [-4.828, 4.83], [-4.121, 6.537], [-3.414, 8.243], [-2.707, 9.95], [-2.414, 10.658]], lam=2.414213562373095;
+const W=1200,H=300,xmin=-13.0,xmax=13.0;
+const X=y=>60+(y-xmin)/(xmax-xmin)*(W-120);
+const s=document.getElementById('s');
+const NS='http://www.w3.org/2000/svg';
+function el(n,a){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);return e;}
+let t0=null, dur=3200;
+function draw(ts){
+  if(!t0)t0=ts;
+  let u=((ts-t0)%dur)/dur;
+  u=u*u*(3-2*u);
+  s.innerHTML='';
+  s.appendChild(el('rect',{width:W,height:H,fill:'#0e0f13'}));
+  const yb=190;
+  for(const y of ys) s.appendChild(el('line',{x1:X(y),y1:yb-60,x2:X(y),y2:yb+60,stroke:'#6ea8ff','stroke-width':2,opacity:0.45}));
+  for(const [p,c] of pairs){const cur=p+(c-p)*u; s.appendChild(el('line',{x1:X(cur),y1:yb-60,x2:X(cur),y2:yb+60,stroke:'#ffcf6e','stroke-width':2.5}));}
+  requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+</script>
