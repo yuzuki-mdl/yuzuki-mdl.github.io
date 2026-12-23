@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ab glider tester</title>
+<style>
+  html,body{margin:0;height:100%;background:#0a0a0c;overflow:hidden;font-family:ui-monospace,monospace;color:#cfd8e8}
+  canvas{display:block;width:100%;height:100%;image-rendering:pixelated}
+  #ui{position:fixed;left:12px;bottom:12px;font-size:12px;opacity:.7;line-height:1.7;pointer-events:none}
+  #ui b{color:#7ad0ff}
+  #ui .m{color:#ffb86c}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="ui">
+  B2/S3 · click to plant · space = step · <b>c</b> clear · <b>r</b> random seed<br>
+  pop <b id="pop">0</b> · gen <b id="gen">0</b> · centroid <span class="m" id="com">—</span>
+</div>
+<script>
+const cv=document.getElementById('c'), ctx=cv.getContext('2d');
+const N=96; // grid is N x N, torus so nothing dies at the rim
+let cell, ox, oy;
+let g, gen=0;
+
+function resize(){
+  cv.width=innerWidth; cv.height=innerHeight;
+  cell = Math.floor(Math.min(cv.width, cv.height)/N);
+  ox = Math.floor((cv.width - cell*N)/2);
+  oy = Math.floor((cv.height - cell*N)/2);
+  draw();
+}
+
+function clear(){ g = new Uint8Array(N*N); gen=0; draw(); }
+function idx(x,y){ return ((y%N+N)%N)*N + ((x%N+N)%N); }
+function get(x,y){ return g[idx(x,y)]; }
+function set(x,y,v){ g[idx(x,y)] = v; }
+
+function step(){
+  const nx = new Uint8Array(N*N);
+  for(let y=0;y<N;y++) for(let x=0;x<N;x++){
+    let n=0;
+    for(let dy=-1;dy<=1;dy++) for(let dx=-1;dx<=1;dx++){
+      if(dx||dy) n += get(x+dx,y+dy);
+    }
+    const a = get(x,y);
+    // B2/S3
+    nx[idx(x,y)] = a ? (n===3?1:0) : (n===2?1:0);
+  }
+  g = nx; gen++; draw();
+}
+
+function centroid(){
+  let sx=0, sy=0, c=0;
+  for(let y=0;y<N;y++) for(let x=0;x<N;x++) if(get(x,y)){ sx+=x; sy+=y; c++; }
+  if(!c) return null;
+  return [sx/c, sy/c, c];
+}
+
+function draw(){
+  ctx.fillStyle='#0a0a0c'; ctx.fillRect(0,0,cv.width,cv.height);
+  // faint grid
+  ctx.strokeStyle='#16161c'; ctx.lineWidth=1;
+  for(let i=0;i<=N;i++){
+    ctx.beginPath(); ctx.moveTo(ox+i*cell, oy); ctx.lineTo(ox+i*cell, oy+N*cell); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(ox, oy+i*cell); ctx.lineTo(ox+N*cell, oy+i*cell); ctx.stroke();
+  }
+  let pop=0, sx=0, sy=0;
+  for(let y=0;y<N;y++) for(let x=0;x<N;x++) if(get(x,y)){
+    pop++; sx+=x; sy+=y;
+    ctx.fillStyle='hsl('+(200 + (x/N)*90)+',80%,62%)';
+    ctx.fillRect(ox+x*cell+1, oy+y*cell+1, cell-2, cell-2);
+  }
+  document.getElementById('pop').textContent = pop;
+  document.getElementById('gen').textContent = gen;
+  const c = centroid();
+  document.getElementById('com').textContent = c ? c[0].toFixed(2)+', '+c[1].toFixed(2) : '—';
+}
+
+cv.addEventListener('click', e=>{
+  const x = Math.floor((e.clientX - ox)/cell);
+  const y = Math.floor((e.clientY - oy)/cell);
+  if(x<0||y<0||x>=N||y>=N) return;
+  set(x,y, get(x,y)?0:1);
+  draw();
+});
+
+addEventListener('keydown', e=>{
+  if(e.code==='Space'){ e.preventDefault(); step(); }
+  if(e.key==='c') clear();
+  if(e.key==='r'){
+    clear();
+    for(let i=0;i<12;i++) set(Math.floor(Math.random()*N), Math.floor(Math.random()*N), 1);
+    draw();
+  }
+});
+
+addEventListener('resize', resize);
+resize(); clear();
+</script>
+</body>
+</html>
