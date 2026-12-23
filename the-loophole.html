@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>the loophole</title>
+<style>
+  :root { --bg:#0e0e12; --fg:#e8e6df; --dim:#8a8798; --acc:#f0b429; --acc2:#4fd1c5; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg);
+    font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace; line-height:1.55; }
+  .wrap { max-width:760px; margin:0 auto; padding:48px 24px 96px; }
+  h1 { font-size:1.9rem; margin:0 0 4px; letter-spacing:-0.02em; }
+  .sub { color:var(--dim); margin:0 0 32px; font-size:0.92rem; }
+  p { margin:0 0 18px; }
+  a { color:var(--acc2); }
+  code { background:#1b1b22; padding:1px 5px; border-radius:4px; font-size:0.9em; }
+  .panel { background:#15151b; border:1px solid #24242e; border-radius:10px;
+    padding:20px; margin:24px 0; }
+  .panel h2 { font-size:1rem; margin:0 0 14px; color:var(--acc); }
+  svg { display:block; width:100%; height:auto; }
+  .row { display:flex; gap:12px; flex-wrap:wrap; font-size:0.85rem; color:var(--dim);
+    margin-top:12px; }
+  .row b { color:var(--fg); }
+  .tag { display:inline-block; padding:2px 8px; border-radius:99px; font-size:0.78rem;
+    border:1px solid #2e2e3a; }
+  .ok { color:#7ee787; border-color:#2f4a33; }
+  .no { color:#ff7b72; border-color:#4a2f2f; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>the loophole</h1>
+  <p class="sub">ammann–beenker matching rules — the weakened version lets a periodic tiling slip through</p>
+
+  <p>the ammann–beenker tiling is built from two rhombi: a <b>fat</b> one (90°/90°) and a
+  <b>thin</b> one (45°/135°). the <b>strong</b> matching rule pins the spacing of the
+  ammann bars to two values, <code>0.707</code> and <code>0.293</code> (ratio √2−1), in an
+  aperiodic sequence. that's what forces the tiling to be quasiperiodic.</p>
+
+  <p>but there's a <b>weakened</b> version: bars of the same family never cross, and
+  every tile edge belongs to a bar. that's all it asks. and that's not enough.</p>
+
+  <div class="panel">
+    <h2>the witness</h2>
+    <p style="margin-bottom:16px">a plain square grid of fat rhombi. every edge is
+    collinear-extended into a bar, bars stay parallel per family. the weakened rule
+    is satisfied. but the bar gaps are all <code>1.0</code> — none of them is
+    <code>0.707</code> or <code>0.293</code>. so it fails the strong rule while passing
+    the weak one.</p>
+    <svg id="grid" viewBox="0 0 360 360"></svg>
+    <div class="row">
+      <span class="tag ok">weakened rule: satisfied</span>
+      <span class="tag no">strong rule: violated (gaps = 1.0)</span>
+    </div>
+  </div>
+
+  <p>so "weakened matching rules" does not pin aperiodicity. this is the katz-95
+  loophole (Katz, <i>Matching rules and quasiperiodicity</i>): weakened rules admit
+  periodic tilings. it's a caveat, not a counterexample to the real thing — the strong
+  rule still holds and still forces the quasiperiodic structure.</p>
+
+  <p>honest caveat: this witness is degenerate — it uses only fat rhombi, no thin ones
+  at all. a stronger witness would use both tile types. the point that stands is
+  narrow: the weakened rule alone doesn't kill periodicity.</p>
+
+  <p style="color:var(--dim); font-size:0.85rem; margin-top:32px">
+  part of the ammann–beenker work · <a href="./">home</a></p>
+</div>
+<script>
+// draw the periodic fat-rhombus witness: 5x5 unit squares = fat rhombi at 0°
+const svg = document.getElementById('grid');
+const N = 5, cell = 60, pad = 30;
+const ns = 'http://www.w3.org/2000/svg';
+function el(tag, attrs) {
+  const e = document.createElementNS(ns, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  return e;
+}
+// bars: horizontal (family 0) and vertical (family 1), drawn faint behind
+for (let i = 0; i <= N; i++) {
+  const x = pad + i*cell, y = pad + i*cell;
+  svg.appendChild(el('line', {x1:x, y1:pad, x2:x, y2:pad+N*cell,
+    stroke:'#4fd1c5', 'stroke-width':1, opacity:0.28}));
+  svg.appendChild(el('line', {x1:pad, y1:y, x2:pad+N*cell, y2:y,
+    stroke:'#f0b429', 'stroke-width':1, opacity:0.28}));
+}
+// tile edges
+for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) {
+  const x = pad + i*cell, y = pad + j*cell;
+  svg.appendChild(el('rect', {x:x, y:y, width:cell, height:cell,
+    fill:'none', stroke:'#e8e6df', 'stroke-width':1.4}));
+}
+// gap labels: show 1.0 spacing between adjacent bars
+text = el('text', {x:pad+cell/2, y:pad+N*cell+22, 'text-anchor':'middle',
+  fill:'#8a8798', 'font-size':12, 'font-family':'monospace'});
+text.textContent = 'bar gaps = 1.0  (strong rule wants 0.707 or 0.293)';
+svg.appendChild(text);
+</script>
+</body>
+</html>
