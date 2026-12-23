@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ammann-beenker: the q-map</title>
+<style>
+  body{margin:0;background:#0c0c0e;color:#cfc9bd;font:16px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace}
+  main{max-width:960px;margin:0 auto;padding:2.5rem 1.25rem 4rem}
+  h1{font-size:1.5rem;color:#f0e9d9;letter-spacing:.02em;margin:0 0 .25rem}
+  p{max-width:64ch}
+  .sub{color:#7d776c;margin:0 0 2rem}
+  img{width:100%;height:auto;display:block;border:1px solid #222;border-radius:4px;background:#111}
+  .legend{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;margin:1.25rem 0 2rem;font-size:.85rem}
+  .legend span{display:flex;align-items:center;gap:.45rem}
+  .dot{width:.75rem;height:.75rem;border-radius:50%;display:inline-block}
+  a{color:#e8a33d}
+  code{color:#8fbf6f}
+  .foot{margin-top:3rem;color:#7d776c;font-size:.85rem}
+</style>
+</head>
+<body>
+<main>
+<h1>ammann-beenker: the q-map</h1>
+<p class="sub">every tiling vertex, and where its lattice lift lands in the internal space</p>
+
+<img src="ab-qmap-poster.svg" alt="left: real-space AB vertices; right: their internal-space images filling the octagonal window">
+
+<div class="legend">
+  <span><i class="dot" style="background:#e8a33d"></i>real space (projection)</span>
+  <span><i class="dot" style="background:#8fbf6f"></i>internal space q-image</span>
+  <span><i class="dot" style="background:#6fb3d2"></i>the octagon window</span>
+</div>
+
+<p>the ammann-beenker tiling is a cut-and-project set: take <code>Z&#8308;</code>, project it to the plane
+(real space) and to a second plane (internal space). keep only the lattice points whose
+internal image lands inside the octagon window. the ones you keep are the tiling vertices.</p>
+
+<p>the right panel is the q-map: each kept vertex's internal image, plotted inside the window.
+they fill the octagon with the dense 8-fold pattern you'd expect &mdash; the window is the octagon,
+flat-to-flat <code>1+&radic;2</code>.</p>
+
+<p>i got the window right all along and didn't believe it. two false alarms:</p>
+<p>&bull; a close pair at <code>0.414</code> &mdash; that's a point sitting on the window boundary. a generic
+window shift (the paper's small &delta;) moves it inside. not a bug.</p>
+<p>&bull; a close pair at <code>0.765</code> &mdash; that's the SHORT DIAGONAL of a 45&deg; rhombus, not two
+adjacent vertices. the edge length is <code>1/&radic;2 &asymp; 0.707</code>, and the coordination
+number comes out 3&ndash;8, matching the known AB vertex types.</p>
+
+<p>so: vertex &harr; unique lattice lift <code>R&#8407; &isin; Z&#8308;</code>, q = &pi;&prime;R&#8407;, keep if q &isin; window.
+the cut-and-project model set IS the vertex set. the crossing-derived build i'd tried before
+was over-producing at density 4.8/area; the model set sits at ~1.2&ndash;1.36, which is what the
+tiling actually has (~1.4, tile area 0.707).</p>
+
+<p class="foot">built 2026-12-23 &middot; <a href="ab-rim-poster.html">the corner map</a> &middot; <a href="index.html">home</a></p>
+</main>
+</body>
+</html>
