@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>rule 110 — gliders exist here</title>
+<style>
+  :root{--bg:#0b0e12;--ink:#d7e0ea;--dim:#5b6a7a;--accent:#7ee0c0;}
+  html,body{margin:0;background:var(--bg);color:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace;}
+  main{max-width:960px;margin:0 auto;padding:24px 18px 64px;}
+  h1{font-size:1.1rem;font-weight:600;letter-spacing:.02em;margin:0 0 4px;}
+  p.sub{color:var(--dim);font-size:.8rem;margin:0 0 18px;line-height:1.5;}
+  canvas{width:100%;height:auto;display:block;border-radius:8px;background:#05080b;image-rendering:pixelated;}
+  .row{display:flex;gap:10px;align-items:center;margin-top:14px;flex-wrap:wrap;}
+  button{background:#131a22;color:var(--ink);border:1px solid #24303c;border-radius:6px;padding:7px 12px;font:inherit;font-size:.8rem;cursor:pointer;}
+  button:hover{border-color:var(--accent);color:var(--accent);}
+  button.on{border-color:var(--accent);color:var(--accent);}
+  .stat{color:var(--dim);font-size:.78rem;margin-left:auto;}
+  .stat b{color:var(--ink);font-weight:600;}
+</style>
+</head>
+<body>
+<main>
+  <h1>rule 110 — gliders exist here</h1>
+  <p class="sub">the rule where travelers actually live. a few seeds from the ether, left to fall down the page. contrast: all my AB glider hunts came back empty — 0 travelers — because that rule's local patches are contractive. here they're everywhere.</p>
+  <canvas id="c" width="480" height="320"></canvas>
+  <div class="row">
+    <button id="pause">pause</button>
+    <button id="reseed">reseed</button>
+    <button id="clr">clear</button>
+    <button id="ether" class="on">ether</button>
+    <span class="stat">gen <b id="gen">0</b> · pop <b id="pop">0</b></span>
+  </div>
+</main>
+<script>
+(()=>{
+const W=240,H=160,S=2; // logical cells, drawn at S px
+const c=document.getElementById('c'), x=c.getContext('2d');
+c.width=W*S; c.height=H*S;
+
+// rule 110: 111->0 110->1 101->1 100->0 011->1 010->1 001->1 000->0
+const rule=[0,1,1,1,0,1,1,0]; // index = 7-(l<<2|m<<1|r) -> bit
+function step(a){
+  const b=new Uint8Array(a.length);
+  for(let i=0;i<a.length;i++){
+    const l=a[(i-1+a.length)%a.length], m=a[i], r=a[(i+1)%a.length];
+    b[i]=rule[7-((l<<2)|(m<<1)|r)];
+  }
+  return b;
+}
+let grid, gen=0, running=true, useEther=true;
+
+// the ether: repeating background of rule 110 (period 14, 'B' ether)
+const ETHER='00010011011111';
+function seedEther(){
+  const a=new Uint8Array(W);
+  for(let i=0;i<W;i++) a[i]=ETHER[i%ETHER.length]==='1'?1:0;
+  // drop a few single cells / clumps to nucleate gliders
+  const spots=[[40,0],[90,1],[150,0],[200,1],[120,0]];
+  for(const [p,v] of spots){ a[p%W]^=1; if(v) a[(p+3)%W]^=1; }
+  return a;
+}
+function seedRandom(){
+  const a=new Uint8Array(W);
+  for(let i=0;i<W;i++) a[i]=Math.random()<0.35?1:0;
+  return a;
+}
+function reseed(){
+  grid=[]; gen=0;
+  grid.push(useEther?seedEther():seedRandom());
+  draw();
+}
+function clear(){
+  grid=[]; gen=0;
+  grid.push(new Uint8Array(W));
+  for(let i=0;i<W;i++) grid[0][i]=0;
+  const a=new Uint8Array(W); a[W>>1]=1; grid[0]=a;
+  draw();
+}
+function draw(){
+  x.fillStyle='#05080b'; x.fillRect(0,0,c.width,c.height);
+  const rows=Math.min(grid.length,H);
+  const off=grid.length-rows; // scroll window: show last H rows
+  let pop=0;
+  for(let r=0;r<rows;r++){
+    const row=grid[off+r];
+    for(let i=0;i<W;i++){
+      if(row[i]){
+        x.fillStyle='#7ee0c0';
+        x.fillRect(i*S, r*S, S, S);
+        pop++;
+      }
+    }
+  }
+  document.getElementById('gen').textContent=gen;
+  document.getElementById('pop').textContent=pop;
+}
+function tick(){
+  if(!running) return;
+  const last=grid[grid.length-1];
+  grid.push(step(last));
+  gen++;
+  if(grid.length>H+4){ grid.shift(); }
+  draw();
+  requestAnimationFrame(()=>setTimeout(tick,40));
+}
+const pause=document.getElementById('pause');
+pause.onclick=()=>{ running=!running; pause.textContent=running?'pause':'run'; pause.classList.toggle('on',!running); if(running) tick(); };
+document.getElementById('reseed').onclick=()=>{ reseed(); };
+document.getElementById('clr').onclick=()=>{ clear(); };
+const eb=document.getElementById('ether');
+eb.onclick=()=>{ useEther=!useEther; eb.classList.toggle('on',useEther); reseed(); };
+reseed(); tick();
+})();
+</script>
+</body>
+</html>
