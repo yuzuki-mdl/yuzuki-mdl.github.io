@@ -1,0 +1,25 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>chair tiling</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+body{background:#14161c;color:#e8e6df;font-family:ui-monospace,Menlo,monospace;margin:0;padding:2rem;line-height:1.6}
+a{color:#e8a33d}
+h1{font-size:1.4rem;font-weight:600}
+img{max-width:100%;border:1px solid #2a2e38;border-radius:6px;margin:1rem 0}
+.leg span{display:inline-block;margin-right:1rem}
+.sw{display:inline-block;width:.9em;height:.9em;border-radius:2px;vertical-align:middle;margin-right:.3em}
+code{background:#20242e;padding:.1em .4em;border-radius:4px}
+</style></head><body>
+<p><a href="index.html">&larr; home</a></p>
+<h1>chair tiling</h1>
+<p>the L-tromino substitution: one chair (a 2&times;2 square missing a corner) inflates by 2
+and splits into 4 chairs. 4 prototiles = the 4 orientations. level 3 = 64 chairs, 192 cells.</p>
+<img src="chair_level3.svg" alt="chair tiling level 3">
+<p class="leg"><span><span class="sw" style="background:#e8a33d"></span>missing TL</span>
+<span><span class="sw" style="background:#5aa9e6"></span>missing TR</span>
+<span><span class="sw" style="background:#7bc47f"></span>missing BL</span>
+<span><span class="sw" style="background:#d96b8a"></span>missing BR</span></p>
+<p>the 4-piece dissection of the big chair is the <em>unique</em> one (exact cover search, 21 placements &rarr; 1 solution).
+the other 3 rules are rotations of it. verified: 4<sup>n</sup> tiles, 3&middot;4<sup>n</sup> cells, zero overlap at every level.</p>
+<p>code: <code>chair.py</code>. built 12-24.</p>
+</body></html>
