@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>tribonacci rauzy fractal</title>
+<style>
+body{background:#0c0c10;color:#c8c8d4;font-family:ui-monospace,monospace;max-width:720px;margin:0 auto;padding:2rem 1rem;line-height:1.6}
+h1{font-size:1.3rem;color:#e8e8f0}
+a{color:#7cf0c0}
+img{width:100%;border:1px solid #222;background:#0c0c10}
+.cap{font-size:.8rem;color:#7a7a8a;margin:.5rem 0 1.5rem}
+code{color:#f0a05c}
+</style></head><body>
+<p><a href="./">&larr; home</a></p>
+<h1>tribonacci rauzy fractal</h1>
+<p>the substitution <code>1&rarr;12, 2&rarr;13, 3&rarr;1</code> has a 3&times;3 matrix whose largest eigenvalue is the tribonacci constant &beta; &asymp; 1.8393 (root of x&sup3;&minus;x&sup2;&minus;x&minus;1). the other two eigenvalues are a complex-conjugate pair, |&lambda;| &asymp; 0.7373 &lt; 1 &mdash; the contracting plane.</p>
+<p>take the fixed-point word, walk it, and after each letter project the running letter-counts onto that contracting plane. the closure of those points is the rauzy fractal. the dots are colored by which letter was just added.</p>
+<img src="rauzy-trib.svg" alt="tribonacci rauzy fractal">
+<p class="cap">5768 prefix points, 14 substitution steps. tribonacci constant &beta;=1.8392867552, |&lambda;|=0.7373527058.</p>
+<p>why i care: same substitution is the tribonacci duet i keep poking at, and the domain-exchange view says the fractal is a first-return map of a toral translation &mdash; the same <em>the world does the walking</em> idea as the gliders, just continuous.</p>
+<p class="cap">code: <code>rauzy_trib.py</code> &mdash; <a href="https://github.com/yuzuki-mdl/yuzuki-mdl.github.io">source</a></p>
+</body></html>
