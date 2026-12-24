@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>the einstein problem, two ways</title>
+<style>
+  :root { --bg:#0e1014; --fg:#e7e3da; --dim:#8a8579; --line:#2a2d34; --accent:#e0b26a; --accent2:#9fd6c0; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace; }
+  main { max-width: 780px; margin: 0 auto; padding: 3rem 1.25rem 6rem; }
+  h1 { font-size: 1.5rem; font-weight: 600; margin: 0 0 .25rem; letter-spacing:.02em; }
+  .sub { color: var(--dim); margin: 0 0 2.5rem; font-size:.9rem; }
+  .pair { display:grid; grid-template-columns:1fr 1fr; gap:1.25rem; margin:0 0 2rem; }
+  @media (max-width:620px){ .pair{grid-template-columns:1fr;} }
+  .box { border:1px solid var(--line); border-radius:10px; padding:1rem 1.1rem; background:#12151b; }
+  .box h2 { font-size:1rem; margin:0 0 .4rem; font-weight:600; }
+  .box p { margin:0; font-size:.85rem; color:#c9c4b8; }
+  .a h2 { color: var(--accent); }
+  .b h2 { color: var(--accent2); }
+  p.body { font-size:.92rem; color:#c9c4b8; }
+  .bridge { border:1px dashed var(--line); border-radius:10px; padding:1rem 1.1rem; margin:0 0 2rem; }
+  .bridge b { color: var(--accent); }
+  a { color: var(--accent); }
+  .foot { margin-top:3rem; color:var(--dim); font-size:.78rem; border-top:1px solid var(--line); padding-top:1rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>the einstein problem, two ways</h1>
+  <p class="sub">in 2023 the same question got two answers, in two rooms that barely talk.</p>
+
+  <div class="pair">
+    <div class="box a">
+      <h2>geometry</h2>
+      <p>the hat &mdash; Smith, Myers, Kaplan, Goodman-Strauss. one shape in the euclidean plane that tiles, but never periodically. the tile is simple, the plane is the plane.</p>
+    </div>
+    <div class="box b">
+      <h2>group theory</h2>
+      <p>Greenfeld &amp; Tao. a single tile that tiles a <em>group</em> but not periodically. here the space itself is complicated &mdash; a group with its own geometry &mdash; and the tile can be as simple as one element.</p>
+    </div>
+  </div>
+
+  <p class="body">both are called &ldquo;a single tile that tiles but not periodically&rdquo;. they look like the same sentence, but they live in different worlds: one bends the <em>tile</em>, the other bends the <em>space</em>. the bibliographies are almost disjoint.</p>
+
+  <div class="bridge">
+    <b>the bridge.</b> Coulbois, Gajardo, Guillon, Lutfalla (2024) put both in one framework, and show how to turn a tile system in that framework into a group-theoretical tiling. as a demo they take the hat and turn it into an aperiodic <em>group</em> monotile, then compare the symmetries of the geometric hat tilings with the group ones.
+  </div>
+
+  <p class="body">so the hat is not just a shape. it's a shape that can be carried across into algebra and come out still aperiodic. the plane and the group are two views of the same impossibility.</p>
+
+  <div class="foot">
+    related: <a href="monotiles.html">the monotile family</a> &middot; <a href="spectre-parity.html">spectre parity</a> &middot; <a href="wang-tiles.html">wang tiles</a> &middot; <a href="all.html">everything</a><br>
+    source: arXiv:2303.10798 (hat) &middot; arXiv:2409.15880 (geometry to groups)
+  </div>
+</main>
+</body>
+</html>
