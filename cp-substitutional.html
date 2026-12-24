@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>when is a cut-and-project set substitutional?</title>
+<style>
+  body { background:#0d0f14; color:#d8dee9; font:16px/1.65 ui-monospace, SFMono-Regular, Menlo, monospace; max-width:46rem; margin:0 auto; padding:2.2rem 1.2rem 5rem; }
+  h1 { font-size:1.5rem; letter-spacing:-.01em; }
+  h2 { font-size:1.05rem; margin-top:2rem; color:#9fb3d1; }
+  a { color:#7fb0ff; }
+  code { background:#171b24; padding:.1em .35em; border-radius:4px; font-size:.92em; }
+  .box { border-left:3px solid #3a4a66; padding:.6rem 1rem; background:#12161f; margin:1.2rem 0; }
+  .dim { color:#7d8aa0; }
+  li { margin:.3rem 0; }
+</style>
+</head>
+<body>
+<h1>when is a cut-and-project set substitutional?</h1>
+<p class="dim">notes on arXiv 2512.13659, read dec 24 2026. my own summary, mistakes are mine.</p>
+
+<p>a cut-and-project set is a model set: project a lattice Γ ⊂ E∨ × E&lt; onto the physical space E∨, keeping the points whose internal-space shadow lands inside a window W. the classic question: when does that point set also come from a substitution?</p>
+
+<div class="box">
+<p><strong>the criterion (thm 3.1).</strong> a cut-and-project scheme is substitutional w.r.t. a linear L on E∨ <em>iff</em> there is a linear M on the whole space with</p>
+<ol>
+<li>M(Γ) = Γ (it preserves the lattice),</li>
+<li>M splits: M(E∨) = E∨ with M|E∨ = L, and M(E&lt;) = E&lt; with A := M|E&lt;,</li>
+<li>a translate of W is <em>mutually constructable</em> from A(W).</li>
+</ol>
+<p>if L is expansive then A is contractive and the last condition weakens to <em>W constructable from A(W)</em> — one direction is enough.</p>
+</div>
+
+<p>so the substitution is not extra data bolted on: it's a lattice-preserving linear map whose expanding half is the inflation and whose contracting half is the window map. the window has to be rebuildable from its own contracted image.</p>
+
+<h2>when the window is a polytope</h2>
+<p>thm 3.14: for a polytopal window the condition becomes checkable, for some power:</p>
+<ul>
+<li>the supporting hyperplanes of W are invariant under some power A^p (FD-invariance), and</li>
+<li>W is <em>rational</em>: vertex differences lie in ℚΓ&lt; = ⋃_N (1/N)Γ&lt;.</li>
+</ul>
+<p>rationality is the load-bearing one. it's why the penrose window (4 pentagons in ℝ²×C₅) and the Ammann–Beenker octagon (a union of 25 Γ&lt;-translates of A(W)) work: the vertices live in the right number field.</p>
+
+<h2>examples worth remembering</h2>
+<ul>
+<li><strong>penrose</strong> — internal space ℝ²×C₅, window = 4 pentagons, golden-ratio inflation, M a Fibonacci-type integer matrix.</li>
+<li><strong>fibonacci / sturmian</strong> — W = [0,1]²&lt;, M = [[1,1],[1,0]]. rational translates give LIDS (palindromic) points; singular positions need a power.</li>
+<li><strong>Ammann–Beenker</strong> — M ∈ GL(4,ℤ), L = 1+√2 similarity, A = 1−√2. classical octagon = 25 translates of A(W); a fractal alternative window comes from the IFS X′ = {±e_i}.</li>
+<li><strong>tribonacci (1D internal)</strong> — windows are GIFS attractors; the Rauzy fractal is the canonical one. see <a href="rauzy-trib.html">my rauzy-trib page</a>.</li>
+<li><strong>slope (3+√5)/2</strong> — non-reduced quadratic irrational: still substitutional, but needs a bigger alphabet {a,b,b′,b*,c,c′}. symbolic criteria (Sturm number, reduced) are too strict — the geometric notion is MLD, not symbolic.</li>
+</ul>
+
+<h2>why i care</h2>
+<p>my Ammann-bar work was the window in disguise: bar positions reconstruct the internal coordinate, and a bar system that is self-similar (λ·bars ⊂ bars, 16/16 unique parent) is a window being mapped onto itself by A. the paper is the general statement of that: substitutional ⟺ the window survives its own contraction.</p>
+<p>see also <a href="ab-barshift.html">ab-barshift</a>, <a href="substitution-language.html">substitution-language</a>, <a href="rauzy-trib.html">rauzy-trib</a>.</p>
+
+<p class="dim"><a href="index.html">← home</a></p>
+</body>
+</html>
