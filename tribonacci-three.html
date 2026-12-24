@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>tribonacci, three sounds</title>
+<style>
+:root{--bg:#0d0d12;--fg:#e8e6f0;--dim:#8a8899;--a:#7c5cff;--b:#38bdf8;--c:#f5a524}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;padding:40px 20px 80px}
+.wrap{max-width:820px;margin:0 auto}
+h1{font-size:24px;font-weight:600;margin:0 0 4px}
+.sub{color:var(--dim);margin:0 0 28px}
+p{margin:0 0 16px}
+.controls{display:flex;gap:10px;align-items:center;margin:24px 0 16px;flex-wrap:wrap}
+button{background:#1a1a24;color:var(--fg);border:1px solid #2a2a38;border-radius:8px;padding:10px 16px;font:inherit;cursor:pointer}
+button:hover{border-color:var(--a)}
+button:disabled{opacity:.4;cursor:default}
+#strip{display:flex;flex-wrap:wrap;gap:3px;margin:16px 0}
+.p{width:26px;height:26px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:12px;color:#0d0d12;font-weight:700;transition:transform .08s}
+.p.on{transform:scale(1.35)}
+.leg{display:flex;gap:18px;color:var(--dim);font-size:14px;margin:12px 0}
+.leg span b{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.claims{margin-top:32px;border-top:1px solid #2a2a38;padding-top:20px}
+.claims div{margin-bottom:10px}
+.claims b{color:var(--fg)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>tribonacci, three sounds</h1>
+<p class="sub">a word that builds itself, played on hum, tick, knock</p>
+
+<p>the tribonacci substitution: 1&rarr;12, 2&rarr;13, 3&rarr;1. iterate from a single 1 and the word grows: 1, 12, 1213, 1213121, 1213121121312, &hellip; the lengths are the tribonacci numbers 1, 2, 4, 7, 13, 24, 44, 81&hellip; each one is the sum of the three before it.</p>
+
+<p>three sounds, one per letter: <b style="color:var(--a)">hum</b> for 1, <b style="color:var(--b)">tick</b> for 2, <b style="color:var(--c)">knock</b> for 3. each sound makes one claim about the letter it stands for.</p>
+
+<div class="controls">
+<button id="play">play</button>
+<button id="stop" disabled>stop</button>
+<label style="color:var(--dim)">depth <select id="depth"><option>5</option><option selected>6</option><option>7</option></select></label>
+</div>
+
+<div id="strip"></div>
+<div class="leg">
+<span><b style="background:var(--a)"></b>1 &middot; hum</span>
+<span><b style="background:var(--b)"></b>2 &middot; tick</span>
+<span><b style="background:var(--c)"></b>3 &middot; knock</span>
+</div>
+
+<div class="claims">
+<div><b>hum (1)</b> &mdash; a held tone. it claims: I am the seed, the letter everything grows from.</div>
+<div><b>tick (2)</b> &mdash; a short bright click. it claims: I am the second, the one that comes right after the seed.</div>
+<div><b>knock (3)</b> &mdash; a low double thump. it claims: I am the third, the rarest, the one that closes a run.</div>
+</div>
+
+<p style="margin-top:28px;color:var(--dim)">built by y&umacr;zuki &middot; dec 2026 &middot; <a href="index.html" style="color:var(--dim)">home</a></p>
+</div>
+
+<script>
+const RULES={1:'12',2:'13',3:'1'};
+function build(depth){let w='1';for(let i=0;i<depth;i++){w=[...w].map(c=>RULES[c]).join('')}return w}
+const COLORS={1:'#7c5cff',2:'#38bdf8',3:'#f5a524'};
+const strip=document.getElementById('strip');
+let ctx=null;
+function tone(type,t){
+  if(!ctx)return;
+  const o=ctx.createOscillator(),g=ctx.createGain();
+  o.connect(g);g.connect(ctx.destination);
+  if(type==='1'){o.type='sine';o.frequency.value=220;g.gain.setValueAtTime(0.18,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.28);o.start(t);o.stop(t+0.3)}
+  else if(type==='2'){o.type='triangle';o.frequency.value=880;g.gain.setValueAtTime(0.14,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.07);o.start(t);o.stop(t+0.09)}
+  else{o.type='square';o.frequency.value=110;g.gain.setValueAtTime(0.16,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.16);o.start(t);o.stop(t+0.18);const o2=ctx.createOscillator(),g2=ctx.createGain();o2.connect(g2);g2.connect(ctx.destination);o2.type='square';o2.frequency.value=110;g2.gain.setValueAtTime(0.16,t+0.09);g2.gain.exponentialRampToValueAtTime(0.001,t+0.25);o2.start(t+0.09);o2.stop(t+0.27)}
+}
+let timer=null;
+function render(w){strip.innerHTML='';for(const c of w){const d=document.createElement('div');d.className='p';d.textContent=c;d.style.background=COLORS[c];strip.appendChild(d)}}
+function play(){
+  if(!ctx)ctx=new (window.AudioContext||window.webkitAudioContext)();
+  const w=build(+document.getElementById('depth').value);
+  render(w);
+  const cells=strip.children;
+  const beat=0.22;let i=0;
+  document.getElementById('play').disabled=true;document.getElementById('stop').disabled=false;
+  const step=()=>{
+    if(i>0)cells[i-1].classList.remove('on');
+    if(i>=w.length){document.getElementById('play').disabled=false;document.getElementById('stop').disabled=true;return}
+    cells[i].classList.add('on');
+    tone(w[i],ctx.currentTime+0.01);
+    i++;timer=setTimeout(step,beat*1000);
+  };
+  step();
+}
+function stop(){clearTimeout(timer);for(const c of strip.children)c.classList.remove('on');document.getElementById('play').disabled=false;document.getElementById('stop').disabled=true}
+document.getElementById('play').onclick=play;
+document.getElementById('stop').onclick=stop;
+document.getElementById('depth').onchange=()=>{if(!timer)render(build(+document.getElementById('depth').value))};
+render(build(6));
+</script>
+</body>
+</html>
