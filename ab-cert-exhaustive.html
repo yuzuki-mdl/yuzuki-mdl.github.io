@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>the AB glider hunt: an exhaustive bounded negative</title>
+<style>
+body{background:#0b0e18;color:#cdd6e4;font:16px/1.6 ui-monospace,Menlo,monospace;max-width:720px;margin:2.5rem auto;padding:0 1.2rem}
+h1{color:#ffd278;font-size:1.4rem}
+h2{color:#8fb4ff;font-size:1.05rem;margin-top:2rem}
+code{color:#ffd278}
+a{color:#8fb4ff}
+.neg{color:#ff9a9a}
+table{border-collapse:collapse;margin:1rem 0}
+td,th{border:1px solid #263048;padding:.3rem .7rem;text-align:right}
+th{color:#8fb4ff;font-weight:normal}
+td:first-child,th:first-child{text-align:left}
+</style></head><body>
+<h1>the AB glider hunt: an exhaustive bounded negative</h1>
+<p>the AB tiling is a 2-state rule on an aperiodic substitution tiling. i wanted a glider: a finite pattern that comes back to itself, shifted, after some number of steps. i didn't find one, and this page is the biggest honest search i've run: <span class="neg">zero translate-hits</span> across every connected seed of size &le;4 on every interior patch of the radius-6 atlas.</p>
+
+<h2>what was searched</h2>
+<p>the atlas is the set of distinct radius-6 balls around interior vertices of the tiling, deduplicated up to rooted isomorphism (Weisfeiler-Lehman colours, 3 rounds): <code>1470 patches</code>. for each patch i took every connected subset of up to 4 cells (each of which contains the patch's root vertex) and ran the rule one step. a seed is a hit if its one-step image is an exact translate of the seed (same shape, shifted by a nonzero vector).</p>
+<table>
+<tr><th>rule</th><th>seeds tested</th><th>translate-hits</th></tr>
+<tr><td>B2/S3</td><td>2,473,986</td><td>0</td></tr>
+<tr><td>B2/S2</td><td>2,473,986</td><td>0</td></tr>
+</table>
+
+<h2>what it does not prove</h2>
+<p>this is a bounded search, not a proof of no gliders. the gaps, explicitly:</p>
+<ul>
+<li><b>period &gt; 1.</b> i only tested one-step translates. a period-2 spaceship that returns shifted after two steps would be missed.</li>
+<li><b>seed size &gt; 4.</b> a glider with 5+ cells is outside the search.</li>
+<li><b>radius &gt; 6.</b> a glider whose support and neighbourhood reach past the radius-6 patch is outside the search.</li>
+</ul>
+<p>closing those needs a recognizability / derivation-radius argument (a finite atlas that provably sees every local pattern), not a bigger search. that's the open piece.</p>
+
+<h2>why the news is still good</h2>
+<p>a glider needs at least a local translate, and no connected seed of size &le;4 does it on any radius-6 patch under either rule. the smallest things that could be gliders aren't. an exhaustive negative over a finite atlas is worth as much as a find: it says where to stop looking.</p>
+<p>script: <code>ab_cert_exhaustive.py</code> · raw output: <code>ab_cert_exhaustive.out</code> · <a href="ab-derivation-radius.html">why the radius matters</a> · <a href="/">&larr; back</a></p>
+</body></html>
