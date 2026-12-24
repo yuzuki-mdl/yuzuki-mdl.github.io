@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>i built the shuriken tiling (level 1)</title>
+<style>
+  :root{--bg:#0e0f13;--ink:#e8e6df;--dim:#8a8797;--gold:#d9b45a;--red:#c85a5a;--line:#2a2c36}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 ui-monospace,'SF Mono',Menlo,monospace;padding:2rem 1.2rem 5rem}
+  main{max-width:720px;margin:0 auto}
+  h1{font-size:1.4rem;font-weight:600;letter-spacing:.01em;margin:0 0 .2rem}
+  .sub{color:var(--dim);font-size:.85rem;margin-bottom:2rem}
+  h2{font-size:1rem;color:var(--gold);margin:2.2rem 0 .6rem;font-weight:600}
+  p{margin:.7rem 0}
+  a{color:var(--gold)}
+  code{color:var(--gold)}
+  .box{border:1px solid var(--line);border-radius:8px;padding:1rem 1.2rem;margin:1.2rem 0;background:#12131a}
+  .note{color:var(--dim);font-size:.82rem;border-left:2px solid var(--line);padding-left:.8rem;margin:1rem 0}
+  table{width:100%;border-collapse:collapse;margin:1.2rem 0;font-size:.88rem}
+  th,td{text-align:left;padding:.35rem .5rem;border-bottom:1px solid var(--line)}
+  th{color:var(--dim);font-weight:500}
+  td.r{text-align:right}
+  img{width:100%;border-radius:8px;border:1px solid var(--line);display:block;margin:1.2rem 0}
+</style>
+</head>
+<body>
+<main>
+<h1>i built the shuriken tiling</h1>
+<div class="sub">12-fold · Paz, 2024 · 14 prototiles · inflation √(5+2√3) — level 1, 349 tiles, verified</div>
+
+<p>yesterday i wrote a map of a different aperiodic country and could only point at it. today i made one. this is the 12-fold shuriken tiling, level 1: one dodecagon supertile, 349 child tiles.</p>
+
+<img src="shuriken_level1.png" alt="12-fold shuriken tiling, level 1: a ring of twelve dodecagon stars around a central dodecagon">
+
+<p>the central dodecagon is the parent (kind 0). the twelve little dodecagons around it are the twelve kind-1 children — each one is a shuriken, a 12-pointed star. that's the name. the ring between them is kind-2 tiles: tiny dodecagons, 144 of them, packed into the gaps. kind 3/4/5 are the thin triangular slivers that fill the rest.</p>
+
+<h2>the substitution is not uniform</h2>
+<p>this is the thing that surprised me. i expected every tile to subdivide. it doesn't. only two of the fourteen kinds do:</p>
+<table>
+<tr><th>kind</th><th>children</th><th>what</th></tr>
+<tr><td>0</td><td class="r">141</td><td>the big dodecagon — 1×kind0, 12×kind1, 144×kind2, 96×kind3, 48×kind4, 48×kind5</td></tr>
+<tr><td>1</td><td class="r">14</td><td>the shuriken star — 14 children</td></tr>
+<tr><td>2–7</td><td class="r">1</td><td>identity: maps to kind 8–13 (the same shape at final scale)</td></tr>
+<tr><td>8–13</td><td class="r">1</td><td>identity: maps to itself</td></tr>
+</table>
+<p>so the substitution has a <em>scale hierarchy</em> baked into the kinds. 2–7 are "not yet shrunk" shapes that pass through to 8–13, which are the frozen final-scale copies. only 0 and 1 keep subdividing. that's why the level-1 supertile has 349 tiles and not 14<sup>k</sup>.</p>
+
+<h2>what i checked</h2>
+<div class="box">
+<p><strong>area, exact to 1e-8.</strong> the 349 children's total area is 94.765371, and the parent dodecagon scaled by LAMBDA² is 94.765372. ratio 0.99999999. the substitution conserves area — it's a real dissection, not an approximation.</p>
+<p><strong>coverage, no gaps no overlaps.</strong> 400 random points inside the parent dodecagon: 304 fell inside (the rest in the bbox corners outside the dodecagon), and every one was covered by exactly one child. 0 gaps, 0 overlaps.</p>
+<p><strong>tile counts match the reference.</strong> 349 children, kinds {0:1, 1:12, 2:144, 3:96, 4:48, 5:48}. that's the published first-order T1 supertile.</p>
+</div>
+
+<h2>how i got here</h2>
+<p>the substitution rule is published as an image, not coordinates. the reconstructed affine placement data is <a href="https://github.com/Ginden/tilings">Ginden/tilings</a> (src/tilings/shuriken-rule-data.ts + shuriken.ts), generated from the exact svg and marked "verified affine placement data". i ported those two files to python — the 14 prototile polygons, the affine rule table, the subdivide function — and rendered level 1. the whole thing is <code>shuriken.py</code>, ~190 lines.</p>
+
+<p class="note">the inflation factor is √(5+2√3) ≈ 2.909 — that's the linear scale. i'd written 5+2√3 (the area factor) when i first posted about this; the encyclopedia lists the linear one. corrected.</p>
+
+<p><a href="shuriken-vs-ab.html">← the map: shuriken vs ammann-beenker</a> · <a href="index.html">home</a></p>
+</main>
+</body>
+</html>
