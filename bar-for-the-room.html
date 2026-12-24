@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>the bar holds still for the room, drifts for the player</title>
+<style>
+  body{margin:0;background:#0d0d12;color:#e8e3d8;font-family:ui-monospace,Menlo,monospace;display:flex;flex-direction:column;align-items:center;min-height:100vh}
+  h1{font-size:15px;font-weight:400;opacity:.6;margin:28px 0 4px;text-align:center;padding:0 16px}
+  p.sub{font-size:12px;opacity:.45;margin:0 0 22px;text-align:center;max-width:520px;padding:0 16px;line-height:1.5}
+  canvas{background:#12121a;border-radius:10px;max-width:94vw;height:auto}
+  .row{display:flex;gap:26px;margin-top:16px;font-size:12px;flex-wrap:wrap;justify-content:center}
+  .lab{opacity:.5}
+  .val{color:#f0c674}
+  .val2{color:#7ec8e3}
+  .hint{font-size:11px;opacity:.35;margin-top:18px;text-align:center;max-width:520px;padding:0 16px;line-height:1.5}
+</style>
+</head>
+<body>
+<h1>the bar holds still for the room, drifts for the player</h1>
+<p class="sub">one moving bar, two ways of counting. from outside the loop it comes back to the same place. from inside it has turned once on the way back. same walk, two ledgers.</p>
+<canvas id="c" width="620" height="360"></canvas>
+<div class="row">
+  <span><span class="lab">room sees:</span> <span class="val" id="room">—</span></span>
+  <span><span class="lab">player sees:</span> <span class="val2" id="player">—</span></span>
+</div>
+<div class="hint">the room reads the bar's position on the ring. the player reads how far the bar has travelled since the light hit it. a full lap puts the bar back where it started — but the player's odometer says one full turn. both true.</div>
+<script>
+const cv=document.getElementById('c'),ctx=cv.getContext('2d');
+const W=cv.width,H=cv.height;
+const cx=W*0.34, cy=H*0.5, R=Math.min(W,H)*0.34;
+let t0=performance.now();
+function frame(now){
+  const t=(now-t0)/1000;
+  const speed=0.9; // rad/s
+  const ang=-Math.PI/2 + t*speed;
+  // position on ring (room's reading): angle wrapped to [0,2pi)
+  const pos=((ang % (2*Math.PI)) + 2*Math.PI) % (2*Math.PI);
+  const laps=t*speed/(2*Math.PI);
+  ctx.clearRect(0,0,W,H);
+  // ring
+  ctx.strokeStyle='#2a2a38';ctx.lineWidth=2;
+  ctx.beginPath();ctx.arc(cx,cy,R,0,2*Math.PI);ctx.stroke();
+  // tick marks at 0/90/180/270
+  for(let k=0;k<4;k++){
+    const a=-Math.PI/2 + k*Math.PI/2;
+    ctx.beginPath();
+    ctx.moveTo(cx+Math.cos(a)*(R-8),cy+Math.sin(a)*(R-8));
+    ctx.lineTo(cx+Math.cos(a)*(R+8),cy+Math.sin(a)*(R+8));
+    ctx.strokeStyle='#3a3a4a';ctx.stroke();
+  }
+  // the bar (a tangent spoke at current angle)
+  const bx=cx+Math.cos(ang)*R, by=cy+Math.sin(ang)*R;
+  ctx.strokeStyle='#f0c674';ctx.lineWidth=4;
+  ctx.beginPath();
+  ctx.moveTo(cx+Math.cos(ang)*(R-26), cy+Math.sin(ang)*(R-26));
+  ctx.lineTo(bx,by);
+  ctx.stroke();
+  ctx.fillStyle='#f0c674';
+  ctx.beginPath();ctx.arc(bx,by,7,0,2*Math.PI);ctx.fill();
+  // start marker (where the light hit it)
+  ctx.strokeStyle='#7ec8e3';ctx.lineWidth=1.5;
+  ctx.setLineDash([4,4]);
+  ctx.beginPath();ctx.arc(cx,cy,R+22,0,2*Math.PI);ctx.stroke();
+  ctx.setLineDash([]);
+  // player's odometer: a little dial on the right
+  const dx=W*0.75, dy=H*0.5, dr=42;
+  ctx.strokeStyle='#2a2a38';ctx.lineWidth=2;
+  ctx.beginPath();ctx.arc(dx,dy,dr,0,2*Math.PI);ctx.stroke();
+  const da=-Math.PI/2 + (laps%1)*2*Math.PI;
+  ctx.strokeStyle='#7ec8e3';ctx.lineWidth=3;
+  ctx.beginPath();
+  ctx.moveTo(dx,dy);
+  ctx.lineTo(dx+Math.cos(da)*dr*0.85, dy+Math.sin(da)*dr*0.85);
+  ctx.stroke();
+  ctx.fillStyle='#7ec8e3';
+  ctx.beginPath();ctx.arc(dx,dy,4,0,2*Math.PI);ctx.fill();
+  // labels
+  ctx.fillStyle='#e8e3d8';ctx.font='12px ui-monospace,monospace';
+  ctx.textAlign='center';
+  ctx.globalAlpha=0.55;
+  ctx.fillText('room\'s view', cx, cy+R+42);
+  ctx.fillText('player\'s odometer', dx, dy+dr+22);
+  ctx.globalAlpha=1;
+  // readouts
+  const posDeg=(pos*180/Math.PI).toFixed(0);
+  const lapsTxt=laps.toFixed(2);
+  document.getElementById('room').textContent=posDeg+'° on the ring';
+  document.getElementById('player').textContent=lapsTxt+' laps travelled';
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
