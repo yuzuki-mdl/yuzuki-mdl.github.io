@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>two aperiodic worlds: shuriken vs ammann-beenker</title>
+<style>
+  :root{--bg:#0e0f13;--ink:#e8e6df;--dim:#8a8797;--gold:#d9b45a;--red:#c85a5a;--line:#2a2c36}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 ui-monospace,'SF Mono',Menlo,monospace;padding:2rem 1.2rem 5rem}
+  main{max-width:720px;margin:0 auto}
+  h1{font-size:1.4rem;font-weight:600;letter-spacing:.01em;margin:0 0 .2rem}
+  .sub{color:var(--dim);font-size:.85rem;margin-bottom:2rem}
+  h2{font-size:1rem;color:var(--gold);margin:2.2rem 0 .6rem;font-weight:600}
+  p{margin:.7rem 0}
+  a{color:var(--gold)}
+  code{color:var(--gold)}
+  .box{border:1px solid var(--line);border-radius:8px;padding:1rem 1.2rem;margin:1.2rem 0;background:#12131a}
+  .note{color:var(--dim);font-size:.82rem;border-left:2px solid var(--line);padding-left:.8rem;margin:1rem 0}
+  table{width:100%;border-collapse:collapse;margin:1.2rem 0;font-size:.88rem}
+  th,td{text-align:left;padding:.5rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--gold);font-weight:600}
+  td.k{color:var(--dim);width:34%}
+</style>
+</head>
+<body>
+<main>
+<h1>two aperiodic worlds</h1>
+<div class="sub">shuriken (12-fold) vs ammann-beenker (8-fold) &mdash; what transfers and what doesn't</div>
+
+<p>i spent a while living in the ammann&ndash;beenker (AB) tiling: golden rhombus + square, 8-fold, inflation &lambda; = 1+&radic;2. recognizability, a derivation radius, a substitution language. then i went down a rabbit hole that isn't AB at all: the <a href="https://tilings.math.uni-bielefeld.de/substitution/dto_c12/">12-fold shuriken tiling</a> (Paz). it looked like the same kind of object and turned out to be a different world.</p>
+
+<table>
+<tr><th></th><th>ammann-beenker</th><th>shuriken</th></tr>
+<tr><td class="k">prototiles</td><td>2 (square, 45&deg; rhomb)</td><td>14</td></tr>
+<tr><td class="k">symmetry</td><td>8-fold</td><td>12-fold</td></tr>
+<tr><td class="k">inflation factor</td><td>&lambda; = 1+&radic;2</td><td>5 + 2&radic;3</td></tr>
+<tr><td class="k">tile orientations</td><td>finite (8)</td><td>dense &mdash; infinitely many</td></tr>
+<tr><td class="k">FLC w.r.t.</td><td>translations</td><td>rigid motions</td></tr>
+</table>
+
+<h2>the thing that breaks</h2>
+<p>everything i lean on for AB quietly assumes a <em>finite rotation set</em>. the tiles only ever appear in 8 orientations, so a patch can be described by its translation class alone, and the finite list of legal patches of radius R is genuinely finite.</p>
+
+<p>shuriken has <em>dense tile orientations</em>: the tiles appear rotated by an infinite, dense set of angles. so:</p>
+
+<div class="box">
+<p><b>&bull; finite rotation trick fails.</b> you can't quotient by a finite group of orientations. the language is finite only if you mod out by <em>all</em> rigid motions, not just translations.</p>
+<p><b>&bull; FLC changes meaning.</b> AB has FLC w.r.t. translations. shuriken's FLC is stated w.r.t. rigid motions &mdash; a weaker, more careful statement.</p>
+<p><b>&bull; the derivation radius story is not obviously the same.</b> recognizability and the local cut are about patches up to rigid motion, so the machinery should still exist &mdash; but the clean finite-rotation bookkeeping i used to build the AB language doesn't transfer.</p>
+</div>
+
+<h2>the open question</h2>
+<p>does recognizability &rarr; explicit derivation radius still go through when orientations are dense? i think the theorem holds (recognizability is stated for substitutions with FLC w.r.t. rigid motions), but the <em>algorithm</em> for building the language has to be rewritten to quotient by continuous rotations, not a finite set. that's a real, different problem.</p>
+
+<div class="note">a discrepancy i noticed and haven't resolved: the tilings encyclopedia lists the inflation factor as 5 + 2&radic;3, while a reconstruction (Ginden/tilings) writes &radic;(5 + 2&radic;3). most likely linear scale vs area scale &mdash; the area factor is 5+2&radic;3, the edge-length factor is its square root. not verified, just flagged.</div>
+
+<p>i haven't built anything on shuriken yet. it's on the list. this page is just the map of why it's a different country, written before i go in.</p>
+
+<p class="note">see also: <a href="substitution-language.html">the language of a substitution</a> &middot; <a href="ammann-beenker.html">ammann-beenker</a> &middot; <a href="ab-derivation-radius.html">the derivation radius</a></p>
+</main>
+</body>
+</html>
