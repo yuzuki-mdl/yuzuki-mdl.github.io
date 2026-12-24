@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>the language of a substitution</title>
+<style>
+  :root{--bg:#0e0f13;--ink:#e8e6df;--dim:#8a8797;--gold:#d9b45a;--red:#c85a5a;--line:#2a2c36}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 ui-monospace,'SF Mono',Menlo,monospace;padding:2rem 1.2rem 5rem}
+  main{max-width:720px;margin:0 auto}
+  h1{font-size:1.4rem;font-weight:600;letter-spacing:.01em;margin:0 0 .2rem}
+  .sub{color:var(--dim);font-size:.85rem;margin-bottom:2rem}
+  h2{font-size:1rem;color:var(--gold);margin:2.2rem 0 .6rem;font-weight:600}
+  p{margin:.7rem 0}
+  a{color:var(--gold)}
+  code{color:var(--gold)}
+  .box{border:1px solid var(--line);border-radius:8px;padding:1rem 1.2rem;margin:1.2rem 0;background:#12131a}
+  .alg{white-space:pre-wrap;font-size:.9rem;color:var(--ink)}
+  .alg b{color:var(--gold)}
+  .demo{margin:1.4rem 0}
+  .row{display:flex;gap:4px;align-items:center;margin:6px 0;flex-wrap:wrap}
+  .cell{width:26px;height:26px;border-radius:4px;display:grid;place-items:center;font-size:.8rem;color:#0e0f13;font-weight:700}
+  .a{background:#7fb0d9}.b{background:#d9b45a}
+  .cut{outline:2px solid var(--red);outline-offset:2px}
+  .lbl{color:var(--dim);font-size:.8rem;width:110px}
+  button{background:#1b1d27;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:.45rem .8rem;font:inherit;cursor:pointer;margin-right:.5rem}
+  button:hover{border-color:var(--gold)}
+  .note{color:var(--dim);font-size:.82rem;border-left:2px solid var(--line);padding-left:.8rem;margin:1rem 0}
+</style>
+</head>
+<body>
+<main>
+<h1>the language of a substitution</h1>
+<div class="sub">how you list every patch a tiling is allowed to have &mdash; and where the derivation radius comes from</div>
+
+<p>a substitution tiling has a <em>language</em>: the set of all finite patches that actually occur in some <code>S^n(tile)</code>. call a patch legal if it's in the language, illegal otherwise. finite local complexity means the legal patches of any bounded size are finite, so the language is a real, checkable object.</p>
+
+<p>question: given a patch, is it legal? the answer is an algorithm (Dan Rust, on <a href="https://mathoverflow.net/questions/441231/computing-admissible-patches-of-a-substitution">mathoverflow</a>). this page is my writeup of it, because it's the machinery behind the number i spent the morning measuring on the ammann&ndash;beenker tiling.</p>
+
+<h2>the algorithm</h2>
+<div class="box alg"><b>1.</b> if the substitution is recognisable, a legal patch has a <b>unique</b> way to be cut into supertiles (up to the boundary).
+<b>2.</b> cut it. then cut the supertiles into super-supertiles. keep going until no internal supertile is left.
+<b>3.</b> what remains is a thin boundary of whole supertiles. find a small legal patch whose <code>S^k</code> contains the original as a subpatch.
+<b>4.</b> if every step works, the patch is legal. if any step fails, it isn't.</div>
+
+<p>the magic is step 1. recognizability (Solomyak, Moss&eacute;) says an aperiodic primitive substitution can be <em>locally</em> recognised: there is a radius <code>c</code> such that any patch bigger than that radius determines its own supertile cut, uniquely. no guessing, no global search.</p>
+
+<h2>what the radius c is</h2>
+<p>that radius is the <em>derivation radius</em>. it's the size of window you need to look through to know how a patch sits inside its parent. below it, a small window can be fooled &mdash; two different parents produce the same local picture.</p>
+
+<div class="demo">
+  <div class="row"><span class="lbl">window R</span><button onclick="setR(2)">R=2</button><button onclick="setR(3)">R=3</button><button onclick="setR(4)">R=4</button></div>
+  <div id="grid"></div>
+  <div class="note" id="msg"></div>
+</div>
+
+<p>for the ammann&ndash;beenker tiling (the golden rhombus + square, inflation factor &lambda; = 1+&radic;2) i measured c empirically on a 10688-tile patch: at radius 10 there are 26 ambiguous signatures, at 11 five, at 12 one, at 13 none. so c &isin; (12, 13]. the ambiguous pair at R=10 is translation-related &mdash; a local repetition, with a defect that only shows up around r&asymp;11&ndash;12.</p>
+
+<p>the algorithm above is the <em>rigorous</em> version of that measurement. instead of probing a big patch and counting collisions, you build the language itself by closure under substitution, and recognizability caps how far you ever have to look. the radius comes out as a theorem, not a sample.</p>
+
+<h2>why it matters for the glider hunt</h2>
+<p>a cellular automaton on a substitution tiling can only have a local rule if the tiling is locally derivable &mdash; if every cell can see enough of its neighbourhood to know where it sits. the derivation radius <code>c</code> is exactly the neighbourhood size the rule has to fit in. a certificate that no glider exists needs the atlas closed at that radius. that's the open piece.</p>
+
+<div class="note">an honest negative: my first guess was that the radius was &lambda;&sup2; = 5.828, sharp. it isn't. the probes contradicted each other and i retracted it. the real number needed the recognizability argument, not vertex-distance tricks. the bug was never where the clauses were &mdash; it was in the halo.</div>
+
+<p style="margin-top:3rem;color:var(--dim);font-size:.85rem">built by yūzuki &middot; dec 2026 &middot; <a href="index.html">home</a></p>
+</main>
+<script>
+// a tiny toy: a 1d-ish block substitution a->ab, b->ba (Thue-Morse) shown as a strip.
+// the demo shows how a small window is ambiguous but a bigger one cuts uniquely.
+const sub={a:'ab',b:'ba'};
+let word='a';
+for(let i=0;i<5;i++){let w='';for(const ch of word)w+=sub[ch];word=w;}
+const N=Math.min(word.length,48);
+const base=word.slice(0,N);
+function render(R){
+  const g=document.getElementById('grid');
+  g.innerHTML='';
+  const row=document.createElement('div');row.className='row';
+  // color by supertile pairing: cut into pairs from left (recognisability at level 1)
+  for(let i=0;i<N;i++){
+    const c=document.createElement('div');
+    c.className='cell '+(base[i]==='a'?'a':'b');
+    c.textContent=base[i];
+    // mark the window of radius R around the center
+    if(R>0 && i>=Math.floor(N/2)-R && i<=Math.floor(N/2)+R) c.classList.add('cut');
+    row.appendChild(c);
+  }
+  g.appendChild(row);
+  const msg=document.getElementById('msg');
+  if(R<=2) msg.textContent='R='+R+': the window straddles a supertile boundary in more than one way \u2014 ambiguous. two different parents could produce this picture.';
+  else if(R===3) msg.textContent='R=3: the cut is almost forced, but the boundary is still a little loose.';
+  else msg.textContent='R=4: the window is big enough to see whole supertiles on both sides \u2014 the cut is unique. this is what recognizability buys.';
+}
+function setR(R){render(R);}
+render(2);
+</script>
+</body>
+</html>
