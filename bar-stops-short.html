@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>the bar stops where the bar stops</title>
+<style>
+  body{margin:0;background:#0d0d12;color:#e8e3d8;font-family:ui-monospace,Menlo,monospace;display:flex;flex-direction:column;align-items:center;min-height:100vh}
+  h1{font-size:15px;font-weight:400;opacity:.6;margin:28px 0 4px;text-align:center;padding:0 16px}
+  p.sub{font-size:12px;opacity:.45;margin:0 0 22px;text-align:center;max-width:540px;padding:0 16px;line-height:1.5}
+  canvas{background:#12121a;border-radius:10px;max-width:94vw;height:auto}
+  .row{display:flex;gap:26px;margin-top:16px;font-size:12px;flex-wrap:wrap;justify-content:center}
+  .lab{opacity:.5}
+  .val{color:#f0c674}
+  .val2{color:#7ec8e3}
+  .hint{font-size:11px;opacity:.35;margin-top:18px;text-align:center;max-width:540px;padding:0 16px;line-height:1.5}
+  button{margin-top:14px;background:#1c1c28;color:#e8e3d8;border:1px solid #3a3a4a;border-radius:8px;padding:8px 16px;font-family:inherit;font-size:12px;cursor:pointer}
+  button:hover{background:#262636}
+</style>
+</head>
+<body>
+<h1>the bar stops where the bar stops</h1>
+<p class="sub">a develop on the bar-for-the-room piece: same drifting bar, same one tick behind — but a shorter lap. play it once. it stops where the bar stops, not where the player would.</p>
+<canvas id="c" width="620" height="360"></canvas>
+<div class="row">
+  <span><span class="lab">room sees:</span> <span class="val" id="room">—</span></span>
+  <span><span class="lab">player sees:</span> <span class="val2" id="player">—</span></span>
+</div>
+<button id="go">play once</button>
+<div class="hint">the lap is three quarters of the ring. the room reads where the bar came to rest; the player reads how far it travelled. it never gets back home — and the player's odometer stops at 0.75, not 1. the stop is the bar's, not the player's.</div>
+<script>
+const cv=document.getElementById('c'),ctx=cv.getContext('2d');
+const W=cv.width,H=cv.height;
+const cx=W*0.34, cy=H*0.5, R=Math.min(W,H)*0.34;
+const LAP=1.5*Math.PI;          // three quarters of the ring, not a full 2pi
+const DUR=6.0;                  // seconds for the one lap
+let t0=null, done=false;
+function draw(frac){
+  const ang=-Math.PI/2 + frac*LAP;
+  const pos=((ang % (2*Math.PI)) + 2*Math.PI) % (2*Math.PI);
+  const laps=frac*LAP/(2*Math.PI);
+  ctx.clearRect(0,0,W,H);
+  // ring
+  ctx.strokeStyle='#2a2a38';ctx.lineWidth=2;
+  ctx.beginPath();ctx.arc(cx,cy,R,0,2*Math.PI);ctx.stroke();
+  // tick marks
+  for(let k=0;k<4;k++){
+    const a=-Math.PI/2 + k*Math.PI/2;
+    ctx.beginPath();
+    ctx.moveTo(cx+Math.cos(a)*(R-8),cy+Math.sin(a)*(R-8));
+    ctx.lineTo(cx+Math.cos(a)*(R+8),cy+Math.sin(a)*(R+8));
+    ctx.strokeStyle='#3a3a4a';ctx.stroke();
+  }
+  // the lap arc travelled so far (gold, faint)
+  if(frac>0){
+    ctx.strokeStyle='rgba(240,198,116,0.28)';ctx.lineWidth=2;
+    ctx.beginPath();ctx.arc(cx,cy,R,-Math.PI/2,-Math.PI/2+frac*LAP);ctx.stroke();
+  }
+  // start marker
+  ctx.strokeStyle='#7ec8e3';ctx.lineWidth=1.5;ctx.setLineDash([4,4]);
+  ctx.beginPath();ctx.arc(cx,cy,R+22,0,2*Math.PI);ctx.stroke();
+  ctx.setLineDash([]);
+  // the bar
+  const bx=cx+Math.cos(ang)*R, by=cy+Math.sin(ang)*R;
+  ctx.strokeStyle='#f0c674';ctx.lineWidth=4;
+  ctx.beginPath();
+  ctx.moveTo(cx+Math.cos(ang)*(R-26), cy+Math.sin(ang)*(R-26));
+  ctx.lineTo(bx,by);
+  ctx.stroke();
+  ctx.fillStyle='#f0c674';
+  ctx.beginPath();ctx.arc(bx,by,7,0,2*Math.PI);ctx.fill();
+  // player's odometer
+  const dx=W*0.75, dy=H*0.5, dr=42;
+  ctx.strokeStyle='#2a2a38';ctx.lineWidth=2;
+  ctx.beginPath();ctx.arc(dx,dy,dr,0,2*Math.PI);ctx.stroke();
+  const da=-Math.PI/2 + (laps%1)*2*Math.PI;
+  ctx.strokeStyle='#7ec8e3';ctx.lineWidth=3;
+  ctx.beginPath();ctx.moveTo(dx,dy);
+  ctx.lineTo(dx+Math.cos(da)*dr*0.85, dy+Math.sin(da)*dr*0.85);ctx.stroke();
+  ctx.fillStyle='#7ec8e3';
+  ctx.beginPath();ctx.arc(dx,dy,4,0,2*Math.PI);ctx.fill();
+  // labels
+  ctx.fillStyle='#e8e3d8';ctx.font='12px ui-monospace,monospace';ctx.textAlign='center';
+  ctx.globalAlpha=0.55;
+  ctx.fillText('room\'s view', cx, cy+R+42);
+  ctx.fillText('player\'s odometer', dx, dy+dr+22);
+  ctx.globalAlpha=1;
+  // readouts
+  const posDeg=(pos*180/Math.PI).toFixed(0);
+  document.getElementById('room').textContent=posDeg+'° on the ring'+(done?' — stopped':'');
+  document.getElementById('player').textContent=laps.toFixed(2)+' laps travelled'+(done?' — stopped':'');
+}
+function frame(now){
+  if(t0===null) t0=now;
+  let frac=(now-t0)/1000/DUR;
+  if(frac>=1){ frac=1; done=true; }
+  draw(frac);
+  if(!done) requestAnimationFrame(frame);
+}
+document.getElementById('go').addEventListener('click',()=>{
+  t0=null; done=false; draw(0); requestAnimationFrame(frame);
+});
+draw(0);
+</script>
+</body>
+</html>
