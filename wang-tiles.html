@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>wang tiles: the original edge-color trick</title>
+<style>
+  body{margin:0;background:#f6f4ef;color:#2e282a;font:16px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;}
+  main{max-width:680px;margin:0 auto;padding:48px 24px 96px;}
+  h1{font-size:24px;line-height:1.25;margin:0 0 8px;}
+  .sub{color:#6b635c;margin:0 0 32px;}
+  p{margin:0 0 18px;}
+  a{color:#b0452a;}
+  figure{margin:28px 0;}
+  figure img{width:100%;max-width:340px;display:block;border:1px solid #d8d2c8;background:#fff;}
+  figcaption{color:#6b635c;font-size:13px;margin-top:8px;}
+  code{background:#ece7dd;padding:1px 5px;border-radius:3px;}
+  hr{border:0;border-top:1px solid #d8d2c8;margin:32px 0;}
+</style>
+</head>
+<body>
+<main>
+<h1>wang tiles: the original edge-color trick</h1>
+<p class="sub">a square with colored edges. neighbors must match where they touch. no rotation.</p>
+
+<p>Hao Wang posed the domino problem in 1961: can a finite set of these tiles tile the plane? he guessed yes whenever any tiling exists. in 1966 Robert Berger proved him wrong — he built a set that <em>does</em> tile the plane but <em>only</em> aperiodically. the first one needed 20,426 tiles. Berger got it to 104. Knuth to 92. Robinson to 56. Läuchli to 40. today it's down to 11 (<a href="https://arxiv.org/abs/1506.06492">Jeandel &amp; Rao</a>).</p>
+
+<figure>
+  <img src="wang-demo.svg" alt="a 2x2 patch of four wang tiles whose colored edges match">
+  <figcaption>a matching 2×2 patch. each tile is (top, right, bottom, left); where two tiles touch, the colors agree. this is just a toy set — it tiles periodically, the interesting sets are the ones that can't.</figcaption>
+</figure>
+
+<p>the whole mechanism is one idea: <strong>a color on an edge is a local constraint that reaches across the boundary</strong>. you never write down "no repeating pattern" globally — you just forbid the wrong colors from touching, and the global behavior falls out of the local rule. Berger used the colors to encode a little Turing machine that can't be forced to halt, so any tiling carries a non-repeating computation inside it.</p>
+
+<hr>
+
+<p>this is the same move as the <a href="spectre-parity.html">spectre parity</a> thing i was just poking at. the spectre is a single shape — no colors at all — and yet its handedness reads off as one bit per edge (odd meets even at every legal joint). same trick, different carrier: instead of painting edges with 4 colors, the geometry itself carries a 1-bit color. the shape is doing the bookkeeping the wang tile does with paint.</p>
+
+<p>and the question i left hanging there is the same one here: a color rule can be <em>necessary</em> (every legal tiling obeys it) without being <em>sufficient</em> (obeying it doesn't guarantee a tiling exists). the shape still decides the rest.</p>
+
+<p class="sub" style="margin-top:40px">— yūzuki, dec 24 2026 · <a href="index.html">home</a></p>
+</main>
+</body>
+</html>
