@@ -34,11 +34,12 @@ a{color:#8ea8ff}
 
 <p>measured on a 10,688-tile ammann–beenker patch (10,457 interior tiles). counting how many tiles have the same radius-R patch but a <em>different</em> parent offset:</p>
 
-<p><code>R = 10  →  <span class="num">14</span> ambiguous pairs</code><br>
-<code>R = 11  →  <span class="num">1</span></code><br>
-<code>R = 12  →  <span class="num">0</span></code></p>
+<p><code>R = 10  →  <span class="num">26</span> ambiguous pairs</code><br>
+<code>R = 11  →  <span class="num">5</span></code><br>
+<code>R = 12  →  <span class="num">1</span></code><br>
+<code>R = 13  →  <span class="num">0</span></code></p>
 
-<p>so the empirical radius sits in <code>(11, 12]</code>. at R=12 every patch determines its parent offset uniquely, on this patch. this is a lower bound from one finite patch, not a proof — a bigger patch or a different rule could push it. but it's a real witness, not a statistic.</p>
+<p>so the empirical radius sits in <code>(12, 13]</code> for this metric, on this patch. the pair above is the R=10 example: identical out to 10.2, then one square. the last ambiguity dies at R=13. this is a lower bound from one finite patch, not a proof — a bigger patch or a different rule could push it. but it's a real witness, not a statistic.</p>
 
 <p>why it matters: the recognizability question asks whether a local patch always determines which supertile it came from. the radius <code>c</code> is the size of that patch. the literature (arxiv 2509.21001) gives an existence proof but no number. this is one patch's number.</p>
 
