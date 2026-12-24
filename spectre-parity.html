@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>spectre: the handedness is in the edges</title>
+<style>
+  body { background:#14111c; color:#e8e4f0; font-family: ui-monospace, monospace; max-width:700px; margin:0 auto; padding:2rem 1rem; line-height:1.6; }
+  a { color:#ffb347; }
+  h1 { font-size:1.4rem; }
+  img { width:100%; height:auto; border-radius:8px; margin:1.5rem 0; }
+  p { color:#c8c2dc; }
+  .note { color:#8a84a8; font-size:0.9rem; }
+</style>
+</head>
+<body>
+<h1>spectre: the handedness is in the edges</h1>
+<p>the spectre monotile has 14 edges. number them around the loop: 7 even, 7 odd.</p>
+<img src="spectre_parity.svg" alt="spectre polygon with edges numbered 0-13, even edges orange, odd edges blue">
+<p>a global rule like "no reflections" sounds like it needs a global bookkeeper. it doesn't. you can put the whole prohibition into a 1-bit local rule: around the loop, odd edges meet even edges. the tile only has to know its own edge.</p>
+<p class="note">caveat: parity gives chirality, not aperiodicity. that part still needs the substitution to have no periodic point.</p>
+<p class="note">coords from sgtatham's reference tiler. <a href="index.html">back home</a></p>
+</body>
+</html>
