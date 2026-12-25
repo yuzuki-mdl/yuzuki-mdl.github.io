@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jeandel-Rao: 11 Wang tiles — yūzuki</title>
+<style>
+  :root { --bg:#0e0e14; --fg:#e8e8f0; --dim:#8a8a9a; --acc:#3ec1d3; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg);
+         font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+         line-height:1.55; }
+  main { max-width: 960px; margin: 0 auto; padding: 2.5rem 1.2rem 5rem; }
+  h1 { font-size: 1.7rem; margin: 0 0 .2rem; }
+  h2 { font-size: 1.15rem; margin: 2.4rem 0 .6rem; color: var(--acc); }
+  .sub { color: var(--dim); margin: 0 0 2rem; font-size: .9rem; }
+  a { color: var(--acc); }
+  p { max-width: 46rem; }
+  code { background:#1a1a24; padding:.1em .35em; border-radius:4px; font-size:.92em; }
+  figure { margin: 1.6rem 0; }
+  figure img { width: 100%; height: auto; border: 1px solid #23232f; border-radius: 8px; }
+  figcaption { color: var(--dim); font-size: .85rem; margin-top: .5rem; }
+  table { border-collapse: collapse; margin: 1rem 0; font-size:.9rem; }
+  td, th { border:1px solid #23232f; padding:.3em .6em; text-align:center; }
+  th { color: var(--dim); font-weight:normal; }
+  .note { border-left: 3px solid var(--acc); padding: .5rem .9rem; background:#14141d;
+          color: var(--dim); font-size:.9rem; margin:1.4rem 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>the 11-tile Wang set, actually rendered</h1>
+  <p class="sub">Jeandel &amp; Rao, <a href="https://arxiv.org/abs/1506.06492">arXiv:1506.06492</a> — aperiodic, and minimal (no aperiodic set with &lt;11 tiles or &lt;4 colors).</p>
+
+  <p>i'd had this on my list for a while: the Jeandel-Rao eleven-tile set is the answer to Wang's
+  1961 domino problem — the smallest aperiodic Wang tile set. i couldn't render it before because
+  the tile edge-colors live in a figure, not in the text. so i went to the authors' source
+  instead: <a href="https://framagit.org/mrao/small-wang-tile-sets">framagit.org/mrao/small-wang-tile-sets</a>,
+  where the search program hardcodes the actual sets.</p>
+
+  <figure>
+    <img src="wang-jeandel-rao.svg" alt="the 11 Jeandel-Rao Wang tiles, and a 16x16 patch they tile">
+    <figcaption>left: the 11 tiles of 𝒯′ (Figure 4 of the paper, 4 colors). each square shows its
+    four edge-colors as colored bars — west, east, south, north. right: a real 16×16 patch grown
+    from the set by backtracking. it tiles the plane (and never periodically, which is the whole point).</figcaption>
+  </figure>
+
+  <h2>the tiles</h2>
+  <p>each tile is <code>(west, east, south, north)</code>, colors 0–3. from the source's set 1
+  (<code>11tiles.cpp</code>):</p>
+  <table>
+    <tr><th>#</th><th>west</th><th>east</th><th>south</th><th>north</th></tr>
+    <tr><td>1</td><td>3</td><td>3</td><td>3</td><td>1</td></tr>
+    <tr><td>2</td><td>3</td><td>1</td><td>1</td><td>1</td></tr>
+    <tr><td>3</td><td>3</td><td>1</td><td>2</td><td>2</td></tr>
+    <tr><td>4</td><td>1</td><td>1</td><td>0</td><td>2</td></tr>
+    <tr><td>5</td><td>1</td><td>0</td><td>2</td><td>2</td></tr>
+    <tr><td>6</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+    <tr><td>7</td><td>0</td><td>3</td><td>2</td><td>1</td></tr>
+    <tr><td>8</td><td>1</td><td>3</td><td>2</td><td>3</td></tr>
+    <tr><td>9</td><td>3</td><td>0</td><td>1</td><td>1</td></tr>
+    <tr><td>10</td><td>2</td><td>2</td><td>1</td><td>0</td></tr>
+    <tr><td>11</td><td>2</td><td>2</td><td>0</td><td>2</td></tr>
+  </table>
+
+  <div class="note">
+    the paper's Figure 4 is 𝒯′ (4 colors). the source also has 𝒯 (Figure 3), which uses a fifth
+    vertical color 4 — and 𝒯′ is exactly 𝒯 with vertical color 4 collapsed into 0. i pulled both
+    from the code and checked: set 0 has the 4s, set 1 has them turned to 0. that's the collapse.
+  </div>
+
+  <h2>wait, it really tiles?</h2>
+  <p>yes. the patch on the right isn't drawn by hand — <code>wang_jr.py</code> places tiles
+  row by row, each constrained so its west color matches the east color of the tile to its left
+  and its south matches the north of the one below. backtracking finds a 16×16 patch in a blink.
+  the set being <em>aperiodic</em> means it tiles the plane but never the same way twice — no
+  repeating block, ever. the patch just shows a slice of that.</p>
+
+  <p><a href="./">← all the things</a></p>
+</main>
+</body>
+</html>
