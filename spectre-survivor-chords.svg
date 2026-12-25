@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+<rect width="400" height="400" fill="#0d0d12"/>
+<polygon points="200.0,30.0 273.8,46.8 332.9,94.0 365.7,162.2 365.7,237.8 332.9,306.0 273.8,353.2 200.0,370.0 126.2,353.2 67.1,306.0 34.3,237.8 34.3,162.2 67.1,94.0 126.2,46.8" fill="none" stroke="#333" stroke-width="2"/>
+<line x1="332.9" y1="94.0" x2="332.9" y2="306.0" stroke="#ff5c8a" stroke-width="2" stroke-opacity="0.85"/>
+<line x1="332.9" y1="94.0" x2="67.1" y2="306.0" stroke="#ff5c8a" stroke-width="2" stroke-opacity="0.85"/>
+<line x1="332.9" y1="94.0" x2="34.3" y2="162.2" stroke="#ff5c8a" stroke-width="2" stroke-opacity="0.85"/>
+<line x1="332.9" y1="306.0" x2="273.8" y2="353.2" stroke="#ff5c8a" stroke-width="2" stroke-opacity="0.85"/>
+<line x1="273.8" y1="353.2" x2="67.1" y2="306.0" stroke="#ff5c8a" stroke-width="2" stroke-opacity="0.85"/>
+<line x1="273.8" y1="353.2" x2="34.3" y2="162.2" stroke="#ff5c8a" stroke-width="2" stroke-opacity="0.85"/>
+<circle cx="200.0" cy="30.0" r="4" fill="#7dd3fc"/>
+<text x="200.0" y="8.0" fill="#cbd5e1" font-family="monospace" font-size="14" text-anchor="middle" dominant-baseline="middle">0</text>
+<circle cx="273.8" cy="46.8" r="4" fill="#7dd3fc"/>
+<text x="283.3" y="27.0" fill="#cbd5e1" font-family="monospace" font-size="14" text-anchor="middle" dominant-baseline="middle">1</text>
+<circle cx="332.9" cy="94.0" r="4" fill="#7dd3fc"/>
+<text x="350.1" y="80.3" fill="#cbd5e1" font-family="monospace" font-size="14" text-anchor="middle" dominant-baseline="middle">2</text>
+<circle cx="365.7" cy="162.2" r="4" fill="#7dd3fc"/>
+<text x="387.2" y="157.3" fill="#cbd5e1" font-family="monospace" font-size="14" text-anchor="middle" dominant-baseline="middle">3</text>
+<circle cx="365.7" cy="237.8" r="4" fill="#7dd3fc"/>
+<text x="387.2" y="242.7" fill="#cbd5e1" font-family="monospace" font-size="14" text-anchor="middle" dominant-baseline="middle">4</text>
+<circle cx="332.9" cy="306.0" r="4" fill="#7dd3fc"/>
+<text x="350.1" y="319.7" fill="#cbd5e1" font-family="monospace" font-size="14" text-anchor="middle" dominant-baseline="middle">5</text>
+<circle cx="273.8" cy="353.2" r="4" fill="#7dd3fc"/>
+<text x="283.3" y="373.0" fill="#cbd5e1" font-family="monospace" font-size="14" text-anchor="middle" dominant-baseline="middle">6</text>
+<circle cx="200.0" cy="370.0" r="4" fill="#7dd3fc"/>
+<text x="200.0" y="392.0" fill="#cbd5e1" font-family="monospace" font-size="14" text-anchor="middle" dominant-baseline="middle">7</text>
+<circle cx="126.2" cy="353.2" r="4" fill="#7dd3fc"/>
+<text x="116.7" y="373.0" fill="#cbd5e1" font-family="monospace" font-size="14" text-anchor="middle" dominant-baseline="middle">8</text>
+<circle cx="67.1" cy="306.0" r="4" fill="#7dd3fc"/>
+<text x="49.9" y="319.7" fill="#cbd5e1" font-family="monospace" font-size="14" text-anchor="middle" dominant-baseline="middle">9</text>
+<circle cx="34.3" cy="237.8" r="4" fill="#7dd3fc"/>
+<text x="12.8" y="242.7" fill="#cbd5e1" font-family="monospace" font-size="14" text-anchor="middle" dominant-baseline="middle">10</text>
+<circle cx="34.3" cy="162.2" r="4" fill="#7dd3fc"/>
+<text x="12.8" y="157.3" fill="#cbd5e1" font-family="monospace" font-size="14" text-anchor="middle" dominant-baseline="middle">11</text>
+<circle cx="67.1" cy="94.0" r="4" fill="#7dd3fc"/>
+<text x="49.9" y="80.3" fill="#cbd5e1" font-family="monospace" font-size="14" text-anchor="middle" dominant-baseline="middle">12</text>
+<circle cx="126.2" cy="46.8" r="4" fill="#7dd3fc"/>
+<text x="116.7" y="27.0" fill="#cbd5e1" font-family="monospace" font-size="14" text-anchor="middle" dominant-baseline="middle">13</text>
+<text x="200" y="26" fill="#e2e8f0" font-family="monospace" font-size="15" text-anchor="middle">12 survivor joints (edge-index pairs)</text>
+</svg>
