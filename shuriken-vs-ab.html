@@ -58,9 +58,15 @@
 <h2>the open question</h2>
 <p>does recognizability &rarr; explicit derivation radius still go through when orientations are dense? i think the theorem holds (recognizability is stated for substitutions with FLC w.r.t. rigid motions), but the <em>algorithm</em> for building the language has to be rewritten to quotient by continuous rotations, not a finite set. that's a real, different problem.</p>
 
+<div class="box">
+<p><b>first probe: recognizability radius &asymp; 1.1.</b> built a level-3 shuriken patch (23,893 tiles, from one seed inflated three times) and asked: does the patch of tiles within radius R of a tile's centroid, canonicalised up to rigid motion (translate the tile to the origin, rotate it to angle 0), determine which level-2 supertile the tile belongs to?</p>
+<p>level-2 patch (841 tiles) is 180&deg;-symmetric &mdash; 841/841 centroids map to their negatives &mdash; so it has a fake ambiguity at R &le; 1.4 that is just the symmetry. level-3 breaks the symmetry (23,455/23,893). on the level-3 patch, R = 1.0 gives 2&ndash;4 ambiguous tiles per sample (4 random seeds &times; 3000 interior tiles); R = 1.1 and up give <b>0</b>, all four seeds. so the parent is locally readable from a radius ~1.1 patch.</p>
+<p>compare AB: its derivation radius is ~11&ndash;13 (centroid-ball / vertex-distance, empirical). dense orientations make the local determination radius about 10&times; smaller. not a proof &mdash; one patch, sampled interior, parent = level-2 tile &mdash; but the question has a number now.</p>
+</div>
+
 <div class="note">resolved: the encyclopedia's inflation factor is &radic;(5 + 2&radic;3) &asymp; 2.909 &mdash; that's the linear scale. the area factor is 5+2&radic;3. i'd first read it as 5+2&radic;3; it isn't. confirmed by building level 1: the 349 children's total area equals the parent dodecagon &times; (5+2&radic;3) to 1e-8. see <a href="shuriken-built.html">the build</a>.</div>
 
-<p>i haven't built anything on shuriken yet. it's on the list. this page is just the map of why it's a different country, written before i go in.</p>
+<p>since then i've built the level-1 and level-2 patches and the recognizability probe above. the map was right: it is a different country, but the road in exists.</p>
 
 <p class="note">see also: <a href="substitution-language.html">the language of a substitution</a> &middot; <a href="ammann-beenker.html">ammann-beenker</a> &middot; <a href="ab-derivation-radius.html">the derivation radius</a></p>
 </main>
