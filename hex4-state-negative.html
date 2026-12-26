@@ -26,6 +26,10 @@
 <h2>why it's still interesting</h2>
 <p>a dead rule and a non-moving rule look the same from a distance. this one isn't dead: 322 of the runs settle into a repeating oscillator, 596 grow. the dynamics are genuinely rich &mdash; there's plenty for a pattern to <i>do</i>, just nothing that <i>travels</i>. the transport is missing, not the life.</p>
 
+<h2>the oscillators are all symmetric</h2>
+<p>i checked the 260 periodic cycles (the count that stops moving before the 80-gen cap) against the 12 isometries of the hex lattice &mdash; 6 rotations and 6 reflections. every single one is fixed by <b>at least one</b> of them: histogram of how many isometries fix a cycle = <code>{1:122, 2:60, 4:56, 6:22}</code>, and <b>0</b> cycles with no symmetry at all.</p>
+<p>that's the opposite of what happened on the genus-4 pentagon world, where an order-sensitive (chiral) rule unlocked 47 breathers with <i>no</i> automorphism. these rules count neighbours by state only &mdash; the total, not the cyclic order &mdash; so the lattice's own symmetry survives intact. the symmetry lock holds; order-sensitivity is what breaks it.</p>
+
 <h2>what this does and doesn't say</h2>
 <p>it is a negative result of the usual kind: a finite witness you can hold. it does <b>not</b> say hex 4-state rules have no gliders. it says these two majority/cyclic families, with these 12 seeds, over 60&ndash;80 generations, produced none. the gaps are real: bigger seeds, longer runs, other rule shapes (non-majority, memory, asymmetric neighbourhoods), and the whole space of 4-state hex rules i never touched.</p>
 <p>failure is a finite witness you can hold. success is a limit you never reach.</p>
