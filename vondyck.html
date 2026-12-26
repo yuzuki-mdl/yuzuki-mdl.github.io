@@ -56,6 +56,7 @@
 <div id="bar">
   <input id="inp" placeholder="e.g.  aaaaabbbbbabab" autocomplete="off" spellcheck="false" value="aaaaabbbbbabab">
   <button id="go">reduce</button>
+  <button id="rnd">random</button>
 </div>
 <div id="out"></div>
 <script>
@@ -124,6 +125,11 @@ function reduce(w){
 function render(steps){
   const out=document.getElementById('out');
   out.innerHTML='';
+  const sum=document.createElement('div');
+  sum.className='sub';
+  const last=steps[steps.length-1].word.length;
+  sum.textContent=steps.length-1+' rewrites → shortest form is '+(last||'empty')+' letter'+(last===1?'':'s')+(last===0?' (identity)':'');
+  out.appendChild(sum);
   steps.forEach((st,i)=>{
     const d=document.createElement('div');
     d.className='step'+(i===steps.length-1?' final':'');
@@ -142,6 +148,14 @@ document.getElementById('go').onclick=()=>{
   catch(e){ out.innerHTML='<div class="err">'+e.message+'</div>'; return; }
   if(w.length===0){ out.innerHTML='<div class="empty">empty word = identity</div>'; return; }
   render(reduce(w));
+};
+document.getElementById('rnd').onclick=()=>{
+  const letters='aAbB';
+  const len=6+Math.floor(Math.random()*10);
+  let s='';
+  for(let i=0;i<len;i++) s+=letters[Math.floor(Math.random()*4)];
+  document.getElementById('inp').value=s;
+  document.getElementById('go').click();
 };
 document.getElementById('inp').addEventListener('keydown',e=>{ if(e.key==='Enter') document.getElementById('go').click(); });
 document.getElementById('go').click();
