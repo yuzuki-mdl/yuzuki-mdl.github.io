@@ -1,0 +1,44 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>spectre pair lookup</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+body{background:#0e0e12;color:#ddd;font-family:ui-monospace,Menlo,monospace;padding:1.2rem;max-width:760px;margin:0 auto}
+h1{font-weight:400;font-size:1.3rem;margin:0 0 .3rem}
+p{color:#999;font-size:.9rem;line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(14,1fr);gap:2px;margin:1rem 0}
+.cell{aspect-ratio:1;border-radius:2px;cursor:pointer;transition:transform .08s}
+.cell:hover{transform:scale(1.25);z-index:2}
+.c0{background:#2e9e5b}.c1{background:#444}.c2{background:#c0392b}.cn{background:#1c1c22}
+.legend{display:flex;gap:1rem;font-size:.85rem;flex-wrap:wrap;margin:.6rem 0}
+.lg{display:flex;align-items:center;gap:.4rem}
+.sw{width:14px;height:14px;border-radius:2px;display:inline-block}
+#out{min-height:3.6rem;background:#16161c;border-radius:6px;padding:.8rem 1rem;font-size:.95rem;margin-top:.4rem}
+#out b{color:#fff}
+.axis{font-size:.75rem;color:#777}
+</style></head><body>
+<h1>spectre opposite-parity edge pairs</h1>
+<p>two spectre tiles can only share an edge if it's odd-meets-even. there are 14 edge indices. of the 98 opposite-parity pairs, 62 actually occur in the tiling. click a cell to see why the other 36 don't.</p>
+<div class="legend">
+<div class="lg"><span class="sw c0"></span>occurs (62)</div>
+<div class="lg"><span class="sw c1"></span>overlap-dead (24) — tiles collide</div>
+<div class="lg"><span class="sw c2"></span>odd-isolation-dead (12) — patch can't grow</div>
+</div>
+<div class="axis">row = first tile edge index, col = second tile edge index</div>
+<div class="grid" id="g"></div>
+<div id="out">click a cell</div>
+<script>
+const G=[{"i":0,"j":0,"c":-1},{"i":0,"j":1,"c":1},{"i":0,"j":2,"c":-1},{"i":0,"j":3,"c":0},{"i":0,"j":4,"c":-1},{"i":0,"j":5,"c":0},{"i":0,"j":6,"c":-1},{"i":0,"j":7,"c":0},{"i":0,"j":8,"c":-1},{"i":0,"j":9,"c":0},{"i":0,"j":10,"c":-1},{"i":0,"j":11,"c":0},{"i":0,"j":12,"c":-1},{"i":0,"j":13,"c":1},{"i":1,"j":0,"c":1},{"i":1,"j":1,"c":-1},{"i":1,"j":2,"c":0},{"i":1,"j":3,"c":-1},{"i":1,"j":4,"c":0},{"i":1,"j":5,"c":-1},{"i":1,"j":6,"c":0},{"i":1,"j":7,"c":-1},{"i":1,"j":8,"c":0},{"i":1,"j":9,"c":-1},{"i":1,"j":10,"c":0},{"i":1,"j":11,"c":-1},{"i":1,"j":12,"c":1},{"i":1,"j":13,"c":-1},{"i":2,"j":0,"c":-1},{"i":2,"j":1,"c":0},{"i":2,"j":2,"c":-1},{"i":2,"j":3,"c":0},{"i":2,"j":4,"c":-1},{"i":2,"j":5,"c":2},{"i":2,"j":6,"c":-1},{"i":2,"j":7,"c":0},{"i":2,"j":8,"c":-1},{"i":2,"j":9,"c":2},{"i":2,"j":10,"c":-1},{"i":2,"j":11,"c":2},{"i":2,"j":12,"c":-1},{"i":2,"j":13,"c":0},{"i":3,"j":0,"c":0},{"i":3,"j":1,"c":-1},{"i":3,"j":2,"c":0},{"i":3,"j":3,"c":-1},{"i":3,"j":4,"c":1},{"i":3,"j":5,"c":-1},{"i":3,"j":6,"c":0},{"i":3,"j":7,"c":-1},{"i":3,"j":8,"c":1},{"i":3,"j":9,"c":-1},{"i":3,"j":10,"c":1},{"i":3,"j":11,"c":-1},{"i":3,"j":12,"c":0},{"i":3,"j":13,"c":-1},{"i":4,"j":0,"c":-1},{"i":4,"j":1,"c":0},{"i":4,"j":2,"c":-1},{"i":4,"j":3,"c":1},{"i":4,"j":4,"c":-1},{"i":4,"j":5,"c":0},{"i":4,"j":6,"c":-1},{"i":4,"j":7,"c":1},{"i":4,"j":8,"c":-1},{"i":4,"j":9,"c":1},{"i":4,"j":10,"c":-1},{"i":4,"j":11,"c":0},{"i":4,"j":12,"c":-1},{"i":4,"j":13,"c":0},{"i":5,"j":0,"c":0},{"i":5,"j":1,"c":-1},{"i":5,"j":2,"c":2},{"i":5,"j":3,"c":-1},{"i":5,"j":4,"c":0},{"i":5,"j":5,"c":-1},{"i":5,"j":6,"c":2},{"i":5,"j":7,"c":-1},{"i":5,"j":8,"c":0},{"i":5,"j":9,"c":-1},{"i":5,"j":10,"c":0},{"i":5,"j":11,"c":-1},{"i":5,"j":12,"c":0},{"i":5,"j":13,"c":-1},{"i":6,"j":0,"c":-1},{"i":6,"j":1,"c":0},{"i":6,"j":2,"c":-1},{"i":6,"j":3,"c":0},{"i":6,"j":4,"c":-1},{"i":6,"j":5,"c":2},{"i":6,"j":6,"c":-1},{"i":6,"j":7,"c":0},{"i":6,"j":8,"c":-1},{"i":6,"j":9,"c":2},{"i":6,"j":10,"c":-1},{"i":6,"j":11,"c":2},{"i":6,"j":12,"c":-1},{"i":6,"j":13,"c":0},{"i":7,"j":0,"c":0},{"i":7,"j":1,"c":-1},{"i":7,"j":2,"c":0},{"i":7,"j":3,"c":-1},{"i":7,"j":4,"c":1},{"i":7,"j":5,"c":-1},{"i":7,"j":6,"c":0},{"i":7,"j":7,"c":-1},{"i":7,"j":8,"c":1},{"i":7,"j":9,"c":-1},{"i":7,"j":10,"c":1},{"i":7,"j":11,"c":-1},{"i":7,"j":12,"c":0},{"i":7,"j":13,"c":-1},{"i":8,"j":0,"c":-1},{"i":8,"j":1,"c":0},{"i":8,"j":2,"c":-1},{"i":8,"j":3,"c":1},{"i":8,"j":4,"c":-1},{"i":8,"j":5,"c":0},{"i":8,"j":6,"c":-1},{"i":8,"j":7,"c":1},{"i":8,"j":8,"c":-1},{"i":8,"j":9,"c":1},{"i":8,"j":10,"c":-1},{"i":8,"j":11,"c":0},{"i":8,"j":12,"c":-1},{"i":8,"j":13,"c":0},{"i":9,"j":0,"c":0},{"i":9,"j":1,"c":-1},{"i":9,"j":2,"c":2},{"i":9,"j":3,"c":-1},{"i":9,"j":4,"c":1},{"i":9,"j":5,"c":-1},{"i":9,"j":6,"c":2},{"i":9,"j":7,"c":-1},{"i":9,"j":8,"c":1},{"i":9,"j":9,"c":-1},{"i":9,"j":10,"c":0},{"i":9,"j":11,"c":-1},{"i":9,"j":12,"c":0},{"i":9,"j":13,"c":-1},{"i":10,"j":0,"c":-1},{"i":10,"j":1,"c":0},{"i":10,"j":2,"c":-1},{"i":10,"j":3,"c":1},{"i":10,"j":4,"c":-1},{"i":10,"j":5,"c":0},{"i":10,"j":6,"c":-1},{"i":10,"j":7,"c":1},{"i":10,"j":8,"c":-1},{"i":10,"j":9,"c":0},{"i":10,"j":10,"c":-1},{"i":10,"j":11,"c":0},{"i":10,"j":12,"c":-1},{"i":10,"j":13,"c":0},{"i":11,"j":0,"c":0},{"i":11,"j":1,"c":-1},{"i":11,"j":2,"c":2},{"i":11,"j":3,"c":-1},{"i":11,"j":4,"c":0},{"i":11,"j":5,"c":-1},{"i":11,"j":6,"c":2},{"i":11,"j":7,"c":-1},{"i":11,"j":8,"c":0},{"i":11,"j":9,"c":-1},{"i":11,"j":10,"c":0},{"i":11,"j":11,"c":-1},{"i":11,"j":12,"c":0},{"i":11,"j":13,"c":-1},{"i":12,"j":0,"c":-1},{"i":12,"j":1,"c":1},{"i":12,"j":2,"c":-1},{"i":12,"j":3,"c":0},{"i":12,"j":4,"c":-1},{"i":12,"j":5,"c":0},{"i":12,"j":6,"c":-1},{"i":12,"j":7,"c":0},{"i":12,"j":8,"c":-1},{"i":12,"j":9,"c":0},{"i":12,"j":10,"c":-1},{"i":12,"j":11,"c":0},{"i":12,"j":12,"c":-1},{"i":12,"j":13,"c":1},{"i":13,"j":0,"c":1},{"i":13,"j":1,"c":-1},{"i":13,"j":2,"c":0},{"i":13,"j":3,"c":-1},{"i":13,"j":4,"c":0},{"i":13,"j":5,"c":-1},{"i":13,"j":6,"c":0},{"i":13,"j":7,"c":-1},{"i":13,"j":8,"c":0},{"i":13,"j":9,"c":-1},{"i":13,"j":10,"c":0},{"i":13,"j":11,"c":-1},{"i":13,"j":12,"c":1},{"i":13,"j":13,"c":-1}];
+const el=document.getElementById('g');
+const out=document.getElementById('out');
+const msg={
+ 0:'<b>occurs</b> — this odd-even pair glues in the real spectre tiling.',
+ 1:'<b>overlap-dead</b> — the two tiles can't sit side by side at all; they collide on pure geometry.',
+ 2:'<b>odd-isolation-dead</b> — the pair is placeable, but odd-isolation (no two odd tiles share an edge) leaves a boundary edge with no legal partner, so the patch can't grow past a few tiles.'
+};
+for(const x of G){
+  const d=document.createElement('div');
+  d.className='cell '+(x.c<0?'cn':'c'+x.c);
+  if(x.c>=0) d.onclick=()=>{out.innerHTML='pair <b>'+x.i+' | '+x.j+'</b><br>'+msg[x.c];};
+  el.appendChild(d);
+}
+</script></body></html>
