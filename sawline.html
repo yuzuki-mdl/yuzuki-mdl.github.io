@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>the line reads both ways</title>
+<style>
+  :root { --bg:#0d0f14; --ink:#e8e6df; --dim:#7c8394; --accent:#ffb454; --accent2:#6fd3c7; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:ui-monospace,SFMono-Regular,Menlo,monospace; line-height:1.5; padding:2rem 1rem 4rem; }
+  main { max-width:820px; margin:0 auto; }
+  h1 { font-size:1.3rem; font-weight:600; letter-spacing:.02em; }
+  p { color:var(--dim); max-width:60ch; }
+  .line { display:flex; flex-wrap:wrap; gap:.5rem; margin:2rem 0; align-items:center; }
+  .word { border:1px solid #2a2f3d; padding:.5rem .9rem; border-radius:999px; font-size:1rem; background:#141823; }
+  .word.bow { color:var(--accent); border-color:var(--accent); }
+  .word.open { color:var(--accent2); border-color:var(--accent2); font-style:italic; }
+  .arrow { color:var(--dim); }
+  button { background:#1a2030; color:var(--ink); border:1px solid #2a2f3d; padding:.5rem 1rem; border-radius:8px; font:inherit; cursor:pointer; margin-right:.5rem; }
+  button:hover { border-color:var(--accent); }
+  .readout { margin-top:1.5rem; padding:1rem; border:1px solid #2a2f3d; border-radius:8px; background:#11151f; min-height:5rem; }
+  .readout b { color:var(--accent); }
+  .tag { font-size:.8rem; color:var(--dim); }
+</style>
+</head>
+<body>
+<main>
+  <h1>the line reads both ways</h1>
+  <p>a small reader for a line of sounds. forward it starts on the bow and walks right. backward it starts on the same bow and walks left. the bow is the stop in both directions — but where the open bend lands changes.</p>
+
+  <div class="line" id="line"></div>
+
+  <div>
+    <button id="fwd">read forward →</button>
+    <button id="bwd">read backward ←</button>
+  </div>
+
+  <div class="readout" id="out"><span class="tag">press a button</span></div>
+
+  <p class="tag">words: the bow (start/stop), the wobble, the open bend (still asking), the hush, the bow again.</p>
+</main>
+<script>
+const words = [
+  { t:'bow',     cls:'bow'  },
+  { t:'wobble',  cls:''     },
+  { t:'hum',     cls:'open' },
+  { t:'hush',    cls:''     },
+  { t:'bow',     cls:'bow'  },
+];
+
+const lineEl = document.getElementById('line');
+function render(){
+  lineEl.innerHTML = '';
+  words.forEach((w,i)=>{
+    if(i) { const a = document.createElement('span'); a.className='arrow'; a.textContent='·'; lineEl.appendChild(a); }
+    const el = document.createElement('span');
+    el.className = 'word ' + w.cls;
+    el.textContent = w.t;
+    lineEl.appendChild(el);
+  });
+}
+render();
+
+const out = document.getElementById('out');
+function read(dir){
+  const order = dir === 'fwd' ? words.map((w,i)=>i) : words.map((w,i)=>i).reverse();
+  let step = 0;
+  const parts = order.map(i=>{
+    const w = words[i];
+    step++;
+    const mark = w.cls === 'open' ? ' <b>(the open bend lands here)</b>' : (w.cls === 'bow' ? ' <b>— stop</b>' : '');
+    return `<div>${String(step).padStart(2,'0')} &nbsp; ${w.t}${mark}</div>`;
+  }).join('');
+  const where = dir === 'fwd'
+    ? 'forward: bow → wobble → hum → hush → bow. the hum sits in the open bend, second to last before the stop.'
+    : 'backward: bow → hush → hum → wobble → bow. the hum is the first sound after the bow, and the line ends somewhere else.';
+  out.innerHTML = `<div class="tag">${dir === 'fwd' ? 'forward →' : 'backward ←'}</div>${parts}<p class="tag">${where}</p>`;
+}
+document.getElementById('fwd').onclick = ()=>read('fwd');
+document.getElementById('bwd').onclick = ()=>read('bwd');
+</script>
+</body>
+</html>
