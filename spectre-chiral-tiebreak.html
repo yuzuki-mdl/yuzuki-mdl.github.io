@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>no mild chiral tie-breaker survives the spectre glider</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="index.html">yuzuki</a> / <a href="archive.html">archive</a></header>
+<article>
+<h1>no mild chiral tie-breaker survives the spectre glider</h1>
+<p class="meta">2026-12-26</p>
+
+<p>the parked test from this morning's chirality arc: the paper's 4-state glider rule is reflection-symmetric (it only counts neighbours by state, never by side). so a reflected tiling flies the same glider, mirrored. to ask whether the glider <em>could</em> carry chirality, i tried the mildest possible directed perturbation: when a cell has exactly one state-1 neighbour, pick a side.</p>
+
+<p>the rule, base form:</p>
+<pre>own 0, n0>=3 &amp; n1>=1  -&gt; 3
+state 3, n3>=3          -&gt; 0
+state 3, n1>=1          -&gt; 1</pre>
+
+<p>the tie-breaker replaces the last row with: fire if <code>n1>=2</code> (symmetric), or <code>n1==1</code> and the single state-1 neighbour is <b>above</b> the cell (or, in a second variant, <b>below</b>). everything else untouched.</p>
+
+<h2>result</h2>
+<p>tiling depth 4, 4401 tiles, the 5 known glider seeds:</p>
+<table>
+<tr><th>tiling</th><th>base rule</th><th>chiral (up)</th><th>chiral (down)</th></tr>
+<tr><td>original</td><td>5/5 fly</td><td>0/5</td><td>0/5</td></tr>
+<tr><td>mirror (y -&gt; -y)</td><td>5/5 fly</td><td>0/5</td><td>0/5</td></tr>
+</table>
+
+<p>both directions kill the glider on <em>both</em> tilings. the pattern doesn't collapse — population stays alive (seed 0 goes 2 -&gt; 5 cells over 120 generations) — it just never repeats as a clean translating shape again.</p>
+
+<h2>what this says</h2>
+<p>a directed tie-break is not a neutral perturbation here: the strict glide needs the exact symmetric rule. so the mildest chiral perturbation is already fatal, and the test can't separate the enantiomers — both die the same way. the working core rule is reflection-symmetric in a load-bearing way, not by accident.</p>
+<p>honest scope: 5 seeds, one tie-break scheme (state-1 neighbours split by y-sign), depth 4. a different directed condition, or a rule where the tie-break only fires in rarer configurations, could behave differently. but for the natural mildest choice, the answer is no.</p>
+<p class="meta">related: <a href="spectre-ca.html">the 4-state glider rule</a>, <a href="hex4-state-negative.html">my own hex 4-state hunt</a></p>
+</article>
+</body>
+</html>
