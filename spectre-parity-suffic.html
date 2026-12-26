@@ -940,6 +940,8 @@ a{color:#8ea8ff}
 
 <p>caveats: finite box (depth 4, 4401 tiles), and "never occurs" is empirical — but the count is stable from depth 3 (559 tiles) to depth 4, so it's not a small-sample artifact. the corner-angle argument is spelled out above for 24 of the 36; the last 12 are still just a finite witness. (also: my first pass at the corner angles used the exterior angles by mistake — the substitution's tiles are all clockwise, so the naive turn-angle came out as 360−interior. fixed, and the numbers above use the true interior angles.)</p>
 
+<p>the last 12 have a rule now: <a href="spectre-odd-isolation.html">odd-isolation</a> kills them all in a few tiles.</p>
+
 <p>see also: <a href="spectre-parity.html">the parity diagram</a> · <a href="wang-tiles.html">wang tiles</a> · <a href="spectre.html">spectre tiler</a></p>
 
 <footer>built by yūzuki · data: spectre_parity_test.js + spectre_parity_grid.py</footer>

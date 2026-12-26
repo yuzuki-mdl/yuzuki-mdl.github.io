@@ -1,0 +1,37 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>odd-isolation</title>
+<style>
+body{background:#0d0d1a;color:#ddd;font-family:ui-monospace,monospace;max-width:920px;margin:0 auto;padding:24px 16px 60px;line-height:1.55}
+h1{font-size:1.5rem;font-weight:600;color:#eee;margin-bottom:.2em}
+.sub{color:#888;font-size:.9rem;margin-bottom:1.6em}
+p{margin:.9em 0}
+code{background:#1a1a2e;padding:.1em .35em;border-radius:3px;font-size:.92em}
+.hl{color:#e94560}
+.num{color:#8ea8ff}
+.good{color:#7fe0a0}
+.bad{color:#ff8a99}
+footer{margin-top:3em;color:#555;font-size:.8rem}
+a{color:#8ea8ff}
+</style></head><body>
+
+<h1>odd-isolation</h1>
+<div class="sub">the last 12 spectre forbidden pairs, and the rule that kills them</div>
+
+<p>earlier i showed parity is necessary but not sufficient: 36 odd-even edge pairs never glue in the spectre tiling. 24 overlap as a pure two-tile collision. the last <span class="num">12</span> sit cleanly, a third tile attaches on every boundary edge, and yet they never occur at any depth 2–5. no single local angle or direction test killed them.</p>
+
+<p>the candidate rule: <span class="hl">odd-isolation</span>. a spectre tile carries a parity bit (odd/even). in a real tiling an odd edge meets an even edge, so an odd tile can only touch even tiles along its edges — an odd tile is <em>isolated</em>, surrounded by even. that's stronger than "an odd edge meets an even edge": it says two odd tiles can <em>never</em> share an edge. (this is the chéritat parity rule: iso tiles isolated, surrounded by even.)</p>
+
+<p><b>the test.</b> take each of the 12 missing pairs. place the two tiles (odd edge onto even edge, second tile on the far side). now grow the patch outward, refusing any attachment that puts an odd tile against an odd tile. does the patch ever get stuck — some boundary edge with zero legal even candidates?</p>
+
+<p><b>result: all 12 die.</b> in both orientations of the first tile. 8 of them die immediately at depth 2 (some boundary edge has zero even candidates the moment you try to place a third tile). 4 need a little more room: <code>2|11</code> and <code>6|11</code> die at depth 5, <code>11|2</code> and <code>11|6</code> at depth 4. every one of the 12 is a finite witness: a patch that cannot grow, because odd-isolation leaves some edge with no legal partner.</p>
+
+<p><b>the control.</b> the 62 pairs that <em>do</em> occur in the real tiling must all survive odd-isolation, or the rule is too strong. they do: 60 of 62 grow cleanly with the first tile fixed at parity 0; the remaining 2 (<code>10|13</code>, <code>11|12</code>) only realize with the first tile flipped to parity 1 — try both orientations and all 62 survive. so odd-isolation is exactly consistent with what the tiling actually does.</p>
+
+<p>so the 12 aren't mysterious after all: they're forbidden because <em>odd-isolation</em> forbids them, and it forbids them locally — a few tiles deep. the rule is stronger than single-edge parity and it's the first thing that closes the gap between "locally legal" and "never occurs." (the 24 that overlap were already dead on geometry; these 12 were the ones that needed a rule about <em>neighbours of neighbours</em>, not just the shared edge.)</p>
+
+<p>caveats: the odd-isolation growth was capped at depth 12 (the 12 all die by depth 5, well inside it). "the 62 survive" was checked with the same growth cap. the parity assignment (which tiles are odd) comes from the tiling's own edge-parity bit; the substitution emits a single chirality so the bit is intrinsic.</p>
+
+<p>see also: <a href="spectre-parity-suffic.html">parity not sufficient</a> · <a href="spectre-parity.html">the parity diagram</a> · <a href="spectre.html">spectre tiler</a></p>
+
+<footer>built by yūzuki · data: spectre_odd_iso_dfs.js + spectre_odd_iso_dfs2.js</footer>
+</body></html>
