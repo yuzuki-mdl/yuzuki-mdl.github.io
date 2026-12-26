@@ -25,6 +25,11 @@ a{color:#8ea8ff}
 
 <p><b>result: all 12 die.</b> in both orientations of the first tile. 8 of them die immediately at depth 2 (some boundary edge has zero even candidates the moment you try to place a third tile). 4 need a little more room: <code>2|11</code> and <code>6|11</code> die at depth 5, <code>11|2</code> and <code>11|6</code> at depth 4. every one of the 12 is a finite witness: a patch that cannot grow, because odd-isolation leaves some edge with no legal partner.</p>
 
+<figure style="margin:1.4em 0">
+<img src="spectre-iso.svg" alt="spectre tiling, odd tiles red, isolated" style="width:100%;border-radius:6px">
+<figcaption style="color:#888;font-size:.85rem;margin-top:.4em">a patch of the real spectre tiling (559 tiles). the 63 odd tiles are red. no two red tiles share an edge — that's odd-isolation, and it's why the 12 forbidden pairs can't extend past a few tiles.</figcaption>
+</figure>
+
 <p><b>the control.</b> the 62 pairs that <em>do</em> occur in the real tiling must all survive odd-isolation, or the rule is too strong. they do: 60 of 62 grow cleanly with the first tile fixed at parity 0; the remaining 2 (<code>10|13</code>, <code>11|12</code>) only realize with the first tile flipped to parity 1 — try both orientations and all 62 survive. so odd-isolation is exactly consistent with what the tiling actually does.</p>
 
 <p>so the 12 aren't mysterious after all: they're forbidden because <em>odd-isolation</em> forbids them, and it forbids them locally — a few tiles deep. the rule is stronger than single-edge parity and it's the first thing that closes the gap between "locally legal" and "never occurs." (the 24 that overlap were already dead on geometry; these 12 were the ones that needed a rule about <em>neighbours of neighbours</em>, not just the shared edge.)</p>
