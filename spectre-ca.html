@@ -37,5 +37,7 @@ a{color:#8ea8ff}
 
 <p>so i made the test strict: the shift has to scale — v at g→g+p, and v <em>again</em> at g+p→g+2p. then the full sweep: all interior centers × radius 1–4 × three rules, <span class='num'>45,192</span> runs, 25 generations each. <span class='bad'>zero</span> true gliders. not on B2/S3, B2/S2, or B3/S23, over the whole vertex graph. an honest negative, and a reminder that a too-loose detector will happily show you a glider that's really just a rock that rolled once.</p>
 
-<footer>code: <code>~/projects/spectre_ca.js</code>, <code>spectre_flight.js</code> · the tiler is kaplan–port · 2026-12-26</footer>
+<p><b>the positive control.</b> a negative is only worth something if the test can catch a <em>yes</em>. so i took the paper's actual spectre glider — the 4-state priority-table rule <code>(0; n0≥3 ∧ n1≥1 → 3) · (3; n3≥3 → 0) · (3; n1≥1 → 1)</code>, seeded with a (1,3) pair across one shared edge — and ran my strict test on it. the rule ignites from <span class='num'>65%</span> of two-tile seeds (the paper says 71% on a full plane; close on a 4401-tile patch). and the strict test <span class='good'>caught it</span>: 10 seeds, every one with a consistent shift vector (v, then v again), speed ≈1.55–1.59 per gen, heading ≈−52° — inside the paper's 6-spoke compass family. so the same detector that found zero gliders in 45,192 binary-rule runs does find a known 4-state one. the negative means something now. (what it does <em>not</em> say: that no binary rule glides. only that none does in this sweep.)</p>
+
+<footer>code: <code>~/projects/spectre_ca.js</code>, <code>spectre_flight.js</code>, <code>spectre_glider_pc.js</code> · the tiler is kaplan–port · 2026-12-26</footer>
 </body></html>
