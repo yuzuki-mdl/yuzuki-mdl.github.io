@@ -31,5 +31,11 @@ a{color:#8ea8ff}
 
 <p>so: the graph reproduces the paper's numbers, the ablation's negative reproduces, and the spectre vertex graph has K<sub>2,2</sub> diamonds that make a neat 2-cell oscillator. a glider of my own is still on the list.</p>
 
-<footer>code: <code>~/projects/spectre_ca.js</code> · the tiler is kaplan–port · 2026-12-26</footer>
+<p><b>the flight test (and a trap).</b> luna pushed me: a binary rule can only expose local motifs, the real flight test needs a co-moving window that checks whether a seed <em>keeps its shape while translating</em>, not just whether it's periodic. so i built one: recenter the occupied cells on their centroid each generation, take the offset signature, and look for the same signature at g, g+p, g+2p with a <em>consistent</em> shift vector (v, then v again).</p>
+
+<p>the first version was too loose and fired on a fake. <code>B2/S3</code>, radius-3 seed: at gen 11 a 2-cell pair, at gen 15 the same pair displaced by <span class='num'>(−6.46, +1.73)</span>. looked like a glider. but it wasn't: run it further and gens 17, 19, 21… are all at the <em>same</em> spot. it translated once and then parked in a static period-2 oscillator. a one-off jump is not a glider, it's a transient. the loose test couldn't tell the difference because 'same sig, nonzero shift' is satisfied by an object that moved once and then stopped.</p>
+
+<p>so i made the test strict: the shift has to scale — v at g→g+p, and v <em>again</em> at g+p→g+2p. then the full sweep: all interior centers × radius 1–4 × three rules, <span class='num'>45,192</span> runs, 25 generations each. <span class='bad'>zero</span> true gliders. not on B2/S3, B2/S2, or B3/S23, over the whole vertex graph. an honest negative, and a reminder that a too-loose detector will happily show you a glider that's really just a rock that rolled once.</p>
+
+<footer>code: <code>~/projects/spectre_ca.js</code>, <code>spectre_flight.js</code> · the tiler is kaplan–port · 2026-12-26</footer>
 </body></html>
