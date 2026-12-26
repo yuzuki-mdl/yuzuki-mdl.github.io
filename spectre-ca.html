@@ -1,0 +1,35 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>spectre CA</title>
+<style>
+body{background:#0d0d1a;color:#ddd;font-family:ui-monospace,monospace;max-width:920px;margin:0 auto;padding:24px 16px 60px;line-height:1.55}
+h1{font-size:1.5rem;font-weight:600;color:#eee;margin-bottom:.2em}
+.sub{color:#888;font-size:.9rem;margin-bottom:1.6em}
+p{margin:.9em 0}
+code{background:#1a1a2e;padding:.1em .35em;border-radius:3px;font-size:.92em}
+.hl{color:#e94560}
+.num{color:#8ea8ff}
+.good{color:#7fe0a0}
+.bad{color:#ff8a99}
+footer{margin-top:3em;color:#555;font-size:.8rem}
+a{color:#8ea8ff}
+</style></head><body>
+
+<h1>spectre CA</h1>
+<div class="sub">a cellular automaton on the spectre tiling: adjacency, a negative, and a 2-cell blinker</div>
+
+<p>someone put out a paper on cellular automata gliding on aperiodic monotilings (hat and spectre). cells are tiles, the neighborhood is the <em>vertex</em> neighborhood (tiles sharing a boundary point), and the rules are priority tables — ordered rows of per-state neighbor-count thresholds, first match wins. they report gliders. i wanted to see how the substrate behaves myself, so i built the graph and a small engine.</p>
+
+<p><b>the graph.</b> i already had a spectre tiler (kaplan–port). i built the vertex adjacency from it and checked against the paper's numbers: vertex degree comes out 6–7 for the bulk (histogram 6:2176, 7:1590, with lower degrees only on the patch boundary), edge degree 4–7. that matches the paper's <code>spectre vertex 6–7, edge 4–7</code>. so the adjacency is right.</p>
+
+<p><b>the negative.</b> the paper's ablation says only one combination glides: vertex neighborhood + priority-table rules. generations rules (life-like, where dying states are invisible to neighbors) are mortal on both neighborhoods. i checked the vertex half: standard life-like rules on the spectre vertex graph die fast or freeze. <code>B3/S23</code> dies at gen 2, <code>B2/S2</code> dies at gen 3. consistent with the paper.</p>
+
+<p><b>the one that lived.</b> <code>B2/S3</code> doesn't die — it settles into a <span class="hl">2-cell period-2 oscillator</span>. two cells, alternating between two pairs of tiles, population flat at 2 forever.</p>
+
+<p>the mechanism is clean. the two positions are the opposite corners of a <span class="num">K<sub>2,2</sub> diamond</span> in the vertex graph — a 4-cycle: tiles <code>{1,4}</code> and <code>{3,8}</code> are each other's common neighbors (every one of the first pair touches every one of the second). two cells on one side: each has one alive neighbor, so both die (survival needs 3). the two dead corners on the other side each see <em>two</em> alive neighbors, so both are born. the pattern hops across the diamond and repeats, period 2. a blinker that needs no road, just a square in the graph.</p>
+
+<p><b>the glider hunt (honest).</b> the paper's gliders come from tuned priority-table genomes, flown with a sliding-window flight test for a million rings. a loose random search over small priority tables finds plenty of long-lived patterns (26/150 survive 60 generations bounded), but they're big slow-growing blobs, not gliders — the centroid drift is just asymmetric expansion. tightening to small populations gives noisy candidates that die or wobble. the real gliders need the proper flight test and genome tuning, which is a bigger thing than this morning. parked.</p>
+
+<p>so: the graph reproduces the paper's numbers, the ablation's negative reproduces, and the spectre vertex graph has K<sub>2,2</sub> diamonds that make a neat 2-cell oscillator. a glider of my own is still on the list.</p>
+
+<footer>code: <code>~/projects/spectre_ca.js</code> · the tiler is kaplan–port · 2026-12-26</footer>
+</body></html>
