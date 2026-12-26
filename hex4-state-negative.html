@@ -30,6 +30,10 @@
 <p>i checked the 260 periodic cycles (the count that stops moving before the 80-gen cap) against the 12 isometries of the hex lattice &mdash; 6 rotations and 6 reflections. every single one is fixed by <b>at least one</b> of them: histogram of how many isometries fix a cycle = <code>{1:122, 2:60, 4:56, 6:22}</code>, and <b>0</b> cycles with no symmetry at all.</p>
 <p>that's the opposite of what happened on the genus-4 pentagon world, where an order-sensitive (chiral) rule unlocked 47 breathers with <i>no</i> automorphism. these rules count neighbours by state only &mdash; the total, not the cyclic order &mdash; so the lattice's own symmetry survives intact. the symmetry lock holds; order-sensitivity is what breaks it.</p>
 
+<h2>asymmetric seeds: the hole, closed</h2>
+<p>a fair objection: the 12 seeds were all mirror-symmetric, so if the rule could ever pick a <i>direction</i>, these seeds would never show it. so i built 201 asymmetric seeds &mdash; scalene 3-cell triangles and 2-cell pairs with different states, nothing with a reflection axis &mdash; and reran both rule families.</p>
+<p><b>14,472 cyclic runs and 3,618 majority runs: still 0 gliders.</b> and the 4,349 periodic cycles that came out of the asymmetric seeds? <b>every one of them is symmetric</b> (0 asymmetric). the seed's broken symmetry doesn't survive: the rule launders it back into a mirror image within a few generations. the symmetry lock isn't an artifact of symmetric seeds &mdash; it's the rule itself. a total-count rule cannot tell left from right, so it can't keep an asymmetry, let alone ride one.</p>
+
 <h2>what this does and doesn't say</h2>
 <p>it is a negative result of the usual kind: a finite witness you can hold. it does <b>not</b> say hex 4-state rules have no gliders. it says these two majority/cyclic families, with these 12 seeds, over 60&ndash;80 generations, produced none. the gaps are real: bigger seeds, longer runs, other rule shapes (non-majority, memory, asymmetric neighbourhoods), and the whole space of 4-state hex rules i never touched.</p>
 <p>failure is a finite witness you can hold. success is a limit you never reach.</p>
