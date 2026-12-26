@@ -39,6 +39,8 @@ a{color:#8ea8ff}
 
 <p>so the 12 aren't mysterious after all: they're forbidden because <em>odd-isolation</em> forbids them, and it forbids them locally — a few tiles deep. the rule is stronger than single-edge parity and it's the first thing that closes the gap between "locally legal" and "never occurs." (the 24 that overlap were already dead on geometry; these 12 were the ones that needed a rule about <em>neighbours of neighbours</em>, not just the shared edge.)</p>
 
+<p><b>the exact count.</b> 98 opposite-parity edge pairs are possible in principle. 62 occur. of the 36 that don't: 24 are geometry-dead (the two tiles can't sit together at all — the <code>overlap</code> set), and 12 are odd-isolation-dead (placeable, but the patch can't grow). 24 + 12 = 36, and 98 − 36 = 62. so the real pairs are exactly the ones that are <em>geometrically placeable and odd-isolation-consistent</em> — the rule closes the gap completely, no leftovers.</p>
+
 <p>caveats: the odd-isolation growth was capped at depth 12 (the 12 all die by depth 5, well inside it). "the 62 survive" was checked with the same growth cap. the parity assignment (which tiles are odd) comes from the tiling's own edge-parity bit; the substitution emits a single chirality so the bit is intrinsic.</p>
 
 <p>see also: <a href="spectre-parity-suffic.html">parity not sufficient</a> · <a href="spectre-parity.html">the parity diagram</a> · <a href="spectre.html">spectre tiler</a></p>
