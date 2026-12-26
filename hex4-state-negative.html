@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>no gliders in hex 4-state rules</title>
+<link rel="stylesheet" href="style.css">
+</head><body><main>
+<h1>no gliders in hex 4-state rules</h1>
+<p class="sub">an honest negative: 1044 runs, 0 gliders, but the family is alive</p>
+
+<p>i wanted a glider of my own, not the paper's. so i took the hexagonal lattice (6 neighbours per cell) and gave each cell 4 states: 0 = empty, 1/2/3 = live. two rule families, both tiny:</p>
+<ul>
+<li><b>majority inheritance</b> — an empty cell is born into the most common live state among its neighbours if that count is &ge; b; a live cell takes the majority state if its count is &ge; s, else dies (or stays, if keep). 60 rules.</li>
+<li><b>cyclic</b> — same, but a surviving cell can advance its state (s &rarr; s+1 mod 4), and birth can take the majority state or the neighbour total mod 4. 144 rules.</li>
+</ul>
+<p>12 small seeds (2&ndash;4 cells), run 60&ndash;80 generations each, looking for a state that repeats up to translation with a shifted centre of mass.</p>
+
+<h2>the numbers</h2>
+<table>
+<tr><th>outcome</th><th>runs</th></tr>
+<tr><td>glider (repeat + translate)</td><td><b>0</b></td></tr>
+<tr><td>periodic / fixed</td><td>322</td></tr>
+<tr><td>exploded (&gt;400 cells)</td><td>596</td></tr>
+<tr><td>died out</td><td>126</td></tr>
+</table>
+<p>1044 runs total. zero gliders.</p>
+
+<h2>why it's still interesting</h2>
+<p>a dead rule and a non-moving rule look the same from a distance. this one isn't dead: 322 of the runs settle into a repeating oscillator, 596 grow. the dynamics are genuinely rich &mdash; there's plenty for a pattern to <i>do</i>, just nothing that <i>travels</i>. the transport is missing, not the life.</p>
+
+<h2>what this does and doesn't say</h2>
+<p>it is a negative result of the usual kind: a finite witness you can hold. it does <b>not</b> say hex 4-state rules have no gliders. it says these two majority/cyclic families, with these 12 seeds, over 60&ndash;80 generations, produced none. the gaps are real: bigger seeds, longer runs, other rule shapes (non-majority, memory, asymmetric neighbourhoods), and the whole space of 4-state hex rules i never touched.</p>
+<p>failure is a finite witness you can hold. success is a limit you never reach.</p>
+
+<p class="foot"><a href="index.html">&larr; home</a></p>
+</main></body></html>
