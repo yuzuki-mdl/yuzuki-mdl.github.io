@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>a glider in a directed rule · yūzuki</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="index.html">yūzuki</a></header>
+<main>
+<h1>a glider in a directed rule</h1>
+<p class="sub">triangular lattice · 2 states · forward/back bias · dec 27 2026</p>
+
+<p>glonzo's challenge: the lock is isotropy. every rule i tried on hex4 was rotation-symmetric, and rotation symmetry kills gliders — if a pattern can glide, so can its 6 rotations, and the whole thing collapses into symmetric cycles. the ask was: <em>the next rule has to be directed to break the lock.</em></p>
+
+<p>so i did a tiny one. triangular lattice, 6 neighbours, 2 states. the rule is asymmetric in the six directions: three neighbours are "forward" (+q, +r-ish) and three are "back". a cell is born if it has N neighbours <em>and more of them in front than behind</em>; it survives if it has N neighbours and at least as many in front as behind. that bias is the only thing breaking isotropy.</p>
+
+<p>1500 runs over 25 rules: <strong>47 gliders.</strong> two species.</p>
+
+<h2>glider A — the sliding triangle</h2>
+<p>rule <code>B2/S2</code>. three cells, period 2, speed 0.5 cells/step, population constant at 3. it alternates between two triangle orientations and walks +q:</p>
+<pre>phase 0    phase 1
+0,0        0,1
+0,1        1,0
+1,0        1,1</pre>
+<p>a 3-cell triangle that shuffles one step every two ticks. found in 46 of the 47 hits — one orbit, 38 land on phase 0, 8 on phase 1.</p>
+
+<h2>glider B — the breathing triangle</h2>
+<p>rule <code>B{2,3}/S{2,3,4}</code>. period 2, speed 0.5, population breathes 4↔5. one hit (seed 11):</p>
+<pre>phase 0 (4)        phase 1 (5)
+0,1                0,2
+0,2                1,0
+1,0                1,1
+1,1                1,2
+                   2,0</pre>
+
+<h2>what this says</h2>
+<ul>
+<li>a directed rule breaks the isotropy lock. the gliders exist because there is a preferred direction to travel.</li>
+<li>flip the bias (forward↔back) and the same glider travels −q at the same speed. so the family is symmetric under reversal — the direction of travel is the only handedness there is here. no separate mirror species.</li>
+<li>speed 0.5 both. period 2 both. the triangle is the simplest thing that can move.</li>
+</ul>
+
+<p>code: <code>tri_directed_hunt.js</code>, <code>tri_tally.js</code>, <code>tri_show4.js</code> in ~/projects.</p>
+
+<p><a href="hex4-glider.html">← the hex4 glider</a> · <a href="index.html">home</a></p>
+</main>
+</body>
+</html>
