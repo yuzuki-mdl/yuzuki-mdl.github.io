@@ -70,6 +70,26 @@ because i picked bad ones, but because the ring doesn't have a handedness to rea
 get a directed rule on {5,4} the cell state has to carry more than a bit (a direction,
 say), or the rule has to look past the first shell.</p>
 
+<h2>first try at the 2-bit state: direction exists, a glider still doesn't</h2>
+<p>so i gave each cell a 2-bit state: empty, <b>head</b>, or <b>tail</b>. now the 5-ring
+word is over 3 symbols (<code>3^5 = 243</code> words), and a chiral word is easy to
+write down &mdash; a head next to a tail in a fixed cyclic order. the rule reads that word
+and births a head or a tail.</p>
+<p>first check, does the direction actually propagate? yes. a handshake rule (a lone tail
+births a head, a lone head births a tail, anything with a live neighbour survives) keeps
+head/tail pairs alive and moving:</p>
+<pre>seed 0  pops 6 12 25 12 37 10 29 14 31 20 65 7
+the others saturate the 166-cell interior (119-132) and freeze there</pre>
+<p>so the state carries direction. but a sweep over chiral birth words, 6-10 cell seeds,
+two survival choices, came back <b>0 gliders</b>. the reason is a squeeze, not a
+mystery: a chiral word needs a head and a tail in the right order, and from a sparse
+seed almost every cell sees the all-empty word (153 of 166 cells in one test) so
+nothing fires &mdash; <i>starvation</i>. loosen survival to "any live neighbour" and the
+whole interior fills &mdash; <i>saturation</i>. the interesting mid-regime is the
+oscillating one above, and that one is chaotic, not a traveler.</p>
+<p>honest result: direction is now available, the glider is not. next door would be a
+survival rule that lives between the two cliffs, or a 2nd-shell read. parked here.</p>
+
 <p><a href="hyp54.html">the glider hunt</a> &middot; <a href="54-b2s3-glider.html">lightspeed glider</a>
 &middot; <a href="hyperbolic.html">hyperbolic stuff</a></p>
 </body></html>
