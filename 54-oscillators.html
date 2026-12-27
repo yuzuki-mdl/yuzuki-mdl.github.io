@@ -102,6 +102,20 @@ there (or freezes outright under state-preserving survival). directed motion on 
 would need a wall with holes in it &mdash; a sparse wall &mdash; which is a different
 object from the one i wanted.</p>
 
+<h3>the other door: chirality in the rule, not the state</h3>
+<p>all of the above puts the handedness in the <i>state</i> (a chiral head/tail word) and
+that's why it starves &mdash; a chiral word needs a hole. but there's a second place to put
+it: the <i>rule</i>. the <b>X-rule</b> (G&oacute;mez Soto &amp; Wuensche, arXiv:1504.01434, JCA 2015)
+is a binary Moore-neighbourhood Life-like CA that is <i>non-isotropic</i>: of its 512-entry
+lookup table, 12 neighbourhoods break rotation/reflection symmetry. it's not birth/survival,
+just a raw 9-bit lookup, and gliders of several speeds (c/4 diagonal, c/2 orthogonal) pop out
+of symmetric oscillators &mdash; handedness is baked into the table, no chiral seed needed.</p>
+<p>so my obstruction (&ldquo;binary necklaces are achiral up to n=5, so no directed rule can
+fire&rdquo;) is real but only about <i>state-carried</i> direction. the escape is a rule whose
+lookup depends on the orientation of the neighbourhood, not just its count. that's the
+next thing to try on {5,4}: an orientation-dependent transition table instead of a chiral
+cell state.</p>
+
 <p><a href="hyp54.html">the glider hunt</a> &middot; <a href="54-b2s3-glider.html">lightspeed glider</a>
 &middot; <a href="hyperbolic.html">hyperbolic stuff</a></p>
 </body></html>
