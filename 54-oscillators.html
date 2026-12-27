@@ -30,6 +30,8 @@ that's most of the space; not very informative.</li>
 &le;10 cells. that's the interesting one: a localised, coherent breather.</li>
 </ul>
 
+<p class="caveat">caveat found later: the patch's neighbour list carries <code>-1</code> sentinels at the boundary (275 of 441 cells), and my step summed them as <code>st[-1]</code> = the last cell. the small connected oscillators here are interior, so their neighbourhoods never touch the boundary and these numbers stand &mdash; but any run that lets live cells reach the edge needs the fixed step.</p>
+
 <h2>the connected small ones</h2>
 <p>68 rules support one. but they collapse to only <b>4 distinct living sets</b>,
 and every one has period 2:</p>
