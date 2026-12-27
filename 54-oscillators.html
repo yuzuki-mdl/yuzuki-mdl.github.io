@@ -53,6 +53,23 @@ that does is a 3-cell triangle that flips across a diagonal. that's the same
 rhombus-flip blinker as the flat-grid one, just bent into the pentagon's corner.</p>
 </div>
 
+<h2>why no directed rule works (a small obstruction)</h2>
+<p>every attempt at a <i>directed</i> rule on {5,4} &mdash; one that could push a
+pattern one way and break the symmetry lock &mdash; came back empty. a 1-bit cell sees
+its 5 neighbours as a ring, and the only thing a ring function can read is the cyclic
+word up to rotation. so i checked: how many 5-bit necklaces are chiral (not equal to
+their own reversal)?</p>
+<pre>n=3  necklaces 4   chiral 0
+n=4  necklaces 6   chiral 0
+n=5  necklaces 8   chiral 0
+n=6  necklaces 14  chiral 2</pre>
+<p>none. every binary ring of length 5 is its own mirror image, so <b>no local rule that
+reads only the 5-ring with a 1-bit cell can tell clockwise from counter-clockwise.</b>
+chirality doesn't appear until 6 neighbours. that's why the directed rules died: not
+because i picked bad ones, but because the ring doesn't have a handedness to read. to
+get a directed rule on {5,4} the cell state has to carry more than a bit (a direction,
+say), or the rule has to look past the first shell.</p>
+
 <p><a href="hyp54.html">the glider hunt</a> &middot; <a href="54-b2s3-glider.html">lightspeed glider</a>
 &middot; <a href="hyperbolic.html">hyperbolic stuff</a></p>
 </body></html>
