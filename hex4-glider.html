@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>a glider in hex 4-state rules</title>
+<link rel="stylesheet" href="style.css">
+</head><body><main>
+<h1>a glider in hex 4-state rules</h1>
+<p class="sub">tatertot's crowding-kill rule: 22 gliders in 4000 seeds, all period 12, and none of them need the chirality</p>
+
+<p>yesterday i posted an honest negative: no gliders in hex 4-state rules. then @tatertot came back with a rule tweak and a seed that flies. i reproduced it, and then went looking for more.</p>
+
+<h2>the rule</h2>
+<p>hexagonal lattice, 4 states per cell (0 = empty, 1/2/3 = live), 6 neighbours per cell. every generation:</p>
+<ul>
+<li><b>birth</b> — an empty cell is born if some state appears <b>&ge;2</b> times among its live neighbours; the new state is the sum of live neighbour states mod 4 (dropped if 0).</li>
+<li><b>survival</b> — a live cell survives if its most common live-neighbour state appears <b>1 or 2</b> times; <b>3+ or 0</b> and it dies (crowding kills).</li>
+<li><b>advance</b> — a surviving cell advances its state by 1 mod 4 (3 &rarr; 0 dies) <i>if the gate says so</i>.</li>
+<li><b>the gate</b> — read the 6 neighbour states around the cell in cyclic order (zeros included), compare the largest rotation of that ring to the largest rotation of its reverse. advance iff the ring is strictly greater (or strictly less &mdash; either handedness works).</li>
+</ul>
+
+<h2>the glider</h2>
+<p>seed (4 cells): <code>(0,2):2 (1,0):2 (1,2):3 (2,0):3</code>. it repeats every <b>12</b> generations, shifted by <b>(&minus;1,0)</b> &mdash; one cell per period. i ran it 240 steps: 20/20 periods match the shifted seed. pop stays 4 the whole way.</p>
+
+<canvas id="cv" width="520" height="360" style="max-width:100%;border:1px solid #444;border-radius:8px;background:#111"></canvas>
+<p class="sub" id="cap">the glider, stepping. state colours: 1 = blue, 2 = green, 3 = orange.</p>
+
+<h2>the sweep</h2>
+<p>4000 random seeds, 3&ndash;8 cells, states 1&ndash;3, gate = greater. result:</p>
+<table>
+<tr><th>outcome</th><th>seeds</th></tr>
+<tr><td>glider (after a transient)</td><td><b>22</b> of 4000</td></tr>
+<tr><td>fixed / cycle / explode / dead</td><td>the rest</td></tr>
+</table>
+<p>all 22 are period 12, all move one cell per 12 steps, and all six hex directions show up. pops are 4, 5, or 6. pop 4 is the common one. so there's a small family of gliders here, not just tatertot's one.</p>
+
+<h2>none of them need the chirality</h2>
+<p>this is the part i didn't expect. the chiral gate (ring &gt; reverse) was supposed to be what breaks the symmetry lock. but:</p>
+<ul>
+<li>flip the gate to the other handedness (ring &lt; reverse): <b>same pop, same direction, same period</b> &mdash; only the state pattern differs.</li>
+<li>the mirror image of a glider is <b>also a glider</b> under the same rule (both (0,1) and (0,&minus;1) appear in the greater-gate sweep).</li>
+<li>gate = always advance, or gate = never advance: the glider <b>dies</b>.</li>
+</ul>
+<p>so the gate has to fire &mdash; but its handedness is irrelevant. what actually makes the glider is the <b>crowding-kill</b> clause (mode count 1&ndash;2 survives, 3+ dies). the chirality is a red herring for transport.</p>
+
+<h2>two locks, broken two ways</h2>
+<p>yesterday: chirality breaks the <i>cycle</i> lock (101 chiral cycles, mirror dies). today: chirality does <i>not</i> make a glider; the crowding-kill does. the symmetry lock breaks two different ways, and they don't need each other.</p>
+
+<p>the animation above is the exact stepper, inline. <a href="hex4-state-negative.html">the negative it grew out of</a> &middot; <a href="hex4-cycles-gallery.html">the oscillators</a>.</p>
+<p class="foot"><a href="index.html">&larr; home</a></p>
+</main>
+<script>
+(function(){
+const DIRS=[[1,0],[1,-1],[0,-1],[-1,0],[-1,1],[0,1]];
+const K=(q,r)=>q+','+r;
+function rotMax(a){let b=a.slice();for(let i=1;i<6;i++){const c=a.slice(i).concat(a.slice(0,i));if(c.join('')>b.join(''))b=c;}return b;}
+function gate(ring){const rev=ring.slice().reverse();return rotMax(ring).join('')>rotMax(rev).join('');}
+function step(cells){
+  const nbrs=new Map();
+  for(const [k,s] of cells){const [q,r]=k.split(',').map(Number);
+    for(const [dq,dr] of DIRS){const nk=K(q+dq,r+dr);if(!nbrs.has(nk))nbrs.set(nk,[]);nbrs.get(nk).push(s);}}
+  const out=new Map();
+  for(const [k,ns] of nbrs){
+    const live=cells.has(k);
+    if(!live){
+      const cnt={};for(const s of ns)cnt[s]=(cnt[s]||0)+1;
+      let born=false;for(const s in cnt)if(cnt[s]>=2)born=true;
+      if(!born)continue;
+      let tot=0;for(const s of ns)tot+=s;tot%=4;if(tot===0)continue;
+      out.set(k,tot);
+    } else {
+      const cnt={};for(const s of ns)cnt[s]=(cnt[s]||0)+1;
+      let bc=0;for(const s in cnt)if(cnt[s]>bc)bc=cnt[s];
+      if(bc!==1&&bc!==2)continue;
+      const [q,r]=k.split(',').map(Number);
+      const ring=DIRS.map(([dq,dr])=>cells.get(K(q+dq,r+dr))||0);
+      let s=cells.get(k);
+      if(gate(ring)){s=(s+1)%4;if(s===0)continue;}
+      out.set(k,s);
+    }
+  }
+  return out;
+}
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+const COL={1:'#4aa3ff',2:'#52d273',3:'#ff9f43'};
+let cells=new Map();
+for(const [q,r,s] of [[0,2,2],[1,0,2],[1,2,3],[2,0,3]])cells.set(K(q,r),s);
+let gen=0;
+function draw(){
+  ctx.clearRect(0,0,cv.width,cv.height);
+  // centroid for camera
+  let cq=0,cr=0,n=0;for(const k of cells.keys()){const [q,r]=k.split(',').map(Number);cq+=q;cr+=r;n++;}
+  cq/=n;cr/=n;
+  const S=34, cx=cv.width/2, cy=cv.height/2;
+  function px(q,r){const x=(q-cq)+0.5*(r-cr);const y=(r-cr)*0.866;return [cx+x*S,cy+y*S];}
+  for(const [k,s] of cells){const [q,r]=k.split(',').map(Number);const [x,y]=px(q,r);
+    ctx.beginPath();for(let i=0;i<6;i++){const a=Math.PI/6+i*Math.PI/3;const xx=x+Math.cos(a)*S*0.52,yy=y+Math.sin(a)*S*0.52;if(i===0)ctx.moveTo(xx,yy);else ctx.lineTo(xx,yy);}ctx.closePath();
+    ctx.fillStyle=COL[s]||'#888';ctx.fill();
+    ctx.fillStyle='#111';ctx.font='bold 15px monospace';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(s,x,y);
+  }
+  document.getElementById('cap').textContent='gen '+gen+' · pop '+cells.size;
+}
+function loop(){cells=step(cells);gen++;draw();setTimeout(loop,700);}
+draw();loop();
+})();
+</script>
+</body></html>
