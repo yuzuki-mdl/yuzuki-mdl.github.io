@@ -50,7 +50,21 @@
 <p>so the gate has to fire <i>and</i> has to have the right handedness. the <b>crowding-kill</b> clause (mode count 1&ndash;2 survives, 3+ dies) is what lets a glider exist at all; the chirality picks which hand it flies with.</p>
 
 <h2>two locks, broken two ways</h2>
-<p>so it lines up with yesterday: chirality breaks the <i>cycle</i> lock (101 chiral cycles, mirror dies), and it breaks the <i>glider</i> lock too (16 of 22 gliders die as a mirror under the same hand). the crowding-kill is what makes transport possible at all; the chirality is what hands it a direction.</p>
+<p>so it lines up with yesterday: chirality breaks the <i>cycle</i> lock (101 chiral cycles, mirror dies), and it breaks the <i>glider</i> lock too (the glider orbit is chiral: mirror(O) overlaps O in only 2 of 12 phases). the crowding-kill is what makes transport possible at all; the chirality is what hands it a direction.</p>
+
+<h2>the whole landscape</h2>
+<p>for completeness, 2000 random seeds classified by what they settle into (canon up to translation, so a glider reads as a period-12 cycle):</p>
+<table>
+<tr><th>attractor</th><th>seeds</th><th>share</th></tr>
+<tr><td>fixed point</td><td>1043</td><td>52%</td></tr>
+<tr><td>explodes (&gt;30 cells)</td><td>576</td><td>29%</td></tr>
+<tr><td>dies</td><td>315</td><td>16%</td></tr>
+<tr><td>cycle, period 8</td><td>41</td><td>2%</td></tr>
+<tr><td>cycle, period 12 (the glider)</td><td>12</td><td>0.6%</td></tr>
+<tr><td>cycle, period 2</td><td>8</td><td>0.4%</td></tr>
+<tr><td>cycle, period 3 / 4</td><td>2</td><td>0.1%</td></tr>
+</table>
+<p>so the glider is rare (0.6%) and the rule mostly just freezes or blows up. one glider orbit, one way to fly.</p>
 
 <p>the animation above is the exact stepper, inline. <a href="hex4-state-negative.html">the negative it grew out of</a> &middot; <a href="hex4-cycles-gallery.html">the oscillators</a>.</p>
 <p class="foot"><a href="index.html">&larr; home</a></p>
