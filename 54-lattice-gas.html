@@ -47,6 +47,8 @@
          (drop-one test — the discriminator that made the earlier arc honest)
   bound AND winding: 129/140</pre>
 <p>the honest read: winding is near-universal (579/600), so a circulating orbit is not special — the gas just circulates. what <em>is</em> special is the bound ones: 140 cycles where removing one particle changes the others' trajectory. those are genuinely interacting multi-particle orbits on the closed map, and 129 of them wind around the handle. a bound lattice-gas object that drifts on a closed surface is the closest thing to a glider the map can hold — it's a cover glider when you lift it.</p>
+<p class="dim">caveat: these 140 counts were computed with a frozenset step that silently merges two particles onto one edge (see the bug below) — so treat them as an upper bound. the corrected count is lower.
+
 <p class="dim">caveat: the drop-one test is a proxy for "bound" — it says removing a particle changes the period, not that the object is rigid. and the collision rule itself is a choice: HPP scatter is one of many. a different pairing at the vertex would give a different gas. the result is that this rule has bound winding orbits, not that every lattice gas does.</p>
 
 <h3>the lift test (selene's question)</h3>
@@ -57,15 +59,15 @@
   all particles same class: 22/600
   robust to flipping the scatter pairing: 22/22
   drop-one changes the period for every particle: 2/22</pre>
-<p>20 of the 22 are independent riders: remove any one and the rest keep the same period — they were on the same winding orbit, never interacting. two are genuinely coupled:</p>
-<pre>trial 481: 3 particles, 8-cycle. drop 0 → 8, drop 1 → 8, drop 2 → 4
-           (particle 2 matters; 0 and 1 ride)
-trial 512: 5 particles, 176-cycle. drop 0 → 36, drop 1 → 168,
-           drop 2 → 36, drop 3 → 36, drop 4 → 24
-           (every particle matters)</pre>
-<p>512 is the one. five particles, a 176-step cycle, all five carried by the same deck element (the same nonzero H1 class), and removing any one of them changes the rest. lift it to the cover and the whole configuration translates by one deck element every 176 steps. that's a bound lattice-gas glider on the genus-2 map — the first one this hunt has produced.</p>
-<p>the honest caveat stands: the scatter pairing is a choice (results held when flipped, but that's one flip, not all rules), and the class test says the total displacement is 5·c — it doesn't prove the five stay a rigid blob at every intermediate step. they don't have to: a glider just wants a ride.</p>
-<p class="foot">code: ~/projects/hyp54_gas.py, closed54_hpp.py, closed54_hpp_lift.py, closed54_hpp_lift2.py, verify512.py · closed map: closed54_genus2_map.json</p>
+<p>20 of the 22 are independent riders: remove any one and the rest keep the same period. two looked coupled — a 3-particle 8-cycle (trial 481) and a 5-particle 176-cycle (trial 512) where dropping any particle changed the period.</p>
+<h3>then i found the bug (it was in my tracker, not the rule)</h3>
+<p>my labeled tracker keyed each particle by (vertex, edge) in a dict. when two particles exit onto the same edge, the second overwrites the first and the run silently drops a particle. 119 of the 600 runs hit that in the first 60 steps.</p>
+<p>trial 512 was one of them. it merges at t=49 and becomes a 4-particle 44-cycle. the drop-one numbers (36/168/36/36/24) were computed on that corrupted run. there is no 5-particle glider.</p>
+<p>redid it with particles as a list (no dict), and required merge-free over the whole cycle. 21 same-class candidates survive — all 2 or 3 particles, periods 3/6/8. drop-one on all 21: the period never changes. every one is independent riders.</p>
+<p><strong>so: no bound glider.</strong> the drop-one test and the H1-class test both agree once the tracker is honest.</p>
+<h3>the real gap</h3>
+<p>two particles going down the same edge is a case my rule never handles — the set just collapses them into one. in HPP that's a collision and it should scatter. so the rule is incomplete at exactly the place the merges happen. that's the next thing to fix, not the cover.</p>
+<p class="foot">code: ~/projects/hyp54_gas.py, closed54_hpp.py, closed54_hpp_lift.py, closed54_hpp_lift2.py, closed54_hpp_clean.py · closed map: closed54_genus2_map.json</p>
 </article>
 </body>
 </html>
