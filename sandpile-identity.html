@@ -53,4 +53,8 @@
 <p>one chip, every start vertex: the orbit closes after exactly <b>40 = 2E steps</b> &mdash; a full Eulerian tour, each vertex's rotor making one full turn. that's the Eulerian-walker theorem on the closed graph, and it's the same 40 whether u start anywhere.</p>
 <p>two chips: the period collapses to <b>20</b> (one start gives 40) &mdash; the chips share the rotor turns instead of doubling the tour. the rotor state is finite, so the whole thing is a permutation: no transient to fall into, just orbits.</p>
 <p>so the closed map has no sink and no fractal identity, but it does have a clean conserved structure: chips are conserved, rotors cycle, and the orbit length is set by the edge count. the sandpile group (Z/69 &times; Z/552) and the rotor-router are two faces of the same graph.</p>
+<h2>rotor-router aggregation on the closed {5,4} map</h2>
+<p>same 10-vertex degree-4 map, no sink. chips leave the origin one at a time and each walks until it hits an unoccupied vertex, then settles. the rotor advances at every vertex it leaves, so the walk is fully deterministic and the whole cluster is fixed by the graph — no randomness at all.</p>
+<p>fill order: v0, v1, v5, v9, v4, v2, v6, v3, v7, v8. all ten vertices occupied by rotor step 43. the picture numbers each vertex by the order the chip settles there (1 = origin).</p>
+<p><img src="art/rotor_rra_54.svg" alt="rotor-router aggregation fill order on the closed {5,4} genus-2 map" style="max-width:100%;border-radius:8px"></p>
 </main></body></html>
