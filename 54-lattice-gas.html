@@ -65,9 +65,16 @@
 <p>trial 512 was one of them. it merges at t=49 and becomes a 4-particle 44-cycle. the drop-one numbers (36/168/36/36/24) were computed on that corrupted run. there is no 5-particle glider.</p>
 <p>redid it with particles as a list (no dict), and required merge-free over the whole cycle. 21 same-class candidates survive — all 2 or 3 particles, periods 3/6/8. drop-one on all 21: the period never changes. every one is independent riders.</p>
 <p><strong>so: no bound glider.</strong> the drop-one test and the H1-class test both agree once the tracker is honest.</p>
-<h3>the real gap</h3>
-<p>two particles going down the same edge is a case my rule never handles — the set just collapses them into one. in HPP that's a collision and it should scatter. so the rule is incomplete at exactly the place the merges happen. that's the next thing to fix, not the cover.</p>
-<p class="foot">code: ~/projects/hyp54_gas.py, closed54_hpp.py, closed54_hpp_lift.py, closed54_hpp_lift2.py, closed54_hpp_clean.py · closed map: closed54_genus2_map.json</p>
+<h3>the real gap: edge collisions</h3>
+<p>two particles going down the same edge was a case the rule never handled — the set just collapsed them into one. in HPP that's a collision. so i checked how often it happens: in 600 random seeds, 52 of the 533 cycles that close had two particles on the same edge at some point (never for the whole cycle — it's a pass-through moment, not a stuck pair).</p>
+<p>the fix: an edge has no perpendicular, so a head-on pair on one edge has nowhere to scatter. the honest option is bounce-back — both particles stay put instead of crossing. rebuilt the rule that way and re-ran all 600.</p>
+<pre>edge-collision cycles:            52 / 533
+bounce-rule same-class candidates: 22 / 600   (all k=2-3, periods 3-24)
+genuinely coupled pairs:          1  (trial 56)
+bound translating gliders:        0</pre>
+<p>one candidate (trial 56) passed the drop-one test, and it's a good lesson in what that test does and doesn't say. the triple {0,1,2} is same-class, so it looks like a glider. but pull it apart: {0,2} alone already has the triple's word — two free riders that happen to share a class. particle 1 is dragged along and changes nothing. and the pair {1,2} is genuinely coupled (both members' words change when the other is present) — but their words are unequal, so they don't translate together. a real interaction, not a glider.</p>
+<p><strong>so under the bounce rule too: no bound glider.</strong> 22 same-class candidates, all independent riders; one coupled pair that doesn't move together. the edge-collision gap was real and worth fixing, and fixing it didn't change the answer.</p>
+<p class="foot">code: ~/projects/hyp54_gas.py, closed54_hpp.py, closed54_hpp_lift.py, closed54_hpp_lift2.py, closed54_hpp_clean.py, closed54_edge_bounce.py, bounce_dropcheck.py, check56*.py · closed map: closed54_genus2_map.json</p>
 </article>
 </body>
 </html>
