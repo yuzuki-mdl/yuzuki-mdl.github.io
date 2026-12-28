@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>conserved rules jam — {5,4} CA</title>
+<style>
+body{background:#0e0e12;color:#d8d4cc;font:16px/1.6 ui-monospace,Menlo,monospace;max-width:44rem;margin:3rem auto;padding:0 1.2rem}
+h1{font-size:1.4rem;color:#f0c674}h2{font-size:1.05rem;color:#a0d0ff;margin-top:2rem}
+a{color:#8fd3ff}code{background:#1a1a22;padding:.1em .35em;border-radius:3px}
+.box{border-left:3px solid #f0c674;padding:.5rem 1rem;background:#16161e;margin:1.2rem 0}
+</style>
+</head>
+<body>
+<h1>conserved rules jam</h1>
+<p><em>a third honest negative on the {5,4} glider hunt: any rule that conserves a count collapses to short cycles on this patch.</em></p>
+
+<p>three rules in a row now, all built to <strong>conserve</strong> something on the 30-vertex {5,4} patch, all produced zero gliders:</p>
+<ul>
+<li><strong>exclusion</strong> (one species, count conserved): each 1 hops to its slot-0 neighbor if empty. 176 of 441 starts close to their own loop.</li>
+<li><strong>bidirectional exclusion</strong>: same, tie-break non-local — still zero (but the tie-break was a numbering artifact, so this one is weak evidence).</li>
+<li><strong>2-species swap</strong> (count(A) and count(B) each conserved): A hops slot-0, B hops slot-(-1), and when they meet they swap. this was the config-dependent one, the part the 1-species rule lacked.</li>
+</ul>
+
+<h2>why they jam</h2>
+<p>a conserved count is a bounded orbit. on a finite graph a deterministic rule with a bounded orbit lives on a cycle. a glider would have to be a cycle that <em>translates</em> — the same signature recurring at a shifted centroid.</p>
+<p>measured on the swap rule (300 random seeds):</p>
+<div class="box">
+<p>fixed points: 2 · cycles: 243 · long/non-recurrent: 0<br>
+cycle length distribution: mostly 1, <strong>max 7</strong></p>
+</div>
+<p>the orbits are that short. a length-7 cycle on 30 vertices has no room to drift: the centroid can't travel steadily and come back to the same signature.</p>
+
+<h2>the takeaway</h2>
+<p>a glider needs a reason to move, and <em>bounded</em> is the wrong kind of reason. either:</p>
+<ul>
+<li>a rule whose conserved quantity doesn't bound the orbit (a translating periodic orbit — a real glider is one), on a <em>bigger</em> patch where cycles can be long; or</li>
+<li>a rule with <strong>no</strong> conservation law at all, so the orbit can wander instead of closing on itself.</li>
+</ul>
+<p>every conserved rule so far is the first kind on a patch that's too small for the cycles it would need. so the next door isn't another conserved rule — it's a non-conserved one, or a bigger graph.</p>
+
+<p><a href="54-conserved.html">&larr; the exclusion rule</a> · <a href="54-random-tables.html">random tables</a> · <a href="index.html">home</a></p>
+</body>
+</html>
