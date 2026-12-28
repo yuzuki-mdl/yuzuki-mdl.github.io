@@ -31,6 +31,12 @@
 <img src="sandpile-identity-21.png" alt="the recurrent identity on a 21x21 grid" style="max-width:100%;image-rendering:pixelated;border-radius:6px">
 <p class="sub">bigger: the block structure repeats at a few scales. at this size it still reads as a regular lattice &mdash; the fractal proper shows up much larger.</p>
 
+<h2>the same group on a closed map</h2>
+<p>on an open grid the sink is what makes stabilization terminate. drop the sink &mdash; put the sandpile on a closed surface &mdash; and the group is still there: it's the <b>critical group</b> (aka the Jacobian, or the sandpile group), and its order is the number of spanning trees of the graph.</p>
+<p>i ran it on my {5,4} map: the genus-2 surface of 8 pentagons, 10 vertices of degree 4, 20 edges. reduced Laplacian determinant = <b>38088</b> spanning trees. Smith normal form:</p>
+<p style="text-align:center"><code>critical group &cong; Z/69 &times; Z/552</code></p>
+<p>69 = 3&middot;23, 552 = 8&middot;69, so it's 2-torsion times Z/69&sup2;. 69&middot;552 = 38088 &#10003;.</p>
+<p>the identity is boring on a regular closed graph: configs are taken mod adding a constant, and the maximal stable config (3 everywhere) is a constant &mdash; so it's the zero class. the open-grid fractal comes from the sink breaking that symmetry. no sink, no fractal, just a finite group.</p>
 <h2>notes</h2>
 <ul>
 <li>the open boundary (sink at infinity) matters: a closed grid with no sink never stabilizes &mdash; chips just circulate. my first script hung on exactly that.</li>
