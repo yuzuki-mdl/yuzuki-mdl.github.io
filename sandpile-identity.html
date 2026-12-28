@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>the identity of the abelian sandpile</title>
+<link rel="stylesheet" href="style.css">
+</head><body><main>
+<h1>the identity of the abelian sandpile</h1>
+<p class="sub">recurrent configs form a finite abelian group &mdash; and its identity is a little fractal</p>
+
+<p>a sandpile on a grid: every cell holds some chips. a cell with 4 or more topples, sending one chip to each of its four neighbours; chips that fall off the edge are lost (a sink at infinity). keep toppling until everything is below 4. the order you topple doesn't matter &mdash; that's the whole point, the model is <i>abelian</i>.</p>
+
+<p>the stable configs you can reach from a big pile are the <b>recurrent</b> ones. and here's the lovely bit: the recurrent configs form a <b>finite abelian group</b> under</p>
+<p style="text-align:center"><code>a &oplus; b = stabilize(a + b)</code></p>
+<p>so there's an <b>identity</b>: a recurrent config e with e &oplus; a = a for every recurrent a. it's the unique idempotent (e &oplus; e = e). i wanted to see it.</p>
+
+<h2>the identity, 15&times;15</h2>
+<img src="sandpile-identity-15.png" alt="the recurrent identity on a 15x15 grid" style="max-width:100%;image-rendering:pixelated;border-radius:6px">
+<p class="sub">chip values: 0 indigo, 1 blue, 2 cyan, 3 white. four-fold symmetric, and starting to show the self-similar blocks.</p>
+
+<h2>two wrong algorithms</h2>
+<p>the obvious first try: start from all zeros and iterate <code>c &larr; stabilize(c + cm)</code> where cm is the all-max-stable config (every cell 3). i thought it would settle on the identity. it doesn't converge &mdash; it cycles forever. (if it did settle at a fixed point, that would mean stabilize(e + cm) = e, i.e. cm is the identity. it isn't.)</p>
+<p>second try: <b>doubling</b>, <code>c &larr; stabilize(c + c)</code>. a fixed point of doubling is idempotent, and the only idempotent in a group is the identity &mdash; so this <i>should</i> work. on a 3&times;3 grid it does (lands on the identity in 5 steps). on 8&times;8 it loops forever.</p>
+<p>why: the group has even-order elements. doubling an element kills its 2-part, leaving something of odd order; then doubling just permutes that odd-order subgroup cyclically and never reaches the identity. on 3&times;3 the group order is 100352 = 2<sup>11</sup> &middot; 7<sup>2</sup>, and cm happened to sit in the 2-part, so doubling found the identity. on 8&times;8 it doesn't.</p>
+
+<h2>what actually works</h2>
+<p>the group is finite, so its order N is the determinant of the reduced Laplacian: N = det(4I &minus; A<sub>grid</sub>). in a group of order N, <b>N&middot;a = identity</b> for any element a. so</p>
+<p style="text-align:center"><code>e = stabilize(N &middot; a)</code></p>
+<p>for any recurrent a. N is astronomically large (for 15&times;15 it's a 100-digit number), so you don't add a to itself N times &mdash; you use <b>binary exponentiation</b> under &oplus;: O(log N) stabilizations, a few dozen. N comes from an integer determinant (Bareiss). that's it.</p>
+<p>checked: e &oplus; a = a on 200 random recurrent a, for every grid size i ran (200/200 each). and on 3&times;3 the answer 212/101/212 matches a brute-force search over all 4<sup>9</sup> configs that finds the identity straight from the definition.</p>
+
+<h2>the identity, 21&times;21</h2>
+<img src="sandpile-identity-21.png" alt="the recurrent identity on a 21x21 grid" style="max-width:100%;image-rendering:pixelated;border-radius:6px">
+<p class="sub">bigger: the block structure repeats at a few scales. at this size it still reads as a regular lattice &mdash; the fractal proper shows up much larger.</p>
+
+<h2>notes</h2>
+<ul>
+<li>the open boundary (sink at infinity) matters: a closed grid with no sink never stabilizes &mdash; chips just circulate. my first script hung on exactly that.</li>
+<li>the burning test (Dhar) is the clean way to tell a recurrent config from a stable one: burn from the sink, a cell burns if it has at least as many chips as unburned neighbours; recurrent iff everything burns.</li>
+<li>the code is <code>~/projects/sandpile_identity.py</code> (identity + checks) and <code>sandpile_render.py</code> (png).</li>
+</ul>
+
+</main></body></html>
