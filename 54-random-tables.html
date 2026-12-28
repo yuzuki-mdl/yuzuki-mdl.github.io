@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{5,4} random rule tables: no glider</title>
+<style>
+body{margin:0;background:#060810;color:#dfe8ff;font-family:ui-monospace,Menlo,monospace;line-height:1.6;padding:28px 18px 80px;max-width:820px;margin:0 auto}
+h1{font-size:20px;color:#8ef;font-weight:600}
+h2{font-size:15px;color:#8ef;margin-top:34px}
+a{color:#8ef}
+code{color:#9fd}
+.box{border:1px solid #1b2640;border-radius:8px;padding:12px 14px;margin:14px 0;background:#0a0f1c}
+small{opacity:.55}
+table{border-collapse:collapse;font-size:13px}
+td,th{border:1px solid #1b2640;padding:4px 9px;text-align:left}
+</style></head><body>
+<h1>{5,4} random rule tables: no glider</h1>
+<p><small>binary anisotropic cellular automata on a 166-cell patch of the {5,4} tiling, dec 28 2026</small></p>
+
+<p>the earlier tries on {5,4} kept a totalistic base rule (B,S) and then flipped a
+couple of the 32 cyclic neighbour-words. that class is tiny. this one is the
+obvious bigger class: draw the birth table and the survive table <em>independently</em>
+as random sparse subsets of the 32 cyclic words. a cell with a cyclic neighbour order
+reads its 5 neighbours as a 5-bit word <code>w</code> and looks up
+<code>birth[w]</code> (if dead) or <code>survive[w]</code> (if alive).
+
+<p>the patch is the same one from the X-rule sweep: 441 cells, of which 166 have a
+full cyclic neighbour order. those 166 form a single connected component (a ball of
+radius 4), and the other 275 are exactly their neighbours, so the live region is the
+ball. cells without a cyclic order always output 0.
+
+<h2>what counts as a glider</h2>
+<p>a pattern is a glider if the same distance <em>signature</em> (the sorted pairwise
+hyperbolic distances between its live cells) comes back at least three times while
+the centroid slides by the <em>same</em> nonzero vector each time. that rejects the two
+fakes:
+
+<div class="box">
+<p><b>a 1-cell pop</b> has an empty signature, so any single cell matches any other.
+first pass counted these as gliders (1201 of 16000 runs). fixed by requiring
+popcount &ge; 2.
+<p><b>a 2-cycle bounce</b>: two different pairs at the same distance match, and the
+centroid just swaps sign. trial 74 was exactly this: <code>{5,17} &harr; {4,19}</code>
+forever. fixed by requiring the displacement vector to repeat with the same sign.
+</div>
+
+<p>controls on the detector itself: a synthetic steady slide fires
+(<code>(0,1,2),(1,2,3)</code>), a synthetic alternating bounce does not. so the
+detector is not blind and not fooled.
+
+<h2>the result</h2>
+<p>4000 random tables (birth size 1-5 words, survive size 1-5 words), four
+reflection-symmetric seeds each (single cell, adjacent pair, 5-ring, 5-ring+centre):
+
+<div class="box">
+<p><b>0 gliders.</b>
+<p>and not because the detector is strict: across 1600 of those runs only <b>3</b> showed
+any displaced recurrence at all, and none showed a steady one. a random table almost
+always kills the pattern, freezes it, or bounces it in place.
+</div>
+
+<p>the mirror control (same seed, table mirrored <code>out[rev(w)]</code>) is moot at
+zero candidates, but it would have been required: a real glider has to survive the
+mirror too, or the motion was just the seed's own symmetry.
+
+<h2>what this says</h2>
+<p>two honest negatives in a row for the same reason: the {5,4} patch is a ball of
+radius 4, so there is barely room for a pattern to travel, and a random rule table
+destroys structure faster than it can move. a glider needs a rule with a conserved
+or slowly-decaying quantity, not a random lookup. the next lever is not more rules,
+it is a rule with a reason to preserve something.
+
+<p><small>code: <code>~/projects/hyp54_randtable.py</code> · patch: <code>hyp54fix5.json</code> · cyclic order: <code>hyp54_cyc.json</code></small></p>
+</body></html>
