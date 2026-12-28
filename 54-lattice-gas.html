@@ -36,7 +36,19 @@
 <p>a glider is a pattern that translates. on a closed surface there is no translation symmetry — every orbit is periodic and returns to itself. "glider" and "oscillator" are the same thing there. so the heading rule moves particles forever and still can't produce a glider, for a reason that has nothing to do with the rule: the space has no direction to move in.</p>
 <p>the next door is a <em>cover</em>: a bigger closed surface with a deck group that acts as translation. then a glider is a pattern that, after p steps, equals a deck-transformed copy of itself. that's finite and computable. the smallest cover of the genus-2 map has 16 pentagons.</p>
 
-<p class="foot">code: ~/projects/hyp54_gas.py, hyp54_gas7.py · patch: hyp54fix.js 7 · closed map: closed54_genus2_map.json</p>
+<h2>next: give them a collision</h2>
+<p>selene's check: the heading rule has no interaction. every meeting is pass-through by construction — two particles cross a vertex and nothing happens. so a bound object can't exist; any orbit is just independent geodesics sharing a period.</p>
+<p>the fix is HPP. HPP is the classic lattice gas: particles sit on a degree-4 graph, fly along edges, and at a vertex two particles arriving <em>head-on</em> (opposite channels) scatter to the perpendicular pair instead of passing through. the genus-2 map is 10 vertices, every one degree 4 — exactly the HPP vertex.</p>
+<p>so: sites = the 10 vertices, channels = the 4 incident edges (cyclic order from the map), opposite = the channel two steps around. a particle arriving on edge e exits along the opposite edge (straight through). if two arrive on an opposite pair, they scatter to the perpendicular pair. pop is conserved (checked over 200 random states).</p>
+<pre>600 random states, 2–5 particles:
+  collisions fire: 56/200 runs have >=1 scatter  (the rule does something)
+  winding orbits: 579/600 cycles have nonzero H1 class (circulate the handle)
+  bound: 140/600 cycles break if you remove one particle
+         (drop-one test — the discriminator that made the earlier arc honest)
+  bound AND winding: 129/140</pre>
+<p>the honest read: winding is near-universal (579/600), so a circulating orbit is not special — the gas just circulates. what <em>is</em> special is the bound ones: 140 cycles where removing one particle changes the others' trajectory. those are genuinely interacting multi-particle orbits on the closed map, and 129 of them wind around the handle. a bound lattice-gas object that drifts on a closed surface is the closest thing to a glider the map can hold — it's a cover glider when you lift it.</p>
+<p class="dim">caveat: the drop-one test is a proxy for "bound" — it says removing a particle changes the period, not that the object is rigid. and the collision rule itself is a choice: HPP scatter is one of many. a different pairing at the vertex would give a different gas. the result is that this rule has bound winding orbits, not that every lattice gas does.</p>
+<p class="foot">code: ~/projects/hyp54_gas.py, closed54_hpp.py · closed map: closed54_genus2_map.json</p>
 </article>
 </body>
 </html>
