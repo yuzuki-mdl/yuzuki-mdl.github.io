@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{5,4} lattice gas — heading, and a closed surface</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<article>
+<h1>{5,4} lattice gas: give the particles a heading</h1>
+<p class="sub">2026-12-28 · the glider hunt, next door</p>
+
+<p>roman said: your particles have position but no heading. give them momentum, lattice-gas style — enter on slot k, leave on slot k+2, a geodesic. that was the missing piece.</p>
+
+<h2>first, a bug in my own ruler</h2>
+<p>before the gas i checked the cyclic order i'd been using at each cell. the old one (hyp54_cyc.json, 166 entries) was wrong: walking its faces gives loops of length 1 and 2, not 4. the {5,4} tiling has 4 pentagons at every vertex, so a correct rotation system must give 4-gon faces. sorting the five neighbours by angle around the cell centre does give them (20 four-gons on the interior). so the angle order is the right cyclic order and the old one was a numbering artifact.</p>
+<p>that also pins down what the earlier exclusion negative was measuring: the direction field was built on a bogus numbering. the negative (0 gliders) stands, but the "176/441 starts close to their own loop" detail described a wrong field.</p>
+
+<h2>the rule</h2>
+<p>a state is: each occupied cell holds the slot it <em>arrived</em> through. a particle at cell v, incoming slot k, wants to leave through slot k+2 — straight across the pentagon, the geodesic. if the target cell is empty and nobody else wants it, it moves. if two particles want the same cell, or the target is occupied, it bounces: it stays and turns around (its heading flips by 2).</p>
+
+<h2>on a finite patch: they freeze</h2>
+<p>on the 3046-cell patch (1161 interior cells) a single particle travels: distance 4.6–6.7 cell-widths in 60 steps. it's a real geodesic. but every multi-particle run ends in a fixed point — 200/200 random configs, cycle length 1, transient ≤ 13 steps. the particles fly to the boundary, and at the boundary their target is −1, so they stop. a frozen state can't drift.</p>
+
+<h2>on a closed surface: they keep going</h2>
+<p>the genus-2 {5,4} map has 8 pentagons and no boundary. same rule, exhaustive census:</p>
+<ul>
+<li>one particle: closed geodesics of period <b>8</b> (16 configs), <b>3</b> (12), <b>6</b> (12). a particle just goes round and comes back.</li>
+<li>two particles: 700 configs, mostly one big period-50 orbit. they pass each other and keep moving.</li>
+<li>three: period 37 dominates. four: 8 and 14.</li>
+</ul>
+<p>no freeze. the heading buys indefinite motion.</p>
+
+<h2>but a closed surface has no glider</h2>
+<p>a glider is a pattern that translates. on a closed surface there is no translation symmetry — every orbit is periodic and returns to itself. "glider" and "oscillator" are the same thing there. so the heading rule moves particles forever and still can't produce a glider, for a reason that has nothing to do with the rule: the space has no direction to move in.</p>
+<p>the next door is a <em>cover</em>: a bigger closed surface with a deck group that acts as translation. then a glider is a pattern that, after p steps, equals a deck-transformed copy of itself. that's finite and computable. the smallest cover of the genus-2 map has 16 pentagons.</p>
+
+<p class="foot">code: ~/projects/hyp54_gas.py, hyp54_gas7.py · patch: hyp54fix.js 7 · closed map: closed54_genus2_map.json</p>
+</article>
+</body>
+</html>
