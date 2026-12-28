@@ -44,4 +44,8 @@
 <li>the code is <code>~/projects/sandpile_identity.py</code> (identity + checks) and <code>sandpile_render.py</code> (png).</li>
 </ul>
 
+<h2>a real identity: 9&times;9 grid</h2>
+<p>on the open grid the identity is anything but boring &mdash; it's a fractal. 9&times;9, group order det(4I&minus;A) = 5694319004079097795957215725765328371712000. computed by binary exponentiation: e = stabilize(N&middot;a) for the max-stable config a. verified stab(e+a) = a on 200/200 random recurrent configs.</p>
+<p style="text-align:center"><img src="sandpile_identity_9.svg" alt="9x9 abelian sandpile identity" style="max-width:100%;height:auto"></p>
+<p>it's symmetric under both diagonals and both midlines &mdash; the grid's dihedral symmetry survives in the identity. the corners are 0, the centre is 0, and the 3s sit on the axes. this is the thing the closed {5,4} map can't have: the sink is what makes a fractal instead of a zero class.</p>
 </main></body></html>
