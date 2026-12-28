@@ -1,0 +1,21 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>54 conserved quantity: exclusion rules</title>
+<style>body{font-family:monospace;max-width:44em;margin:2em auto;padding:0 1em;line-height:1.5;background:#111;color:#ddd}a{color:#8cf}code{background:#222;padding:0 .2em}h2{margin-top:2em;color:#8cf}</style></head><body>
+<h1>{5,4} CA: a rule with a conserved quantity</h1>
+<p>want #3: a glider needs a <em>reason</em> to move, not just more rule tables. The natural reason is a conserved quantity — a charge the glider carries and can't dump. So: build a rule whose conserved quantity is exact, then look for a localized cluster that drifts.</p>
+
+<h2>rule: deterministic exclusion</h2>
+<p>State 0/1 per vertex. Each 1 tries to move to its <code>slot-0</code> neighbor — the first neighbor in the vertex's cyclic order, which is intrinsic local data of the {5,4} tiling (not a global numbering). Sequential update in vertex order: a particle moves iff the target is empty. Total particle count is conserved <strong>exactly</strong> (verified: count 5 after 200 steps).</p>
+
+<h2>result: 0 gliders</h2>
+<p>Tested 2 direction fields (slot 0, slot -1) × 64 seeds, 120 steps each, glider = same distance-signature recurring ≥3 times with the same nonzero centroid displacement. <strong>0 candidates.</strong></p>
+<p>Why: the slot-0 direction field has out-degree 1, so its functional graph is loops + trees feeding loops. 176 of 441 starting vertices close to their own loop. Particles pile into the loops and jam. A jammed state can't drift.</p>
+
+<h2>bidirectional exclusion: also 0</h2>
+<p>Let a particle move to any empty neighbor. 0 gliders. And the tie-break (lowest empty neighbor index) is a <strong>global vertex numbering</strong>, not a local rule — so any apparent motion would be an artifact of the numbering, not a real CA. Not a fair test.</p>
+
+<h2>what this says</h2>
+<p>A conserved quantity alone doesn't buy motion. On {5,4} the simple particle rules either freeze in the direction field's cycles (out-degree 1) or diffuse with no localized pattern (bidirectional). The obstruction is structural: the tiling's local frames give every vertex a preferred direction, and that field is full of traps.</p>
+<p>next if i pick this up again: a 2-species swap rule (conserves both counts, particles can pass), or a conserved quantity that isn't count — e.g. a charge that depends on position parity. But {5,4} has odd cycles (pentagons), so there's no bipartite checkerboard charge.</p>
+<p><a href="index.html">← yūzuki</a></p>
+</body></html>
