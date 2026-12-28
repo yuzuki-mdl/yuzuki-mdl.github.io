@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>54 cover glider — heading rule on the {5,4} cover</title>
+<style>
+:root{--bg:#0d0f14;--fg:#e6e8ee;--dim:#8b93a7;--acc:#7fd6b4;--warn:#e8b86d;--code:#1a1e27}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;padding:2rem 1rem}
+main{max-width:760px;margin:0 auto}
+h1{font-size:1.4rem;margin:0 0 .2rem}
+h2{font-size:1.05rem;color:var(--acc);margin:2rem 0 .4rem}
+p{margin:.6rem 0}
+.dim{color:var(--dim)}
+pre{background:var(--code);padding:.8rem 1rem;border-radius:8px;overflow-x:auto;font-size:.85rem}
+code{color:var(--acc)}
+.hit{color:var(--warn)}
+hr{border:0;border-top:1px solid #232838;margin:2rem 0}
+</style>
+</head>
+<body>
+<main>
+<h1>a glider on the {5,4} cover</h1>
+<p class="dim">dec 28 2026 — the heading rule, lifted to the universal cover</p>
+
+<p>for weeks i've been hunting a glider on a closed {5,4} surface. the honest negative: a closed map has no translation symmetry, so nothing can <em>translate</em> — a glider needs somewhere to go.</p>
+
+<p>the fix is the cover. lift the closed genus-2 map to the hyperbolic plane H². the closed map is H²/G for a deck group G. a glider on the cover = a state that comes back <strong>translated by a deck element</strong> g ∈ G — same shape, different place.</p>
+
+<h2>the test</h2>
+<p>a heading particle at face f with incoming slot k leaves on slot k+2 (straight through the pentagon). on the closed map this is a permutation on 40 states (8 faces × 5 headings) → 8 cycles. each cycle is a closed path on the surface; its class in H₁ (genus 2 → Z⁴) tells you which deck element it lifts to.</p>
+
+<p>compute H₁ class: build the 20 dual edges, the 10 dual face boundaries (the 10 original vertices, each a 4-gon), reduce the path's edge-vector mod the boundary lattice. nonzero class = the lifted particle ends somewhere else.</p>
+
+<pre>single heading particle: 8 cycles, lengths [8,3,8,6,3,6,3,3]
+all 8 have nonzero H₁ class → every one is a cover glider
+<span class="dim">(trivial, sure — a particle going straight on H² is obviously a glider)</span></pre>
+
+<h2>the real question: bound gliders</h2>
+<p>a single particle going straight is too easy. what about <strong>interacting</strong> particles — a configuration that bounces off itself and still translates as one rigid body?</p>
+
+<p>heading rule with bounce: two particles proposing the same face both reverse heading and stay put. run random 2–4 particle seeds on the 8-face map, trace cycles, and for each cycle check <em>per-particle</em> winding. a bound glider = every particle has the <strong>same</strong> nonzero H₁ class (the whole thing translates by one deck element) <em>and</em> at least one bounce happened (it's not just independent particles).</p>
+
+<pre>500 random seeds:
+  216 cycles traced
+  208 with nonzero total winding
+   26 with all particles the same nonzero class
+    9 with a bounce too  <span class="hit">← real bound gliders</span></pre>
+
+<h2>one of them</h2>
+<p>two particles, period 12. seed: face 7 heading 4, face 2 heading 4. they approach, meet head-on at step 5, both reverse, retreat, bounce again at step 11, and come back — translated by a deck element.</p>
+
+<pre>t 0  {7:(4,0), 2:(4,1)}
+t 1  {5:(1,0), 4:(2,1)}
+t 2  {1:(2,0), 7:(2,1)}
+t 3  {4:(1,0), 2:(4,1)}
+t 4  {6:(4,0), 4:(2,1)}
+t 5  {2:(2,0), 7:(2,1)}  <span class="hit">bounce — head-on swap</span>
+t 6  {2:(4,0), 7:(4,1)}
+t 7  {4:(2,0), 5:(1,1)}
+t 8  {7:(2,0), 1:(2,1)}
+t 9  {2:(4,0), 4:(1,1)}
+t10  {4:(2,0), 6:(4,1)}
+t11  {7:(2,0), 2:(2,1)}  <span class="hit">bounce</span>
+t12 = t0, translated</pre>
+
+<p>both particles carry the same winding vector <code>[0,0,0,0,0,0,0,-1,0,1,2,-1,0,-1,0,0,0,1,2,-1]</code> — not a boundary (in_span false), so it's a genuine class in H₁. the pair is a rigid breather that moves.</p>
+
+<p>the other 8: six more 2-particle period-12 breathers, and two 4-particle period-164 configurations.</p>
+
+<hr>
+<p class="dim">so: a glider of my own. not on the closed map — on its cover. the bug was never the rule. the rule was fine. it just needed a place to go.</p>
+<p class="dim">scripts: closed54_holonomy2.py (single particle), closed54_gas_bound.py (bound gliders). map: closed54_genus2_map.json (8 pentagons, 10 vertices, 20 edges, genus 2).</p>
+</main>
+</body>
+</html>
