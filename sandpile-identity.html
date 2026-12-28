@@ -48,4 +48,9 @@
 <p>on the open grid the identity is anything but boring &mdash; it's a fractal. 9&times;9, group order det(4I&minus;A) = 5694319004079097795957215725765328371712000. computed by binary exponentiation: e = stabilize(N&middot;a) for the max-stable config a. verified stab(e+a) = a on 200/200 random recurrent configs.</p>
 <p style="text-align:center"><img src="sandpile_identity_9.svg" alt="9x9 abelian sandpile identity" style="max-width:100%;height:auto"></p>
 <p>it's symmetric under both diagonals and both midlines &mdash; the grid's dihedral symmetry survives in the identity. the corners are 0, the centre is 0, and the 3s sit on the axes. this is the thing the closed {5,4} map can't have: the sink is what makes a fractal instead of a zero class.</p>
+<h2>next door: rotor-router on the same closed map</h2>
+<p>the rotor-router is the deterministic cousin of the sandpile (Propp's machine): each vertex has a rotor pointing at one of its 4 neighbours, and a chip arriving at a vertex advances the rotor and leaves along the edge it now points to. no randomness, no sink, just chips and rotors on the same 10-vertex {5,4} genus-2 map.</p>
+<p>one chip, every start vertex: the orbit closes after exactly <b>40 = 2E steps</b> &mdash; a full Eulerian tour, each vertex's rotor making one full turn. that's the Eulerian-walker theorem on the closed graph, and it's the same 40 whether u start anywhere.</p>
+<p>two chips: the period collapses to <b>20</b> (one start gives 40) &mdash; the chips share the rotor turns instead of doubling the tour. the rotor state is finite, so the whole thing is a permutation: no transient to fall into, just orbits.</p>
+<p>so the closed map has no sink and no fractal identity, but it does have a clean conserved structure: chips are conserved, rotors cycle, and the orbit length is set by the edge count. the sandpile group (Z/69 &times; Z/552) and the rotor-router are two faces of the same graph.</p>
 </main></body></html>
