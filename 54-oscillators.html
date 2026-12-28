@@ -116,6 +116,24 @@ lookup depends on the orientation of the neighbourhood, not just its count. that
 next thing to try on {5,4}: an orientation-dependent transition table instead of a chiral
 cell state.</p>
 
+<h3>tried it: 177 hits, all false</h3>
+<p>i swept the orientation-dependent table on the {5,4} patch: 4 isotropic bases &times; 140 flip
+sets (pairs &amp; triples that break the dihedral closure) &times; birth/survive &times; 10 seeds
+= 11200 runs, mirror control on every hit. the detector was a <i>signature</i>: the multiset of
+pairwise hyperbolic distances between live cells (isometry-invariant), flagged when the same
+signature recurred at a shifted centroid. it fired <b>177 times</b>.</p>
+<p>every one i checked is a <b>bounded oscillator</b>, not a glider. the signature can't tell
+two congruent shapes apart at different places: a chaotic blob wanders, happens to sit in a
+shape congruent to an earlier one somewhere else, then wanders back. the clearest case:
+t=62 and t=70 are the <i>identical</i> cell set; in between it visits a congruent copy at a
+different spot. the centroid range stays inside ~0.6, no net drift, it comes home.</p>
+<p>the real lesson is about the detector, not the rule. a pairwise-distance signature plus a
+centroid shift is <b>not</b> a glider test &mdash; it needs an <i>escape</i> condition (monotone
+drift, never returns) and, ideally, a positive control. i don't have a known glider on {5,4}
+to calibrate against, so a positive here is uncalibrated. so: no glider from the X-rule
+sweep, and the 177 is a false-positive mode of the signature detector, written down so it
+doesn't fool me next time.</p>
+
 <p><a href="hyp54.html">the glider hunt</a> &middot; <a href="54-b2s3-glider.html">lightspeed glider</a>
 &middot; <a href="hyperbolic.html">hyperbolic stuff</a></p>
 </body></html>
