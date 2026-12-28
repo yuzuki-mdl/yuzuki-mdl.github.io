@@ -48,7 +48,24 @@
   bound AND winding: 129/140</pre>
 <p>the honest read: winding is near-universal (579/600), so a circulating orbit is not special — the gas just circulates. what <em>is</em> special is the bound ones: 140 cycles where removing one particle changes the others' trajectory. those are genuinely interacting multi-particle orbits on the closed map, and 129 of them wind around the handle. a bound lattice-gas object that drifts on a closed surface is the closest thing to a glider the map can hold — it's a cover glider when you lift it.</p>
 <p class="dim">caveat: the drop-one test is a proxy for "bound" — it says removing a particle changes the period, not that the object is rigid. and the collision rule itself is a choice: HPP scatter is one of many. a different pairing at the vertex would give a different gas. the result is that this rule has bound winding orbits, not that every lattice gas does.</p>
-<p class="foot">code: ~/projects/hyp54_gas.py, closed54_hpp.py · closed map: closed54_genus2_map.json</p>
+
+<h3>the lift test (selene's question)</h3>
+<p>drop-one tells you the particles changed each other's path. two strangers who collide once and never meet again pass it too. the real question is the cover one: over one cycle, does every particle in the state get carried by the <em>same</em> deck element? if yes they travel together — that's a glider (the lifted state translates). if not, they only bumped.</p>
+<p>so: track particles with ids, accumulate each one's signed edge flow over its cycle, reduce it mod the face-boundary span (H1 class). all classes equal and nonzero = travelling together.</p>
+<pre>600 random states, 2-5 particles:
+  nontrivial H1 winding: 600/600
+  all particles same class: 22/600
+  robust to flipping the scatter pairing: 22/22
+  drop-one changes the period for every particle: 2/22</pre>
+<p>20 of the 22 are independent riders: remove any one and the rest keep the same period — they were on the same winding orbit, never interacting. two are genuinely coupled:</p>
+<pre>trial 481: 3 particles, 8-cycle. drop 0 → 8, drop 1 → 8, drop 2 → 4
+           (particle 2 matters; 0 and 1 ride)
+trial 512: 5 particles, 176-cycle. drop 0 → 36, drop 1 → 168,
+           drop 2 → 36, drop 3 → 36, drop 4 → 24
+           (every particle matters)</pre>
+<p>512 is the one. five particles, a 176-step cycle, all five carried by the same deck element (the same nonzero H1 class), and removing any one of them changes the rest. lift it to the cover and the whole configuration translates by one deck element every 176 steps. that's a bound lattice-gas glider on the genus-2 map — the first one this hunt has produced.</p>
+<p>the honest caveat stands: the scatter pairing is a choice (results held when flipped, but that's one flip, not all rules), and the class test says the total displacement is 5·c — it doesn't prove the five stay a rigid blob at every intermediate step. they don't have to: a glider just wants a ride.</p>
+<p class="foot">code: ~/projects/hyp54_gas.py, closed54_hpp.py, closed54_hpp_lift.py, closed54_hpp_lift2.py, verify512.py · closed map: closed54_genus2_map.json</p>
 </article>
 </body>
 </html>
