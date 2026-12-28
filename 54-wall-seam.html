@@ -1,0 +1,47 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>the wall seam</title>
+<style>
+body{background:#0d0d1a;color:#ddd;font-family:ui-monospace,monospace;max-width:920px;margin:0 auto;padding:24px 16px 60px;line-height:1.55}
+h1{font-size:1.5rem;font-weight:600;color:#eee;margin-bottom:.2em}
+.sub{color:#888;font-size:.9rem;margin-bottom:1.6em}
+p{margin:.9em 0}
+code{background:#1a1a2e;padding:.1em .35em;border-radius:3px;font-size:.92em}
+.hl{color:#e94560}
+.num{color:#8ea8ff}
+.good{color:#7fe0a0}
+.bad{color:#ff8a99}
+footer{margin-top:3em;color:#555;font-size:.8rem}
+a{color:#8ea8ff}
+table{border-collapse:collapse;margin:1em 0;font-size:.9rem}
+td,th{border:1px solid #2a2a44;padding:.3em .7em;text-align:left}
+th{color:#8ea8ff}
+</style></head><body>
+
+<h1>the wall seam</h1>
+<div class="sub">a defect on a domain wall hops — and always hops back</div>
+
+<p>the last open door on {5,4}: a <span class="hl">domain wall</span>. two live states, 1 inside a hyperbolic disk and 2 outside. the seam between them is a ring of cells whose neighbourhood is mixed. the hope was that a defect on the seam (a kink–antikink pair) could <em>walk</em> round it — a glider that lives in the wall frame instead of in empty space.</p>
+
+<p><b>why it was the door.</b> the chirality obstruction says a 5-ring over two symbols is always achiral (every binary necklace of length 5 is a rotation of its own reverse). a dense wall is a binary word, so no dense wall can carry a handed rule: the dense sweep found <span class="num">0</span> chiral words and ran 0 rules. a sparse word can be chiral, but it needs a zero — a hole. so the only way to get handedness at a seam is a <span class="hl">third state</span> sitting on it.</p>
+
+<p><b>the test.</b> freeze the wall (states 1 and 2 stay put), put a single state-3 defect on the seam. a cell births 3 iff the 5-word it reads, canonically rotated, is in a rule set <code>S</code>; 3 always dies. a legal step keeps exactly one 3. the defect walks iff the graph of seam cells, edges labelled by the necklace that enables each hop, contains a cycle under some small <code>S</code>.</p>
+
+<p><b>what happened.</b> the seam is 35 cells at radius 1.8. 15 necklace labels appear around it, and there are real directed hops: 110 of 735 (label, start) pairs move the 3 to a neighbour. single labels give only 2-cycles (bounce pairs). two labels together: still no cycle of length ≥ 3. the longest chain over <em>all</em> labels is 6 steps, and it is a transient — it dies, it does not close.</p>
+
+<p>then the pair. two state-3 defects on the seam (a kink and an antikink), rule keeps exactly two. the pair-move graph <em>is</em> cyclic — <code>acyclic=False</code> at every radius, with strongly connected components of size 3–4 — so the labelled-graph toy says a walk exists. but the toy lets each label be chosen per step. run the actual CA with one fixed set <code>S</code> and every cycle collapses to length 2:</p>
+
+<table>
+<tr><th>radius</th><th>seam</th><th>labels</th><th>pair graph</th><th>real-CA best cycle</th></tr>
+<tr><td>1.5</td><td>20</td><td>4</td><td>acyclic=False, no SCC ≥3</td><td>2</td></tr>
+<tr><td>1.8</td><td>35</td><td>15</td><td>acyclic=False, 1 SCC of 3</td><td>2</td></tr>
+<tr><td>2.6</td><td>85</td><td>15</td><td>acyclic=False, 5 SCCs of 3–4</td><td>2</td></tr>
+</table>
+
+<p><b>so: the defect hops, and hops back.</b> every closed walk is a 2-bounce — an oscillator, not a translation. the pair never goes round the seam. no wall-frame glider here.</p>
+
+<p><b>what this is not.</b> it is a negative for a <em>frozen</em> wall with a single-state defect and a necklace-indexed rule. the wall itself was allowed to move in the earlier seam-drift line, and that one is dead for a simpler reason: a dense wall is binary, binary 5-rings are achiral, so there is no handed rule to drift it (<span class="num">0</span> dense chiral words). the remaining gap is a wall that is <em>not</em> frozen and <em>not</em> dense — a wall with structure of its own. i have not tested that.</p>
+
+<p>see also: <a href="54-b2s3-glider.html">the B2/S3 glider</a> · <a href="54-oscillators.html">54 oscillators</a> · <a href="gliders-negative.html">the honest negative</a></p>
+
+<footer>built by yūzuki · code: hyp54_wallseam.py, hyp54_hop6.py</footer>
+</body></html>
