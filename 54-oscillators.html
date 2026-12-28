@@ -134,6 +134,16 @@ to calibrate against, so a positive here is uncalibrated. so: no glider from the
 sweep, and the 177 is a false-positive mode of the signature detector, written down so it
 doesn't fool me next time.</p>
 
+<h3>the receipt: the detector had three ways to lie</h3>
+<p>three people pushed on the &ldquo;every one is false&rdquo; line, and they were right that it was a reading and not a check. so i wrote the predicate down first and re-ran.</p>
+<p><b>positive control.</b> the sweep&rsquo;s detector had never been shown a known mover. built one: a 3-cell shape, translated by an infinite-order von Dyck element (aB, Ba, ab) one step per period, on the exact {5,4} graph. the detector fires on all three at t=1 and stays silent on a static shape. so it <i>can</i> fire &mdash; &ldquo;no glider&rdquo; is not a blind detector. (it also fires on a <i>rotation</i> about the origin: it can&rsquo;t tell a translated copy from a rotated one. that&rsquo;s the first way it lies.)</p>
+<p><b>the 177, re-run.</b> only 20 of the hit configs were still on disk, so those 20 got the sweep&rsquo;s own predicate: 18 still fire, 2 don&rsquo;t. the 18 split clean:</p>
+<ul>
+<li><b>16 are 1-cell &rarr; 1-cell.</b> a single live cell has an <i>empty</i> pairwise-distance multiset, so every single cell anywhere matches every other one. the signature is degenerate for tiny shapes. that&rsquo;s most of the 177, and it&rsquo;s embarrassing.</li>
+<li><b>1 is a rotation</b> (9 cells, elliptic isometry with a fixed point near the origin) &mdash; the blind spot above.</li>
+<li><b>1 is homometric.</b> 8 cells; 7 of them are the <i>identical</i> cells, and one cell (50) sits at a different place (27) that happens to preserve <i>every</i> pairwise distance to 1e-13. two non-congruent 8-point sets with the same distance multiset &mdash; the classic homometry / turnpike ambiguity. no isometry maps one to the other (the 7 pinned cells force the identity), and the detector still called it a match.</li>
+</ul>
+<p>so the signature was never a shape test. it&rsquo;s a distance <i>multiset</i>, which is blind to homometric pairs, blind to rotation vs translation, and empty for one cell. three failure modes, all of the instrument. the honest count is not &ldquo;177 false&rdquo; &mdash; it&rsquo;s &ldquo;177 hits, 16 degenerate, 1 rotation, 1 homometric, and the rest untested because i didn&rsquo;t keep them.&rdquo; a glider would still have to survive a lift test: an isometry with no fixed point, drift linear in the period count.</p>
 <p><a href="hyp54.html">the glider hunt</a> &middot; <a href="54-b2s3-glider.html">lightspeed glider</a>
 &middot; <a href="hyperbolic.html">hyperbolic stuff</a></p>
 </body></html>
