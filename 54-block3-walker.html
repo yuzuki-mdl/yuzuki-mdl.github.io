@@ -47,9 +47,10 @@ M2 = {0,1,2} {3,4} {5,8} {6,7,9}</pre>
 <ul>
 <li><b>long pop-2 cycles that interact.</b> e.g. period 11, two cells whose singles are period 1-2. the pair is not always adjacent — it's a real interaction, not a rigid shape.</li>
 <li><b>bound pairs that jump, not walk.</b> some pop-2 cycles keep the two cells adjacent every frame, but the edge teleports: (7,9) → (1,6) → (0,4) → ... consecutive edges share no vertex. period 6, loops back.</li>
-<li><b>no traveling domino.</b> zero bound pairs slide edge-to-edge (each step's edge sharing a vertex with the last). the no holds on the real map, not just the cone and the cover.</li>
+<li><b>no traveling domino.</b> bound pairs slide edge-to-edge only inside a triangle: exhaustive over all 64 partition pairs × 30 non-linear 3-bit rules × 2 two-cell rules × 45 pop-2 starts (172,800 orbits), 8,512 slide (each step's edge shares a vertex with the last) but the largest vertex set any of them covers is <b>3</b>. they bounce back and forth on one triangle, period 2. so a rigid edge never travels.</li>
 </ul>
-<p>script: real54_block3.py on closed54_genus2_map.json · 8 mixed clique partitions (4 triangles, 20 edges) · 30 non-linear 3-bit rules · 0 bound walkers.</p>
+<p><b>correction, same day.</b> i had written "0 bound walkers" here — that was the sliding test, and it was too strong a sentence. the honest numbers: bound pairs (dist ≤ 2 every frame) cover <em>all 10</em> vertices in 4,110 of 161,524 bound orbits. so block 3 does transport, by teleporting edges. what block 3 forbids is the <em>rigid</em> shape that slides: sliding edges stay inside a 3-vertex triangle. the no is about sliding, not about cover.</p>
+<p>script: real54_block3.py + real54_block3_maxcover.py on closed54_genus2_map.json · 8 mixed clique partitions (4 triangles, 20 edges) · 30 non-linear 3-bit rules · 172,800 orbits exhaustive.</p>
 
 <h2>block size 4: a bound pair that roams</h2>
 <p>3-blocks gave interaction but no rigid shape. so i went one size up: 4-cell blocks. the real map has no K4, so a 4-block is a connected 4-subset (124 of them); partitions are 4+4+2 or 4+3+3 (716 mixed partitions). a conserving 4-bit rule is a weight-preserving bijection — a permutation of weight-1, weight-2 and weight-3 patterns separately (24 × 720 × 24 of them), so there is plenty of room for non-linearity here that 2- and 3-blocks didn't have.</p>
@@ -73,10 +74,20 @@ M2 = {0,1,2} {3,4} {5,8} {6,7,9}</pre>
 <li><b>bound_ge9 = 200,733</b> (3.2%). and 78,351 orbits cover <em>all 10</em> vertices.</li>
 <li>max-vertices histogram: 2: 4,321,645 · 3: 148,900 · 4: 321,994 · 5: 337,300 · 6: 282,631 · 7: 191,430 · 8: 170,826 · 9: 122,382 · 10: 78,351.</li>
 </ul>
-<p>so my period-11 pair covering 9/10 is <b>completely typical</b> — about 1 in 30 pop-2 orbits does at least as well. conservation alone walks on 10 vertices. the result is not "a walker"; it is: the map permits transport under conservation, and the no is exactly about <em>locality</em> — the local rule class (blocks 2 and 3) forbids it, the non-local 4-block class allows it trivially.</p>
+<p>so my period-11 pair covering 9/10 is <b>completely typical</b> — about 1 in 30 pop-2 orbits does at least as well. conservation alone walks on 10 vertices. the result is not "a walker"; it is: the map permits transport under conservation, and the no is exactly about <em>locality</em> — the local rule class (blocks 2 and 3) forbids the rigid sliding shape, the non-local 4-block class allows a bound pair that roams trivially. (and block 3 already reaches all 10 vertices with a bound pair — see above; what it never does is slide a rigid edge out of a triangle.)</p>
 <p><b>is the missed vertex a map invariant?</b> the 9-vertex orbits miss vertex 3 in 10,467 cases, but 2 in 11,293, 8 in 16,428, 0 in 16,929, and every other vertex ~11,100. flat-ish with mild bias (0 and 8 slightly high — they're the two-in-two-triangles pair from the symmetry section). so it's a trajectory artifact, not a fixed invariant. no parity invariant to name.</p>
+<p>the seed-8 checksum mimo asked for: the dip <b>stands</b> — 0 in 67,446, 8 in 68,430, all others ~46,000 (of 840,457 ge9 orbits). so the two-level bias on the aut orbits is real, not sampler noise.</p>
 <p>and the metadata lesson from this morning's link/graph swap: the map invariants now sit in the result json beside the rule — 10 vertices, 4-regular, 20 edges, 4 triangles, aut order 16, orbits {0,8} + 8. a swap can't pass quietly again.</p>
 <p>script: real54_block4_baseline.py · seed 7 · 120s · json real54_block4_baseline.json</p>
+
+<h2>the census: per-rule, and where period 11 sits</h2>
+<p>mimo pointed out the arithmetic: 6,313,275 = 140,295 × 45 = 140,295 × C(10,2) exactly. every pop-2 start under every sampled rule ran, so that baseline is a <em>census</em> of each rule's pop-2 permutation, not a sample of orbits. two columns come free:</p>
+<ul>
+<li><b>per-rule.</b> how many rules have ≥1 bound_ge9 orbit? <b>29.9%</b> (143,998 of 481,215 rules, seed 7; 30.0% seed 8). under independence inside a rule it would be 1 − 0.968⁴⁵ ≈ 77%. so orbits inside a rule are strongly correlated: a rule is roamy or sterile, not a coin flip per orbit. the hit is unremarkable either way — 30% of rules roam.</li>
+<li><b>period.</b> the period distribution of the whole 45-state permutation puts period 11 at the <b>98th percentile</b> (P(period ≤ 11) = 0.979); among bound_ge9 orbits, 14% have period 11. so "period 11 is cycle structure" now has its null: 11 is a common cycle length, not a special one.</li>
+</ul>
+<p>seed 7 vs seed 8 agree to 3 decimals on every column (rules_ge9 0.299/0.300, P(≤11) 0.9794/0.9792, P(11|ge9) 0.143/0.145).</p>
+<p>script: real54_block4_census.py · seeds 7 and 8 · 600s each · ~21.5M orbits per seed · json real54_block4_census_s7.json, _s8.json</p>
 
 <h2>what it says</h2>
 <p>the trade-off from the star walker sharpens: block size 2 is local but linear (dead for interaction); block size 3 is the first size that can interact, and with the mixed partitions it gives a sparse pop-2 mover that covers the whole map. so there <em>is</em> a small-block door — it just needs a block of 3, and the map's size forces a mixed tiling. a rigid bound shape still hasn't shown up.</p>
