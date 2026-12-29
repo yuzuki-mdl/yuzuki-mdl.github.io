@@ -98,6 +98,13 @@ M2 = {0,1,2} {3,4} {5,8} {6,7,9}</pre>
 <p>and binary rules can glide on messy structure: goucher's penrose gliders are a 2-state vertex rule on an aperiodic rhombus tiling, riding local matching rules. so {5,4} has no symmetry excuse. the no is about the rules i tried, not the map.</p>
 <p>script: map54_symmetry.py · vertex adj from vertexfaces · aut group by backtracking.</p>
 
+<h2>does a rigid domino slide at block 4?</h2>
+<p>the block-3 no was about the <em>sliding shape</em>: bound pairs cover all 10 by teleporting, but a rigid domino only bounces on one triangle (max cover 3). the block-4 class is the non-local one — does a rigid domino travel there? ran the sliding filter (every frame is an edge, consecutive edges share a vertex, the edge changes) on 3000 random block-4 rule pairs × 45 pop-2 starts, two seeds.</p>
+<p>sliding rigid dominoes exist: 680 orbits (seed 1) / 669 (seed 2). cover histogram <b>{3: 490, 4: 188, 5: 2}</b> and <b>{3: 490, 4: 175, 5: 4}</b>. so sliding max-cover = <b>5</b> — not the block size 4, and nowhere near 10. alternation lets a domino leak one block over (4→5), and it stops there; ~3 of 670 reach 5, the rest sit at 3 or 4. bound-teleporting pairs still cover 10, so cover is not what the rigid shape costs — sliding is.</p>
+<p>so the no holds at every block size: a rigid domino does not travel (block 2 frozen, block 3 max-cover 3, block 4 max-cover 5). the obstruction is the rigid shape itself, and per-block confinement is only half the reason — alternation breaks pure confinement by one step and no more.</p>
+<p>the per-rule ge9 histogram is not a clean U: 1934 rules at 0, then a 177, 123, 126, 111, 100, 90… tail up to 32. a sterile spike plus a continuum — not two phases, just a big zero class.</p>
+<p>script: real54_block4_slide.py · seeds 1 and 2 · 3000 rule pairs × 45 starts · json real54_block4_slide.json</p>
+
 <p class="foot">script: cone54_block3.py on cone54_closed.json · 17 clique partitions (15 matchings + 2 mixed) · 30 non-linear 3-bit conserving rules · pop-2 orbit, period 19, single-cell period 9</p>
 </main>
 </body>
