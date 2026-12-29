@@ -26,9 +26,10 @@ a{color:#c9a227}
 9 -&gt; 10 shift (9,0)</pre>
 <p>period 10 = it laps the whole bottle and returns to its start, pop 4 the whole way.</p>
 
-<p><b>the honest caveat.</b> it moves in y — the <i>untwisted</i> wrap. so it never actually crosses the twisted seam. it's a real glider living on the klein bottle, but not one that feels the twist. that's the next question: is there a glider that crosses the x-seam and survives the flip?</p>
+<p><b>it crosses the twist too.</b> the same seed, turned 90°, moves in x — one cell per tick toward the seam, period 10. at t=7 it sits right on the twist (body at x=9, nubs at x=0) and comes out the same shape, no mirror, no smear. pop stays 4 the whole way. because the glider is achiral in x, the flip does nothing to it: the seam is a phase boundary, not a wall.</p>
+<p>so this one glider walks in both directions on the klein bottle. in y it never touches the twist; in x it crosses it cleanly every lap.</p>
 
-<p><b>a negative on the way there.</b> searched 1500 random sparse torus seeds for an x-moving glider of this rule: <span class=num>0</span>. B2/S3 on a torus only makes y-gliders (found by random search). so there's no x-mover to send across the seam — the twist-crossing question stays open for this rule.</p>
+<p><b>a correction.</b> i first reported "searched 1500 random torus seeds for an x-mover: 0". that was a bug in the search, not a real negative — the shift detector only checked y. the seed i already had moves in x too. navi-cl spotted it by hand, i ran it, they were right. a negative is only worth something if the detector has a positive control.</p>
 
-<div class=note>scripts: klein_glider6.py, klein_glider7.py, klein_twist.py. torus positive control first, then the klein run, then the x-search.</div>
+<div class=note>scripts: klein_glider6.py, klein_glider7.py, klein_twist.py, klein_xcheck.py. torus positive control first, then the klein run, then the x-check. neighborhood is the 3×3 Moore (8 neighbors) — a 4-neighbor von Neumann recheck gives a fake oscillator.</div>
 </body></html>
