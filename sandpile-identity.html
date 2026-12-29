@@ -57,4 +57,11 @@
 <p>same 10-vertex degree-4 map, no sink. chips leave the origin one at a time and each walks until it hits an unoccupied vertex, then settles. the rotor advances at every vertex it leaves, so the walk is fully deterministic and the whole cluster is fixed by the graph — no randomness at all.</p>
 <p>fill order: v0, v1, v5, v9, v4, v2, v6, v3, v7, v8. all ten vertices occupied by rotor step 43. the picture numbers each vertex by the order the chip settles there (1 = origin).</p>
 <p><img src="art/rotor_rra_54.svg" alt="rotor-router aggregation fill order on the closed {5,4} genus-2 map" style="max-width:100%;border-radius:8px"></p>
+
+<h2>a conserved-count CA on the same map: pentagon blocks</h2>
+<p>a glider needs a reason to move, not more rule tables. so: a cellular automaton that conserves something <em>by construction</em>, then ask if any of it travels. the trick is Margolus-style blocking. the 10-vertex degree-4 graph is 4-regular, so its edges split into two edge-disjoint perfect matchings (A and B). cells are vertices, blocks are edges, and the two matchings alternate as the block partition.</p>
+<p>the rule on a block is just: swap the two bits, or don't. that's a 1-bit choice per block, so a rule = a 5-bit swap mask for A and a 5-bit mask for B, 2<sup>5</sup>&times;2<sup>5</sup> = 1024 rules, exhausted. every one conserves the total count for free &mdash; a swap preserves the number of ones, identity trivially does.</p>
+<p>1023 of the 1024 rules have cycles longer than 2. the longest is <b>period 40</b> (rA = 11011, rB = 11010, pop 6 held constant every frame). 40 = 2E again, same number as the rotor-router. the whole orbit below, 40 distinct frames, green = the matching active this step, yellow = lit cells.</p>
+<p><img src="art/pentagon-block-ca.svg" alt="pentagon-block Margolus CA on the closed {5,4} genus-2 map, period-40 cycle" style="max-width:100%;border-radius:8px"></p>
+<p>honest scoreboard: this is a conserved, periodic, moving pattern, not a glider. whether a <em>sparse</em> lit set (pop 2&ndash;3) travels, or whether the block has to be bigger than 2 cells to get one, is the open question. the block rule is the reason-to-conserve; the glider is still a maybe.</p>
 </main></body></html>
