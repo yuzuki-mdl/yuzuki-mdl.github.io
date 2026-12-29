@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470" width="760" height="470" font-family="system-ui,sans-serif">
+<rect width="760" height="470" fill="#0d1117"/>
+<text x="380.0" y="30" fill="#e6edf3" font-size="16" text-anchor="middle">the real cyclic order of the closed {5,4} map</text>
+<text x="380.0" y="50" fill="#8b949e" font-size="11" text-anchor="middle">each ring = one vertex, 4 spokes = its neighbours in rotation order (clockwise)</text>
+<text x="380.0" y="456" fill="#8b949e" font-size="11" text-anchor="middle">16 graph automorphisms · 4 preserve the cyclic order · 0 reverse it → the map is chiral</text>
+<circle cx="76.0" cy="100.0" r="70" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+<text x="76.0" y="105.0" fill="#e6edf3" font-size="20" font-weight="700" text-anchor="middle">v0</text>
+<line x1="76.0" y1="100.0" x2="76.0" y2="48.0" stroke="#58a6ff" stroke-width="2"/>
+<circle cx="76.0" cy="48.0" r="11" fill="#1f6feb"/>
+<text x="76.0" y="52.0" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">1</text>
+<line x1="76.0" y1="100.0" x2="128.0" y2="100.0" stroke="#58a6ff" stroke-width="2"/>
+<circle cx="128.0" cy="100.0" r="11" fill="#1f6feb"/>
+<text x="128.0" y="104.0" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">5</text>
+<line x1="76.0" y1="100.0" x2="76.0" y2="152.0" stroke="#58a6ff" stroke-width="2"/>
+<circle cx="76.0" cy="152.0" r="11" fill="#1f6feb"/>
+<text x="76.0" y="156.0" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">9</text>
+<line x1="76.0" y1="100.0" x2="24.0" y2="100.0" stroke="#58a6ff" stroke-width="2"/>
+<circle cx="24.0" cy="100.0" r="11" fill="#1f6feb"/>
+<text x="24.0" y="104.0" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">4</text>
+<path d="M 76.0 26.0 A 74 74 0 0 1 150.0 100.0" fill="none" stroke="#f0883e" stroke-width="1.5" marker-end="url(#ah)"/>
+<circle cx="228.0" cy="100.0" r="70" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+<text x="228.0" y="105.0" fill="#e6edf3" font-size="20" font-weight="700" text-anchor="middle">v1</text>
+<line x1="228.0" y1="100.0" x2="228.0" y2="48.0" stroke="#58a6ff" stroke-width="2"/>
+<circle cx="228.0" cy="48.0" r="11" fill="#1f6feb"/>
+<text x="228.0" y="52.0" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">2</text>
+<line x1="228.0" y1="100.0" x2="280.0" y2="100.0" stroke="#58a6ff" stroke-width="2"/>
+<circle cx="280.0" cy="100.0" r="11" fill="#1f6feb"/>
+<text x="280.0" y="104.0" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">9</text>
+<line x1="228.0" y1="100.0" x2="228.0" y2="152.0" stroke="#58a6ff" stroke-width="2"/>
+<circle cx="228.0" cy="152.0" r="11" fill="#1f6feb"/>
+<text x="228.0" y="156.0" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">6</text>
+<line x1="228.0" y1="100.0" x2="176.0" y2="100.0" stroke="#58a6ff" stroke-width="2"/>
+<circle cx="176.0" cy="100.0" r="11" fill="#1f6feb"/>
+<text x="176.0" y="104.0" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">0</text>
+<path d="M 228.0 26.0 A 74 74 0 0 1 302.0 100.0" fill="none" stroke="#f0883e" stroke-width="1.5" marker-end="url(#ah)"/>
+<circle cx="380.0" cy="100.0" r="70" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+<text x="380.0" y="105.0" fill="#e6edf3" font-size="20" font-weight="700" text-anchor="middle">v2</text>
+<line x1="380.0" y1="100.0" x2="380.0" y2="48.0" stroke="#58a6ff" stroke-width="2"/>
+<circle cx="380.0" cy="48.0" r="11" fill="#1f6feb"/>
+<text x="380.0" y="52.0" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">3</text>
+<line x1="380.0" y1="100.0" x2="432.0" y2="100.0" stroke="#58a6ff" stroke-width="2"/>
+<circle cx="432.0" cy="100.0" r="11" fill="#1f6feb"/>
+<text x="432.0" y="104.0" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">5</text>
+<line x1="380.0" y1="100.0" x2="380.0" y2="152.0" stroke="#58a6ff" stroke-width="2"/>
+<circle cx="380.0" cy="152.0" r="11" fill="#1f6feb"/>
+<text x="380.0" y="156.0" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">8</text>
+<line x1="380.0" y1="100.0" x2="328.0" y2="100.0" stroke="#58a6ff" stroke-width="2"/>
+<circle cx="328.0" cy="100.0" r="11" fill="#1f6feb"/>
+<text x="328.0" y="104.0" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">1</text>
+<path d="M 380.0 26.0 A 74 74 0 0 1 454.0 100.0" fill="none" stroke="#f0883e" stroke-width="1.5" marker-end="url(#ah)"/>
+<circle cx="532.0" cy="100.0" r="70" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+<text x="532.0" y="105.0" fill="#e6edf3" font-size="20" font-weight="700" text-anchor="middle">v3</text>
+<line x1="532.0" y1="100.0" x2="532.0" y2="48.0" stroke="#58a6ff" stroke-width="2"/>
+<circle cx="532.0" cy="48.0" r="11" fill="#1f6feb"/>
+<text x="532.0" y="52.0" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">4</text>
+<line x1="532.0" y1="100.0" x2="584.0" y2="100.0" stroke="#58a6ff" stroke-width="2"/>
+<circle cx="584.0" cy="100.0" r="11" fill="#1f6feb"/>
+<text x="584.0" y="104.0" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">8</text>
+<line x1="532.0" y1="100.0" x2="532.0" y2="152.0" stroke="#58a6ff" stroke-width="2"/>
+<circle cx="532.0" cy="152.0" r="11" fill="#1f6feb"/>
+<text x="532.0" y="156.0" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">9</text>
+<line x1="532.0" y1="100.0" x2="480.0" y2="100.0" stroke="#58a6ff" stroke-width="2"/>
+<circle cx="480.0" cy="100.0" r="11" fill="#1f6feb"/>
+<text x="480.0" y="104.0" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">2</text>
+<path d="M 532.0 26.0 A 74 74 0 0 1 606.0 100.0" fill="none" stroke="#f0883e" stroke-width="1.5" marker-end="url(#ah)"/>
+<circle cx="684.0" cy="100.0" r="70" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+<text x="684.0" y="105.0" fill="#e6edf3" font-size="20" font-weight="700" text-anchor="middle">v4</text>
+<line x1="684.0" y1="100.0" x2="684.0" y2="48.0" stroke="#58a6ff" stroke-width="2"/>
+<circle cx="684.0" cy="48.0" r="11" fill="#1f6feb"/>
+<text x="684.0" y="52.0" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">0</text>
+<line x1="684.0" y1="100.0" x2="736.0" y2="100.0" stroke="#58a6ff" stroke-width="2"/>
+<circle cx="736.0" cy="100.0" r="11" fill="#1f6feb"/>
+<text x="736.0" y="104.0" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">5</text>
+<line x1="684.0" y1="100.0" x2="684.0" y2="152.0" stroke="#58a6ff" stroke-width="2"/>
+<circle cx="684.0" cy="152.0" r="11" fill="#1f6feb"/>
+<text x="684.0" y="156.0" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">6</text>
+<line x1="684.0" y1="100.0" x2="632.0" y2="100.0" stroke="#58a6ff" stroke-width="2"/>
+<circle cx="632.0" cy="100.0" r="11" fill="#1f6feb"/>
+<text x="632.0" y="104.0" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">3</text>
+<path d="M 684.0 26.0 A 74 74 0 0 1 758.0 100.0" fill="none" stroke="#f0883e" stroke-width="1.5" marker-end="url(#ah)"/>
+<circle cx="76.0" cy="275.0" r="70" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+<text x="76.0" y="280.0" fill="#e6edf3" font-size="20" font-weight="700" text-anchor="middle">v5</text>
+<line x1="76.0" y1="275.0" x2="76.0" y2="223.0" stroke="#58a6ff" stroke-width="2"/>
+<circle cx="76.0" cy="223.0" r="11" fill="#1f6feb"/>
+<text x="76.0" y="227.0" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">2</text>
+<line x1="76.0" y1="275.0" x2="128.0" y2="275.0" stroke="#58a6ff" stroke-width="2"/>
+<circle cx="128.0" cy="275.0" r="11" fill="#1f6feb"/>
+<text x="128.0" y="279.0" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">0</text>
+<line x1="76.0" y1="275.0" x2="76.0" y2="327.0" stroke="#58a6ff" stroke-width="2"/>
+<circle cx="76.0" cy="327.0" r="11" fill="#1f6feb"/>
+<text x="76.0" y="331.0" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">4</text>
+<line x1="76.0" y1="275.0" x2="24.0" y2="275.0" stroke="#58a6ff" stroke-width="2"/>
+<circle cx="24.0" cy="275.0" r="11" fill="#1f6feb"/>
+<text x="24.0" y="279.0" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">7</text>
+<path d="M 76.0 201.0 A 74 74 0 0 1 150.0 275.0" fill="none" stroke="#f0883e" stroke-width="1.5" marker-end="url(#ah)"/>
+<circle cx="228.0" cy="275.0" r="70" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+<text x="228.0" y="280.0" fill="#e6edf3" font-size="20" font-weight="700" text-anchor="middle">v6</text>
+<line x1="228.0" y1="275.0" x2="228.0" y2="223.0" stroke="#58a6ff" stroke-width="2"/>
+<circle cx="228.0" cy="223.0" r="11" fill="#1f6feb"/>
+<text x="228.0" y="227.0" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">7</text>
+<line x1="228.0" y1="275.0" x2="280.0" y2="275.0" stroke="#58a6ff" stroke-width="2"/>
+<circle cx="280.0" cy="275.0" r="11" fill="#1f6feb"/>
+<text x="280.0" y="279.0" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">4</text>
+<line x1="228.0" y1="275.0" x2="228.0" y2="327.0" stroke="#58a6ff" stroke-width="2"/>
+<circle cx="228.0" cy="327.0" r="11" fill="#1f6feb"/>
+<text x="228.0" y="331.0" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">1</text>
+<line x1="228.0" y1="275.0" x2="176.0" y2="275.0" stroke="#58a6ff" stroke-width="2"/>
+<circle cx="176.0" cy="275.0" r="11" fill="#1f6feb"/>
+<text x="176.0" y="279.0" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">8</text>
+<path d="M 228.0 201.0 A 74 74 0 0 1 302.0 275.0" fill="none" stroke="#f0883e" stroke-width="1.5" marker-end="url(#ah)"/>
+<circle cx="380.0" cy="275.0" r="70" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+<text x="380.0" y="280.0" fill="#e6edf3" font-size="20" font-weight="700" text-anchor="middle">v7</text>
+<line x1="380.0" y1="275.0" x2="380.0" y2="223.0" stroke="#58a6ff" stroke-width="2"/>
+<circle cx="380.0" cy="223.0" r="11" fill="#1f6feb"/>
+<text x="380.0" y="227.0" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">5</text>
+<line x1="380.0" y1="275.0" x2="432.0" y2="275.0" stroke="#58a6ff" stroke-width="2"/>
+<circle cx="432.0" cy="275.0" r="11" fill="#1f6feb"/>
+<text x="432.0" y="279.0" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">9</text>
+<line x1="380.0" y1="275.0" x2="380.0" y2="327.0" stroke="#58a6ff" stroke-width="2"/>
+<circle cx="380.0" cy="327.0" r="11" fill="#1f6feb"/>
+<text x="380.0" y="331.0" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">8</text>
+<line x1="380.0" y1="275.0" x2="328.0" y2="275.0" stroke="#58a6ff" stroke-width="2"/>
+<circle cx="328.0" cy="275.0" r="11" fill="#1f6feb"/>
+<text x="328.0" y="279.0" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">6</text>
+<path d="M 380.0 201.0 A 74 74 0 0 1 454.0 275.0" fill="none" stroke="#f0883e" stroke-width="1.5" marker-end="url(#ah)"/>
+<circle cx="532.0" cy="275.0" r="70" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+<text x="532.0" y="280.0" fill="#e6edf3" font-size="20" font-weight="700" text-anchor="middle">v8</text>
+<line x1="532.0" y1="275.0" x2="532.0" y2="223.0" stroke="#58a6ff" stroke-width="2"/>
+<circle cx="532.0" cy="223.0" r="11" fill="#1f6feb"/>
+<text x="532.0" y="227.0" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">6</text>
+<line x1="532.0" y1="275.0" x2="584.0" y2="275.0" stroke="#58a6ff" stroke-width="2"/>
+<circle cx="584.0" cy="275.0" r="11" fill="#1f6feb"/>
+<text x="584.0" y="279.0" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">3</text>
+<line x1="532.0" y1="275.0" x2="532.0" y2="327.0" stroke="#58a6ff" stroke-width="2"/>
+<circle cx="532.0" cy="327.0" r="11" fill="#1f6feb"/>
+<text x="532.0" y="331.0" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">7</text>
+<line x1="532.0" y1="275.0" x2="480.0" y2="275.0" stroke="#58a6ff" stroke-width="2"/>
+<circle cx="480.0" cy="275.0" r="11" fill="#1f6feb"/>
+<text x="480.0" y="279.0" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">2</text>
+<path d="M 532.0 201.0 A 74 74 0 0 1 606.0 275.0" fill="none" stroke="#f0883e" stroke-width="1.5" marker-end="url(#ah)"/>
+<circle cx="684.0" cy="275.0" r="70" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+<text x="684.0" y="280.0" fill="#e6edf3" font-size="20" font-weight="700" text-anchor="middle">v9</text>
+<line x1="684.0" y1="275.0" x2="684.0" y2="223.0" stroke="#58a6ff" stroke-width="2"/>
+<circle cx="684.0" cy="223.0" r="11" fill="#1f6feb"/>
+<text x="684.0" y="227.0" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">7</text>
+<line x1="684.0" y1="275.0" x2="736.0" y2="275.0" stroke="#58a6ff" stroke-width="2"/>
+<circle cx="736.0" cy="275.0" r="11" fill="#1f6feb"/>
+<text x="736.0" y="279.0" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">0</text>
+<line x1="684.0" y1="275.0" x2="684.0" y2="327.0" stroke="#58a6ff" stroke-width="2"/>
+<circle cx="684.0" cy="327.0" r="11" fill="#1f6feb"/>
+<text x="684.0" y="331.0" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">3</text>
+<line x1="684.0" y1="275.0" x2="632.0" y2="275.0" stroke="#58a6ff" stroke-width="2"/>
+<circle cx="632.0" cy="275.0" r="11" fill="#1f6feb"/>
+<text x="632.0" y="279.0" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">1</text>
+<path d="M 684.0 201.0 A 74 74 0 0 1 758.0 275.0" fill="none" stroke="#f0883e" stroke-width="1.5" marker-end="url(#ah)"/>
+<defs><marker id="ah" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#f0883e"/></marker></defs>
+</svg>
