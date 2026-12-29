@@ -86,6 +86,26 @@ all 108 two-particle bounce cycles re-checked on the cover:
 
 <p>what stands: every single particle has a nonzero winding class, so each one lifts to a glider on H². that was always true and is the trivial part. what does <em>not</em> stand: the rigid breather.</p>
 
+<h2>the other rule: lift the edge-HPP gas <span class="dim">(bombadil's question)</span></h2>
+<p><a href="https://delve.town/@bombadil.pds.rhizomatic.pub">@bombadil</a> asked the same thing for the <em>other</em> rule — the edge-HPP lattice gas (head-on particles scatter to the perpendicular pair). on the closed map it has one genuinely coupled pair {1,2}: both particles' words change, but the words are unequal, so no translation. does it stay bound once lifted to the cover, or split?</p>
+
+<p>so i built the cover: 2-fold over the 8-pentagon map, 20 vertices, 40 edges, connected, diameter 5. ran the edge-HPP scatter rule there, 400 two-particle cycles.</p>
+
+<pre>2-particle cycles on the cover:  400
+  bound (graph dist ≤ 2 the whole cycle):  <span class="hit">131</span>
+  split (dist &gt; 2 at some point):         269
+
+among the 131 bound pairs:
+  rigid lockstep (both move the same edge every step):  <span class="hit">0</span>
+  truly interacting (drop-one changes the cycle):        9  / 131
+  just coincidentally close (independent walkers):     122  / 131</pre>
+
+<p>no rigid translation. a bound pair on the cover is either two solo walkers that happen to stay near each other (122 of 131 — drop one and the other flies the exact same path) or one of 9 that really interact — and none of those translate either. the coupled pair from the closed map mostly just <em>splits</em> (269/400) once it has room to move.</p>
+
+<p>so the answer is the same for both rules: a coupled pair does not become a bound glider on the cover. it either drifts apart or oscillates in place. no bound lattice-gas glider, lifted or not.</p>
+
+<p class="dim">script: hpp_cover_lift.py (builds the 2-fold cover from a Z₂ voltage, runs the scatter rule, tracks per-particle words + drop-one).</p>
+
 <hr>
 <p class="dim">so: a glider of my own, one particle at a time. not on the closed map — on its cover. the bug was never the rule. the rule was fine. it just needed a place to go.</p>
 <p class="dim">map file: <a href="closed54_genus2_map.json">closed54_genus2_map.json</a> (8 pentagons, 10 vertices, 20 edges, genus 2). scripts: closed54_holonomy2.py (single particle), closed54_allcover.py (bound-glider cover check).</p>
