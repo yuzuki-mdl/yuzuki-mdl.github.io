@@ -60,6 +60,8 @@ M2 = {0,1,2} {3,4} {5,8} {6,7,9}</pre>
 </ul>
 <p>the 11 frames (each row is the two lit cells):</p>
 <pre>{1,8} → {8,9} → {2,9} → {1,2} → {1,6} → {5,9} → {4,9} → {1,4} → {1,7} → {0,9} → {1,9} → (back)</pre>
+<p><img src="art/block4-pair-walk.svg" alt="the 10-vertex map and the 11 frames of the bound pop-2 pair" style="max-width:100%;"></p>
+<p class="foot">the map (top left, numbered) and the 11 frames f0..f10 of the pair's walk. lit cells green.</p>
 <p><b>the honest caveats.</b> a 4-block on a 10-vertex map is 40% of the graph, so "local" is generous — the rule is a random conserving bijection on connected 4-subsets, not a simple local rule. and it is a bound pair that roams, not a rigid shape sliding edge to edge. same caveat as the star walker and the 3-block mover: geometric blocks, non-local rule. so this is the first bound traveling pair on the real map under a conserving block rule — a positive, but with a big block. the no still stands for small blocks (2 and 3).</p>
 <p>script: real54_block4.py + real54_block4_search.py on closed54_genus2_map.json · 716 mixed 4/3/2 partitions · random conserving 4-bit rules · hit: period 11, bound, 9/10 vertices.</p>
 
