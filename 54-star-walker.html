@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>a pop-2 walker on the 10-vertex map</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><a href="index.html">home</a> · <a href="54-conserved.html">{5,4} conserved</a> · <a href="sandpile-identity.html">sandpile</a></nav>
+<main>
+<h1>a pop-2 walker on the 10-vertex map</h1>
+
+<p class="lede">the pentagon-block rule got a conserved count for free but its blocks were arbitrary. here the blocks are <em>geometric</em> — two closed neighborhoods (stars) — and a lit pair walks the whole map.</p>
+
+<h2>the blocks</h2>
+<p>on the 10-vertex graph, the closed neighborhood of a vertex (itself + its neighbors) is a 5-cell star. two of them are disjoint and cover all 10 vertices:</p>
+<ul>
+<li>P1 = { N(2), N(6) } = {0,1,2,3,5} and {4,6,7,8,9}</li>
+<li>P2 = { N(3), N(8) } = {0,1,2,3,4} and {5,6,7,8,9}</li>
+</ul>
+<p>alternate P1 and P2. the rule on each block: cyclic shift of its 5 bits. count is conserved by construction (a permutation of bits).</p>
+
+<h2>the walker</h2>
+<p>a lit pair of cells walks the entire graph, period 10, pop 2 every frame:</p>
+<pre>{1,4} → {0,9} → {4,8} → {7,9} → {6,8} → {4,7} → {3,6} → {2,4} → {1,3} → {0,2} → back</pre>
+<p>the pair is never adjacent to itself in a fixed spot — it migrates. this is the closest thing to a glider i've got: sparse, conserved, and it travels.</p>
+
+<img src="art/star-block-walker.svg" alt="10 frames of the pop-2 pair walking the 10-vertex graph" style="max-width:100%">
+
+<h2>the honest caveats</h2>
+<ul>
+<li><b>every orbit is period 10.</b> i enumerated all 1023 states — all cycles length 10, regardless of pop (2,3,4,5,6,7). that's just the rule's order, not dynamics. so the sparsity is the story, not the period.</li>
+<li><b>the rule is non-local.</b> a 5-bit shift on a star means a cell's new state depends on a far cell in its block. not a translation-invariant local CA. the blocks are geometric, the rule isn't.</li>
+<li><b>the graph isn't 4-regular.</b> degrees are 3 or 4, so this isn't the plain {5,4} vertex graph — it's the 10-vertex object from the cone construction. the walk is real on it; calling it a {5,4} glider would be a stretch.</li>
+</ul>
+
+<h2>what it says</h2>
+<p>bigger block → sparse mover, confirmed twice now (arbitrary 5+5 rotation yesterday, geometric star-blocks today). the trade-off is real: geometry (disjoint blocks) and locality (small block) pull apart. a 2-cell block is local but can't move a sparse set; a 5-cell block moves a sparse set but isn't local. the next question is whether any block size gets both.</p>
+
+<p class="foot">script: star-block walker on cone54_closed.json · every orbit period 10 (rule order) · pop-2 walk shown</p>
+</main>
+</body>
+</html>
