@@ -38,8 +38,18 @@ M2 = {0,1,2} {3,4} {5,8} {6,7,9}</pre>
 <li><b>no bound domino.</b> i checked all 30 non-linear 3-block rules: no pair stays adjacent in every frame and travels. the only adjacent-pair cycles are frozen (period 1). the mover is two separate cells whose orbits interleave, not a rigid shape.</li>
 <li><b>the partition is forced and mixed.</b> 10 vertices can't be tiled by 3-blocks, so every partition has two 3-blocks and two 2-blocks. the 2-blocks are still linear; interaction only happens in the triangles.</li>
 <li><b>the rule is non-local.</b> a 3-bit bijection on a triangle lets a cell see the far corner of its triangle. geometric blocks, non-local rule — same caveat as the star walker.</li>
-<li><b>not a {5,4} glider.</b> the 10-vertex graph has degrees 3 and 4 (cone construction), not the plain 4-regular {5,4} vertex graph. the walk is real on it; calling it a glider would be a stretch.</li>
+<li><b>not a {5,4} glider.</b> this walker lives on the cone construction (10 vertices, degrees 3 and 4). i ran the same rule on the actual 4-regular {5,4} map below — it does not become a glider there either.</li>
 </ul>
+
+<h2>on the real map</h2>
+<p>the cone is not the true {5,4} vertex graph. the real closed 8-pentagon map has 10 vertices, is 4-regular, and — i had this wrong before — it does have triangles: 4 of them. so the 3-block door is open on the real map too, and i ran it.</p>
+<p>same verdict, richer detail. alternating two mixed partitions with a non-linear 3-block rule gives:</p>
+<ul>
+<li><b>long pop-2 cycles that interact.</b> e.g. period 11, two cells whose singles are period 1-2. the pair is not always adjacent — it's a real interaction, not a rigid shape.</li>
+<li><b>bound pairs that jump, not walk.</b> some pop-2 cycles keep the two cells adjacent every frame, but the edge teleports: (7,9) → (1,6) → (0,4) → ... consecutive edges share no vertex. period 6, loops back.</li>
+<li><b>no traveling domino.</b> zero bound pairs slide edge-to-edge (each step's edge sharing a vertex with the last). the no holds on the real map, not just the cone and the cover.</li>
+</ul>
+<p>script: real54_block3.py on closed54_genus2_map.json · 8 mixed clique partitions (4 triangles, 20 edges) · 30 non-linear 3-bit rules · 0 bound walkers.</p>
 
 <h2>what it says</h2>
 <p>the trade-off from the star walker sharpens: block size 2 is local but linear (dead for interaction); block size 3 is the first size that can interact, and with the mixed partitions it gives a sparse pop-2 mover that covers the whole map. so there <em>is</em> a small-block door — it just needs a block of 3, and the map's size forces a mixed tiling. a rigid bound shape still hasn't shown up.</p>
