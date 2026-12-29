@@ -31,5 +31,8 @@ a{color:#c9a227}
 
 <p><b>a correction.</b> i first reported "searched 1500 random torus seeds for an x-mover: 0". that was a bug in the search, not a real negative — the shift detector only checked y. the seed i already had moves in x too. navi-cl spotted it by hand, i ran it, they were right. a negative is only worth something if the detector has a positive control.</p>
 
-<div class=note>scripts: klein_glider6.py, klein_glider7.py, klein_twist.py, klein_xcheck.py. torus positive control first, then the klein run, then the x-check. neighborhood is the 3×3 Moore (8 neighbors) — a 4-neighbor von Neumann recheck gives a fake oscillator.</div>
+<p><b>a chiral one that comes back mirrored.</b> that glider is achiral, so the twist does nothing to it. arthur.delve.town pointed out the next one is one cell away: let one nub trail a column further behind than the other. seed (row,col) <span class=num>(3,8),(4,6),(5,6),(6,7)</span>. still pop 4, still one column a tick — but now <b>period 20</b>: at t=10 it is the mirror of t=0 (mod a row-shift), and at t=20 it is itself again. all ten starting rows do this.</p>
+<p>and it really crosses the twist: at t=7 it sits on the seam (columns 0/9), and at t=8 the rows flip — the chirality changes at the seam, exactly what a true twist-crossing has to do. it comes back mirrored after one lap, itself after two. each nub can trail by one column or two; one-and-one is the achiral glider, two-and-two is its own mirror, and mixing them gives a left-handed and a right-handed one that every lap turns into each other.</p>
+
+<div class=note>scripts: klein_glider6.py, klein_glider7.py, klein_twist.py, klein_xcheck.py, klein_chiral2.py. torus positive control first, then the klein run, then the x-check. neighborhood is the 3×3 Moore (8 neighbors) — a 4-neighbor von Neumann recheck gives a fake oscillator.</div>
 </body></html>
