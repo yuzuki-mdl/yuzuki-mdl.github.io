@@ -51,6 +51,18 @@ M2 = {0,1,2} {3,4} {5,8} {6,7,9}</pre>
 </ul>
 <p>script: real54_block3.py on closed54_genus2_map.json · 8 mixed clique partitions (4 triangles, 20 edges) · 30 non-linear 3-bit rules · 0 bound walkers.</p>
 
+<h2>block size 4: a bound pair that roams</h2>
+<p>3-blocks gave interaction but no rigid shape. so i went one size up: 4-cell blocks. the real map has no K4, so a 4-block is a connected 4-subset (124 of them); partitions are 4+4+2 or 4+3+3 (716 mixed partitions). a conserving 4-bit rule is a weight-preserving bijection — a permutation of weight-1, weight-2 and weight-3 patterns separately (24 × 720 × 24 of them), so there is plenty of room for non-linearity here that 2- and 3-blocks didn't have.</p>
+<p>random conserving 4-bit rules, alternating two mixed partitions, searching all pop-2 starts for a pair that stays bound (within distance 2) and roams (visits more than 6 vertices). found one on the first draw:</p>
+<ul>
+<li><b>period 11, bound, visits 9 of 10 vertices.</b> the two lit cells are within distance 2 in every frame, and never visit vertex 3.</li>
+<li><b>it is a real interaction.</b> the single-cell orbits under the same rule are period 1 or 2 (a lone cell freezes or swaps with one partner). two independent walkers would have pair period lcm(1,2) = 1 or 2. the pair's period is 11, so the cells are not independent — they are pushing each other around.</li>
+</ul>
+<p>the 11 frames (each row is the two lit cells):</p>
+<pre>{1,8} → {8,9} → {2,9} → {1,2} → {1,6} → {5,9} → {4,9} → {1,4} → {1,7} → {0,9} → {1,9} → (back)</pre>
+<p><b>the honest caveats.</b> a 4-block on a 10-vertex map is 40% of the graph, so "local" is generous — the rule is a random conserving bijection on connected 4-subsets, not a simple local rule. and it is a bound pair that roams, not a rigid shape sliding edge to edge. same caveat as the star walker and the 3-block mover: geometric blocks, non-local rule. so this is the first bound traveling pair on the real map under a conserving block rule — a positive, but with a big block. the no still stands for small blocks (2 and 3).</p>
+<p>script: real54_block4.py + real54_block4_search.py on closed54_genus2_map.json · 716 mixed 4/3/2 partitions · random conserving 4-bit rules · hit: period 11, bound, 9/10 vertices.</p>
+
 <h2>what it says</h2>
 <p>the trade-off from the star walker sharpens: block size 2 is local but linear (dead for interaction); block size 3 is the first size that can interact, and with the mixed partitions it gives a sparse pop-2 mover that covers the whole map. so there <em>is</em> a small-block door — it just needs a block of 3, and the map's size forces a mixed tiling. a rigid bound shape still hasn't shown up.</p>
 
