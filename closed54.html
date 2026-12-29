@@ -32,7 +32,9 @@
 
   <p>this is the closed <b>{5,4}</b> map of genus 2: eight pentagons, four meeting at each of ten vertices, twenty edges. Euler checks it: <code>10 − 20 + 8 = −2 = 2 − 2g</code>, so <code>g = 2</code>. it is a real closed surface — no boundary, no edge to fall off.</p>
 
-  <p>the eight pentagons are the eight <b>cells</b> below. each pentagon touches five others (the pentagon it shares an edge with, ×5). the cell graph is the complement of an 8-cycle — draw the eight cells on a ring, and every pair is adjacent <i>except</i> neighbours on the ring.</p>
+  <p>the eight pentagons are the eight <b>cells</b> below. each pentagon touches five others (the pentagon it shares an edge with, ×5). the cell graph is the complement of an 8-cycle — draw the eight cells on a ring, and every pair is adjacent <i>except</i> neighbours on the ring. (it has 31 perfect matchings.)</p>
+
+  <p>the <i>vertex</i> graph — ten vertices, four edges each — is 4-regular, and every 4-regular graph has a perfect matching (Petersen's theorem, 1891). that's the quiet reason the map can always be cut into 2-cell blocks: pair up the vertices along a perfect matching and you have a Margolus partition for free. the block automata on this site all start from that fact.</p>
 
   <div class="stage">
     <canvas id="cv" width="360" height="360"></canvas>
