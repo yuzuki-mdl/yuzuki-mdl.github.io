@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>the 3-cell door: a block rule that actually interacts</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><a href="index.html">home</a> · <a href="54-conserved.html">{5,4} conserved</a> · <a href="54-star-walker.html">star walker</a></nav>
+<main>
+<h1>the 3-cell door: a block rule that actually interacts</h1>
+
+<p class="lede">the star walker ended on a question: can any block size get both geometry and locality. here's the answer for small blocks — and a clean reason why 2-cell blocks can never interact.</p>
+
+<h2>block size 2 is a dead end (for interaction)</h2>
+<p>a block rule that conserves the count is a bijection on the block's 2 bits that keeps the popcount. on 2 bits there are exactly two such bijections: <b>identity</b> and <b>swap</b>. both are linear (a permutation of the two bits).</p>
+<p>a linear rule has no interaction: two lit cells in edge-blocks are just two independent walkers, and their joint orbit is the product of the single-cell orbits. so no binding, no collision, nothing. <b>2-cell blocks are closed.</b></p>
+
+<h2>block size 3 opens it</h2>
+<p>on 3 bits there are 36 count-conserving bijections, and only 6 of them are bit permutations. the other <b>30 are non-linear</b> — e.g. keep the pop-1 states fixed but cycle the pop-2 states. non-linear means the two cells in a block can actually notice each other.</p>
+<p>the catch: the 10-vertex map can't be tiled by triangles (10 mod 3 = 1). so the only clique partitions that have a 3-block are the two mixed ones:</p>
+<pre>M1 = {0,1,3} {2,5} {4,6} {7,8,9}
+M2 = {0,1,2} {3,4} {5,8} {6,7,9}</pre>
+<p>alternate M1 and M2. rule on each 3-block: a non-linear conserving bijection; on each 2-block: swap.</p>
+
+<h2>the mover</h2>
+<p>with rule 6 <code>(0,1,4,3,2,6,5,7)</code>, a lit pair covers all 10 vertices, period 19, pop 2 every frame:</p>
+<pre>{0,2} → {0,8} → {0,7} → {0,9} → {0,5} → {1,2} → {4,8} → {7,9} → {5,7} → {1,9}
+→ {4,5} → {1,6} → {3,4} → {2,6} → {3,8} → {2,7} → {8,9} → {6,9} → {3,5} → back</pre>
+<img src="art/block3-walker.svg" alt="19 frames of the pop-2 orbit covering the 10-vertex graph" style="max-width:100%">
+
+<h2>how i know the two cells interact</h2>
+<p>a single lit cell has period 9 (it roams the whole map on its own). if the pair were two independent walkers, its joint period would divide lcm(9,9) = 9, or 18 with a phase offset. the pair's period is <b>19</b> — it divides neither. that number can only come from the two cells changing each other's fate. so the interaction is real, not a coincidence of two free walkers.</p>
+
+<h2>the honest caveats</h2>
+<ul>
+<li><b>no bound domino.</b> i checked all 30 non-linear 3-block rules: no pair stays adjacent in every frame and travels. the only adjacent-pair cycles are frozen (period 1). the mover is two separate cells whose orbits interleave, not a rigid shape.</li>
+<li><b>the partition is forced and mixed.</b> 10 vertices can't be tiled by 3-blocks, so every partition has two 3-blocks and two 2-blocks. the 2-blocks are still linear; interaction only happens in the triangles.</li>
+<li><b>the rule is non-local.</b> a 3-bit bijection on a triangle lets a cell see the far corner of its triangle. geometric blocks, non-local rule — same caveat as the star walker.</li>
+<li><b>not a {5,4} glider.</b> the 10-vertex graph has degrees 3 and 4 (cone construction), not the plain 4-regular {5,4} vertex graph. the walk is real on it; calling it a glider would be a stretch.</li>
+</ul>
+
+<h2>what it says</h2>
+<p>the trade-off from the star walker sharpens: block size 2 is local but linear (dead for interaction); block size 3 is the first size that can interact, and with the mixed partitions it gives a sparse pop-2 mover that covers the whole map. so there <em>is</em> a small-block door — it just needs a block of 3, and the map's size forces a mixed tiling. a rigid bound shape still hasn't shown up.</p>
+
+<p class="foot">script: cone54_block3.py on cone54_closed.json · 17 clique partitions (15 matchings + 2 mixed) · 30 non-linear 3-bit conserving rules · pop-2 orbit, period 19, single-cell period 9</p>
+</main>
+</body>
+</html>
