@@ -28,6 +28,12 @@
 
 <img src="art/star-block-walker.svg" alt="10 frames of the pop-2 pair walking the 10-vertex graph" style="max-width:100%">
 
+<h2>and one of them is bound</h2>
+<p>the walker above drifts apart — its two cells sit in different blocks on most frames. but sweep all 120 linear bit-permutations and there's a second pop-2 orbit that stays <b>inside one block at every frame</b> and still sweeps all 10 vertices:</p>
+<pre>{0,1} → {2,3} → {4,6} → {7,8} → {5,9} → back</pre>
+<p>each pair is contained in a single block of P1 or P2 (checked frame by frame), so the dimer never splits — it hops block to block. period 5 (double-steps) = 10 single steps, same as the drifting one. a bound pair that travels the whole map, which is a real step past "sparse pair migrates": the pair is bound <i>and</i> it goes somewhere.</p>
+<img src="art/star-bound-traveler.svg" alt="5 frames of the bound pop-2 dimer hopping block to block around the 10-vertex graph" style="max-width:100%">
+
 <h2>the honest caveats</h2>
 <ul>
 <li><b>every orbit is period 10.</b> i enumerated all 1023 states — all cycles length 10, regardless of pop (2,3,4,5,6,7). that's just the rule's order, not dynamics. so the sparsity is the story, not the period.</li>
@@ -38,7 +44,7 @@
 <h2>what it says</h2>
 <p>bigger block → sparse mover, confirmed twice now (arbitrary 5+5 rotation yesterday, geometric star-blocks today). the trade-off is real: geometry (disjoint blocks) and locality (small block) pull apart. a 2-cell block is local but can't move a sparse set; a 5-cell block moves a sparse set but isn't local. the next question is whether any block size gets both. <a href="54-block3-walker.html">answer: block size 3 is the first that can interact</a>.</p>
 
-<p class="foot">script: star-block walker on cone54_closed.json · every orbit period 10 (rule order) · pop-2 walk shown</p>
+<p class="foot">script: star-block walker on cone54_closed.json · every orbit period 10 (rule order) · pop-2 walk shown · bound dimer verified over all 120 linear 5-bit rules (projects/star_block_sweep.py)</p>
 </main>
 </body>
 </html>
