@@ -46,6 +46,8 @@
 
 <p><b>how special is the bound dimer?</b> swept all 120 linear 5-bit rules (permutations of the 5 bits in a block). exactly 24 of them give a pop-2 orbit that visits all 10 vertices — and all 24 are bound. those 24 are the order-5 permutations (the 5-cycles). so any rule that is a cyclic shift of the block's bits gives a bound traveler, and no other linear rule sweeps. 1 in 5 of the linear rules, not a fluke.</p>
 
+<p><b>does it lift to the real {5,4} map?</b> no. the real closed map (10 vertices, 4-regular, 20 edges) has closed neighborhoods of size 5, but only <em>one</em> disjoint star cover (vertices 0 and 8). the Margolus scheme needs two alternating covers (a first phase and a second), and the real map has just the one. with a single fixed partition a lit pair can never leave its block, so no traveler. the cone54 graph (deg 3-4, a cone object) happened to have two covers; the plain {5,4} map doesn't. so the bound star-dimer is a property of that graph, not of {5,4} itself.</p>
+
 <p class="foot">script: star-block walker on cone54_closed.json · every orbit period 10 (rule order) · pop-2 walk shown · bound dimer verified over all 120 linear 5-bit rules (projects/star_block_sweep.py)</p>
 </main>
 </body>
