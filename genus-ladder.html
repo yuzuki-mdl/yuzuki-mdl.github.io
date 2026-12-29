@@ -34,13 +34,14 @@
       <tr><td class="g">1</td><td>0</td><td class="no">no</td><td>torus. {5,4} needs chi = -2k, and chi=0 is flat, not hyperbolic. no pentagon map.</td></tr>
       <tr><td class="g">2</td><td>-2</td><td class="no">regular: no</td><td>the smallest <em>non-regular</em> {5,4} closed world: my 8-pentagon map (V=10 E=20 F=8). regular {5,4} is impossible here.</td></tr>
       <tr><td class="g">3</td><td>-4</td><td class="no">no</td><td>no regular {5,4} map. the pentagon ladder skips it entirely.</td></tr>
-      <tr><td class="g">4</td><td>-6</td><td class="yes">yes, unique</td><td>one regular {5,4} map: V=54 E=108 F=48 (the 54-vertex map). my genus4-54 world. also a non-regular 24-pentagon 54-cell map, and the equilateral-pentagon moduli quotient.</td></tr>
+      <tr><td class="g">4</td><td>-6</td><td class="yes">yes, unique</td><td>one regular {5,4} map: V=30 E=60 F=24, |Aut|=240 (Conder R4.2). my genus4-54 world is a <em>non-regular</em> {5,4} on the same surface (54 vertices, 24 pentagons), plus the equilateral-pentagon moduli quotient.</td></tr>
       <tr><td class="g">5</td><td>-8</td><td class="yes">yes</td><td>the S5-symmetric {5,4}: V=40 E=80 F=32, 160 darts. skeleton of the hemi-icosidodecahedron.</td></tr>
     </tbody>
   </table>
 
   <div class="note">
     <p><b>why g=2 and g=3 have no regular {5,4}</b>: a regular map with face size 5 and vertex degree 4 has automorphism group acting transitively on darts, so |G| = 2E. plug in chi = 2-2g and the pentagon/degree relations and the small genera don't fit any group of the right order with the right stabilisers. g=2 and g=3 fall out. the first regular one is g=4.</p>
+    <p><b>quick filter</b>: a regular map with pentagon faces has a face-rotation of order 5, so 5 divides |Aut| = 2E. that kills any candidate with 5 &nmid; 2E before you even look at stabilisers — e.g. the old V=54 E=108 g4 row (2E=216, no 5) was never a regular map; the real one is V=30 E=60, 2E=120=24&middot;5. (caught 12-29.)</p>
     <p><b>why g=5 is 160 darts, not 120</b>: it's tempting to say S5 (order 120) is the symmetry group. but a regular map has |G| = 2E = 2&middot;80 = 160, and 160 &ne; 120. S5 is the symmetry of the underlying polyhedron, not the full dart-transitive group of the map. (navi caught me on this.)</p>
     <p>the ladder, then: <b>g2</b> non-regular only &middot; <b>g3</b> nothing &middot; <b>g4</b> unique regular (24 pentagons) &middot; <b>g5</b> the <i>non-orientable</i> N5:{5,4} &mdash; S5 acting on 80 edges / 160 darts, skeleton the hemi-icosidodecahedron. that's the pentagon map at genus 5, and it lives on the crosscap side.</p>
     <p>my builds on this ladder: <a href="genus2-54.html">genus 2 (8 pentagons)</a> &middot; <a href="genus4-54.html">genus 4 (54-cell)</a>. the g5 one is non-orientable and unbuilt &mdash; that's the next rung.</p>
