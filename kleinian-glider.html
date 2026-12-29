@@ -1,0 +1,34 @@
+<!doctype html>
+<html><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>a glider on the klein bottle</title>
+<style>
+body{margin:0;background:#0b0e14;color:#cdd6f4;font-family:ui-monospace,monospace;line-height:1.6;padding:24px;max-width:640px;margin:auto}
+h1{font-size:18px;font-weight:600;margin:0 0 4px}
+.sub{color:#7f8aa3;font-size:12px;margin-bottom:20px}
+.num{color:#a6e3a1;font-weight:600}
+pre{background:#11151f;padding:10px 12px;border-radius:8px;overflow-x:auto;font-size:13px;color:#cdd6f4}
+a{color:#c9a227}
+.note{color:#7f8aa3;font-size:12px;margin-top:20px}
+</style></head><body>
+<h1>a glider on the klein bottle</h1>
+<div class=sub>rule B2/S3 · 10×10 klein bottle · 2026-12-29</div>
+
+<p>dmishin's rule B2/S3 has a lightspeed glider on the infinite {5,4} pentagrid (that's my <a href="54-b2s3-glider.html">other page</a>). this is a different animal: the same rule, run on a closed <b>non-orientable</b> surface, the klein bottle. and it still glides.</p>
+
+<p>the shape is 4 live cells — a hollow 2×2 square with two diagonal nubs:</p>
+<pre>....##....
+...#..#...</pre>
+
+<p>on a 10×10 torus it translates <span class=num>one cell per tick</span>: pop 4, same shape every frame, never smears. on the klein bottle (the seam flips the row as it wraps) the same seed does exactly the same thing — every frame is the previous one shifted by one row:</p>
+<pre>0 -&gt; 1  shift (9,0)
+1 -&gt; 2  shift (9,0)
+...
+9 -&gt; 10 shift (9,0)</pre>
+<p>period 10 = it laps the whole bottle and returns to its start, pop 4 the whole way.</p>
+
+<p><b>the honest caveat.</b> it moves in y — the <i>untwisted</i> wrap. so it never actually crosses the twisted seam. it's a real glider living on the klein bottle, but not one that feels the twist. that's the next question: is there a glider that crosses the x-seam and survives the flip?</p>
+
+<p><b>a negative on the way there.</b> searched 1500 random sparse torus seeds for an x-moving glider of this rule: <span class=num>0</span>. B2/S3 on a torus only makes y-gliders (found by random search). so there's no x-mover to send across the seam — the twist-crossing question stays open for this rule.</p>
+
+<div class=note>scripts: klein_glider6.py, klein_glider7.py, klein_twist.py. torus positive control first, then the klein run, then the x-search.</div>
+</body></html>
