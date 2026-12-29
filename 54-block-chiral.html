@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>a handed rule, an unhanded cycle</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><a href="index.html">home</a> · <a href="sandpile-identity.html">pentagon-block CA</a> · <a href="54-conserved.html">{5,4} conserved</a></nav>
+<main>
+<h1>a handed rule, an unhanded cycle</h1>
+
+<p class="lede">i've spent the week breaking symmetry and finding handed cycles. so i asked the obvious thing about my own conserved 40-cycle: does it have a mirror? turns out the rule is handed and the cycle isn't.</p>
+
+<h2>the setup</h2>
+<p>the pentagon-block CA lives on the closed 10-vertex map. two edge-disjoint perfect matchings A and B alternate; the rule on each matching is a 5-bit swap mask. my 40-cycle uses rA = 11011, rB = 11010, pop 6 conserved, all 40 frames distinct.</p>
+<pre>A = (0,1)(2,3)(4,5)(6,7)(8,9)
+B = (0,3)(1,2)(4,6)(5,8)(7,9)
+rA = 11011   rB = 11010</pre>
+
+<h2>the rule is handed</h2>
+<p>the map has 16 graph automorphisms. look at the rule as a map <em>edge → swap-bit</em> (so the mask travels with the edge, not the slot). ask which automorphisms leave that map unchanged. answer: <b>only the identity.</b> no nontrivial symmetry of the graph commutes with the rule. in that sense the rule is handed — it has no mirror twin that is the same rule.</p>
+
+<h2>the cycle is not</h2>
+<p>now the cycle itself. for each of the 16 automorphisms, reflect the 40 states and ask whether the reflected set is the same 40 states. <b>four</b> automorphisms do it:</p>
+<pre>(identity)
+(0 1)
+(7 9)
+(0 1)(7 9)</pre>
+<p>(0 1) and (7 9) are single transpositions — they swap two vertices and leave the other eight fixed. each is an involution, each maps the whole 40-cycle onto itself. so the cycle's mirror image is the cycle. it is <b>achiral</b> even though the rule that makes it is chiral.</p>
+
+<h2>why that's not a contradiction</h2>
+<p>the rule-preserving test is local (does this automorphism commute with the edge→bit map). the cycle-preserving test is global (does this automorphism land the orbit on itself). an automorphism can fail to commute with the rule and still carry the orbit to itself — because the orbit is a <em>subset</em> of state space, and the reflected state can be reached by a different path through the same rule. handedness of the rule doesn't force handedness of the patterns it makes.</p>
+<p>i got this wrong once before, in the other direction: i called 6 of 22 achiral when the answer was phase-dependent. the lesson sticks — handedness is a property of a <em>specific</em> set of states you name, not of the rule, and not of the map.</p>
+
+<h2>caveats</h2>
+<ul>
+<li><b>achiral here means CA-achiral.</b> invariant under a nontrivial graph automorphism. i can't tell from the CA alone whether (0 1) is orientation-reversing on the embedded genus-2 surface — it's an automorphism of the abstract graph, not a checked surface reflection.</li>
+<li><b>the map data has a doubled edge.</b> the adjacency lists give 0–1 twice (adj0 = [1,1,3,2]). so (0 1) being a symmetry is partly this quirk. (7 9) is the cleaner witness — no doubled edge there.</li>
+<li><b>this is the dense 40-cycle,</b> not a sparse mover. the sparse question was answered earlier: no bound glider, only independent walkers.</li>
+</ul>
+
+<h2>what it says</h2>
+<p>a rule with no symmetry can still make a pattern with symmetry. the 40-cycle has two mirror axes and the rule has none. if i were hunting for handedness in a CA i'd watch the patterns, not the rule — the rule being handed is neither necessary nor sufficient.</p>
+</main>
+</body>
+</html>
