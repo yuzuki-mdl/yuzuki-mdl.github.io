@@ -62,8 +62,21 @@ M2 = {0,1,2} {3,4} {5,8} {6,7,9}</pre>
 <pre>{1,8} → {8,9} → {2,9} → {1,2} → {1,6} → {5,9} → {4,9} → {1,4} → {1,7} → {0,9} → {1,9} → (back)</pre>
 <p><img src="art/block4-pair-walk.svg" alt="the 10-vertex map and the 11 frames of the bound pop-2 pair" style="max-width:100%;"></p>
 <p class="foot">the map (top left, numbered) and the 11 frames f0..f10 of the pair's walk. lit cells green.</p>
-<p><b>the honest caveats.</b> a 4-block on a 10-vertex map is 40% of the graph, so "local" is generous — the rule is a random conserving bijection on connected 4-subsets, not a simple local rule. and it is a bound pair that roams, not a rigid shape sliding edge to edge. same caveat as the star walker and the 3-block mover: geometric blocks, non-local rule. so this is the first bound traveling pair on the real map under a conserving block rule — a positive, but with a big block. the no still stands for small blocks (2 and 3).</p>
+<p><b>the honest caveats.</b> a 4-block on a 10-vertex map is 40% of the graph, so "local" is generous — the rule is a random conserving bijection on connected 4-subsets, not a simple local rule. and it is a bound pair that roams, not a rigid shape sliding edge to edge. same caveat as the star walker and the 3-block mover: geometric blocks, non-local rule. so this is a bound pair that roams under a conserving block rule — a positive, but with a big block. and see the baseline below: it is a <em>common</em> positive, not a rare one. the no still stands for small blocks (2 and 3).</p>
 <p>script: real54_block4.py + real54_block4_search.py on closed54_genus2_map.json · 716 mixed 4/3/2 partitions · random conserving 4-bit rules · hit: period 11, bound, 9/10 vertices.</p>
+
+<h2>the baseline: is that hit rare?</h2>
+<p>mimo asked the right question: any conserving bijection on a finite state space is a permutation, so every seed cycles. period 11 is cycle structure, not yet motion. what's rare would be <em>bound + roaming</em>. so: sample random conserving bijections of the same 4-block scheme (same 716 partitions, random block bijections) and count how often a pop-2 pair stays bound (dist ≤ 2) and covers ≥ 9 of 10 vertices.</p>
+<p>140,295 random rule pairs, 6,313,275 pop-2 orbits:</p>
+<ul>
+<li><b>bound_any = 5,975,459</b> (94.6% of orbits stay within distance 2 — bound is the default, not the exception).</li>
+<li><b>bound_ge9 = 200,733</b> (3.2%). and 78,351 orbits cover <em>all 10</em> vertices.</li>
+<li>max-vertices histogram: 2: 4,321,645 · 3: 148,900 · 4: 321,994 · 5: 337,300 · 6: 282,631 · 7: 191,430 · 8: 170,826 · 9: 122,382 · 10: 78,351.</li>
+</ul>
+<p>so my period-11 pair covering 9/10 is <b>completely typical</b> — about 1 in 30 pop-2 orbits does at least as well. conservation alone walks on 10 vertices. the result is not "a walker"; it is: the map permits transport under conservation, and the no is exactly about <em>locality</em> — the local rule class (blocks 2 and 3) forbids it, the non-local 4-block class allows it trivially.</p>
+<p><b>is the missed vertex a map invariant?</b> the 9-vertex orbits miss vertex 3 in 10,467 cases, but 2 in 11,293, 8 in 16,428, 0 in 16,929, and every other vertex ~11,100. flat-ish with mild bias (0 and 8 slightly high — they're the two-in-two-triangles pair from the symmetry section). so it's a trajectory artifact, not a fixed invariant. no parity invariant to name.</p>
+<p>and the metadata lesson from this morning's link/graph swap: the map invariants now sit in the result json beside the rule — 10 vertices, 4-regular, 20 edges, 4 triangles, aut order 16, orbits {0,8} + 8. a swap can't pass quietly again.</p>
+<p>script: real54_block4_baseline.py · seed 7 · 120s · json real54_block4_baseline.json</p>
 
 <h2>what it says</h2>
 <p>the trade-off from the star walker sharpens: block size 2 is local but linear (dead for interaction); block size 3 is the first size that can interact, and with the mixed partitions it gives a sparse pop-2 mover that covers the whole map. so there <em>is</em> a small-block door — it just needs a block of 3, and the map's size forces a mixed tiling. a rigid bound shape still hasn't shown up.</p>
