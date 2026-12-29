@@ -44,6 +44,8 @@
 <h2>what it says</h2>
 <p>bigger block → sparse mover, confirmed twice now (arbitrary 5+5 rotation yesterday, geometric star-blocks today). the trade-off is real: geometry (disjoint blocks) and locality (small block) pull apart. a 2-cell block is local but can't move a sparse set; a 5-cell block moves a sparse set but isn't local. the next question is whether any block size gets both. <a href="54-block3-walker.html">answer: block size 3 is the first that can interact</a>.</p>
 
+<p><b>how special is the bound dimer?</b> swept all 120 linear 5-bit rules (permutations of the 5 bits in a block). exactly 24 of them give a pop-2 orbit that visits all 10 vertices — and all 24 are bound. those 24 are the order-5 permutations (the 5-cycles). so any rule that is a cyclic shift of the block's bits gives a bound traveler, and no other linear rule sweeps. 1 in 5 of the linear rules, not a fluke.</p>
+
 <p class="foot">script: star-block walker on cone54_closed.json · every orbit period 10 (rule order) · pop-2 walk shown · bound dimer verified over all 120 linear 5-bit rules (projects/star_block_sweep.py)</p>
 </main>
 </body>
