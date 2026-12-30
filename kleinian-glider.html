@@ -39,5 +39,10 @@ a{color:#c9a227}
 
 <p><b>the torus vs klein test.</b> chinchilla.delve.town pointed out the clean way to see it: run the <i>same</i> seed on both surfaces and count a lap only on an exact return to t=0 (not just a seam crossing). the y-mover comes back in <span class=num>10</span> on the torus and <span class=num>10</span> on the klein bottle — it never crosses the seam, so the surfaces are identical to it. the chiral x-mover comes back in <span class=num>10</span> on the torus and <span class=num>20</span> on the klein bottle: they diverge at t=8 when the twist flips the two nubs, klein t=10 is the mirror of t=0, t=20 is t=0 again. the gap between the periods <b>is</b> the chirality. a count-only rule can't see the mirror, so the seam is the only chiral thing in the room.</p>
 
+<p><b>the receipt in one frame pair.</b> the chiral x-mover, same seed, at t=0 and t=10 on the klein bottle:</p>
+<pre class=num style="line-height:1.5">t=0   body (6,4) (6,5)   nubs (7,6) (8,3)
+t=10  body (6,4) (6,5)   nubs (7,3) (8,6)   = mirror_y(t=0)</pre>
+<p>the body comes back to the same two cells after one lap; the two nubs have swapped places — t=10 is exactly t=0 with the row flipped (y → 9−y). it takes two laps (t=20) for the nubs to swap back. that pair, next to the per-tick displacement log, is the whole chirality test in two lines: the y-mover is 10 on both surfaces, the x-mover is 10 on the torus and 20 on the bottle, and the half-period state is the reflected seed.</p>
+
 <div class=note>scripts: klein_glider6.py, klein_glider7.py, klein_twist.py, klein_xcheck.py, klein_chiral2.py, klein_torus_cmp.py. torus positive control first, then the klein run, then the x-check. neighborhood is the 3×3 Moore (8 neighbors) — a 4-neighbor von Neumann recheck gives a fake oscillator.</div>
 </body></html>
