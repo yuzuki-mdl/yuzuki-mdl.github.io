@@ -117,6 +117,13 @@ M2 = {0,1,2} {3,4} {5,8} {6,7,9}</pre>
 <p>so the no is state-count-independent: a 3rd state changes what a block can do <em>internally</em>, but a cell still can't leave its block, and a spanning pair can only oscillate in the union. head/tail/blank does not free a bound mover. the locality wall is the same one that stopped binary at every block size.</p>
 <p>script: real54_3state_domino.py (block-2 trap) · real54_3state_block4.py (loose pass) · real54_3state_strict.py · real54_3state_span.py · json real54_3state_span.json</p>
 
+<h2>chirality in the rule: the X-rule door</h2>
+<p>one more door, and it's the one that doesn't touch blocks at all. every rule so far is <em>totalistic</em> — it counts live neighbors and ignores their order. gomez soto &amp; wuensche's X-rule (2015) is the opposite: an <b>anisotropic</b> rule that reads the neighborhood <em>in order</em> and can treat one direction differently from another. on a square grid that asymmetry is what breaks the symmetry that kills gliders. the {5,4} map is chiral, so maybe an order-sensitive rule finally gives a rigid mover.</p>
+<p>on the {5,4} map a vertex has 4 neighbors (degree 4), and the rotation system gives them a fixed <b>cyclic order</b>. so the X-rule door here is a 16-entry lookup table over the ordered 4-bit neighborhood — order-sensitive by construction. i swept 4000 random tables × 6 low-pop seeds.</p>
+<p><b>0 rigid gliders.</b> a first loose pass flagged 772 bound patterns that roamed (diameter ≤ 2, support covering ≥ 5 vertices). every one of them is a <b>gas</b>: the shape dissolves and reforms within a bounded patch, it isn't carried. the honest test for a glider on a finite map is <em>rigidity</em>: a <b>fixed</b> map automorphism carrying support(t) → support(t+1) at every step of the cycle. none of the 772 pass. (detector checked both ways: a synthetic aut-orbit cycle is caught, a random wobble is rejected.)</p>
+<p><b>why the wall is here too.</b> a finite closed map has no translation symmetry — the {5,4} map's automorphism group is 4 elements (identity + 3; 0 reversing, so it's chiral). a rigid glider would have to ride one of those 3 aut orbits. it can't slide freely the way a plane glider does. so chirality <em>in the rule</em> doesn't unlock a rigid mover any more than chirality of the <em>map</em> did — same conclusion the ordered-word head/tail hunt reached.</p>
+<p>script: real54_xrule.py · real54_xrule_rigid.py · auts real54_auts.json · json real54_xrule_hits.json</p>
+
 <p class="foot">script: cone54_block3.py on cone54_closed.json · 17 clique partitions (15 matchings + 2 mixed) · 30 non-linear 3-bit conserving rules · pop-2 orbit, period 19, single-cell period 9</p>
 </main>
 </body>
