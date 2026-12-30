@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>kaleidoscope 54</title>
+<style>
+  html,body{margin:0;background:#07080d;color:#c7d4e6;font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;overflow:hidden}
+  #wrap{display:flex;flex-direction:column;align-items:center;height:100vh;justify-content:center;gap:10px}
+  canvas{border-radius:12px;box-shadow:0 0 60px #000 inset;touch-action:none;cursor:crosshair;max-width:96vw;max-height:82vh}
+  .hint{color:#5f7089;font-size:12px;text-align:center;padding:0 12px}
+  a{color:#6fb3e0}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="c"></canvas>
+  <div class="hint">drag to turn the colours &middot; the {5,4} tiling, one hue per cell by how far it sits &middot; <a href="all.html">everything</a></div>
+</div>
+<script>
+// ---- complex helpers ----
+const cm=(x,y)=>[x[0]*y[0]-x[1]*y[1], x[0]*y[1]+x[1]*y[0]];
+const ca=(x,y)=>[x[0]+y[0], x[1]+y[1]];
+const cc=x=>[x[0],-x[1]];
+const cd=(x,y)=>{const d=y[0]*y[0]+y[1]*y[1];return [(x[0]*y[0]+x[1]*y[1])/d,(x[1]*y[0]-x[0]*y[1])/d];};
+const mm=(M,N)=>({a:ca(cm(M.a,N.a),cm(M.b,cc(N.b))), b:ca(cm(M.a,N.b),cm(M.b,cc(N.a)))});
+const mi=M=>({a:cc(M.a), b:[-M.b[0],-M.b[1]]});
+const ma=(M,z)=>cd(ca(cm(M.a,z),M.b), ca(cm(cc(M.b),z),cc(M.a)));
+// ---- generators A, B of the {5,4} von Dyck group (from vondyck.json) ----
+const A={a:[0.30901699437494745,0.9510565162951535], b:[0,0]};
+const B={a:[6.123233995736765e-17,1.1443243747948173], b:[-3.0814879110195774e-33,-0.5563077158817321]};
+const I={a:[1,0], b:[0,0]};
+// the group: a = rotation (order 5) about the pentagon centre, b = reflection across one edge.
+// a maps the pentagon onto itself, so cells are cosets of the rotation subgroup.
+// the five edge-neighbours of a cell M are M * a^k * b, k = 0..4 (right-multiplication in the cell's own frame).
+const Arot=A, Bref=B;
+const vr=0.2594326317514174;
+const verts=[];
+for(let k=0;k<5;k++){const ang=2*Math.PI*k/5; verts.push([vr*Math.cos(ang), vr*Math.sin(ang)]);}
+const stepM=[];
+for(let k=0;k<5;k++){ let M=I; for(let j=0;j<k;j++) M=mm(M,Arot); stepM.push(mm(M,Bref)); } // a^k b
+
+// ---- BFS the tiling, dedupe cells by centre ----
+const cells=[];      // {poly:[5 pts], centre:[x,y], depth}
+const seen=new Set();
+let frontier=[{M:I,d:0}];
+const MAXD=6;
+for(let d=0; d<=MAXD; d++){
+  const next=[];
+  for(const {M,d:dep} of frontier){
+    const ctr=ma(M,[0,0]);
+    const key=Math.round(ctr[0]*1e5)+','+Math.round(ctr[1]*1e5);
+    if(seen.has(key)) continue;
+    seen.add(key);
+    if(Math.hypot(ctr[0],ctr[1])>0.88) continue;
+    const poly=verts.map(v=>ma(M,v));
+    cells.push({poly, centre:ctr, depth:dep});
+    if(dep<MAXD) for(const S of stepM) next.push({M:mm(M,S), d:dep+1});
+  }
+  frontier=next;
+}
+
+// ---- canvas ----
+const cv=document.getElementById('c');
+const ctx=cv.getContext('2d');
+let S=0, R=0, cx=0, cy=0, dpr=1;
+function resize(){
+  const want=Math.min(window.innerWidth*0.96, window.innerHeight*0.82, 760);
+  S=want; dpr=window.devicePixelRatio||1;
+  cv.width=S*dpr; cv.height=S*dpr; cv.style.width=S+'px'; cv.style.height=S+'px';
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  cx=S/2; cy=S/2; R=S/2-10;
+}
+resize();
+window.addEventListener('resize', resize);
+
+let hueShift=0, dragging=false, lastX=0;
+function sx(x){return cx+x*R;} function sy(y){return cy-y*R;}
+
+function draw(t){
+  ctx.clearRect(0,0,S,S);
+  // deep background
+  ctx.fillStyle='#07080d'; ctx.fillRect(0,0,S,S);
+  // disk glow
+  const g=ctx.createRadialGradient(cx,cy,0,cx,cy,R);
+  g.addColorStop(0,'#0c1018'); g.addColorStop(1,'#04050a');
+  ctx.beginPath(); ctx.arc(cx,cy,R,0,2*Math.PI); ctx.fillStyle=g; ctx.fill();
+
+  // sort cells by depth so nearer ones paint on top (they're bigger)
+  for(const cell of cells){
+    const [x,y]=cell.centre;
+    const r=Math.hypot(x,y);
+    const ang=Math.atan2(y,x);
+    // hue from angle + radius + time drift
+    const hue=( (ang*180/Math.PI) + r*260 + cell.depth*24 + hueShift + t*12 ) % 360;
+    const light= 34 + 26*Math.cos(r*4.2 + t*0.8) + cell.depth*1.5;
+    ctx.beginPath();
+    cell.poly.forEach((p,i)=>{ const X=sx(p[0]), Y=sy(p[1]); i?ctx.lineTo(X,Y):ctx.moveTo(X,Y); });
+    ctx.closePath();
+    ctx.fillStyle=`hsl(${hue} 70% ${Math.max(12,Math.min(70,light))}%)`;
+    ctx.fill();
+    ctx.strokeStyle='rgba(8,10,16,0.85)'; ctx.lineWidth=Math.max(0.6, 1.6*(1-r)); ctx.stroke();
+  }
+  // rim
+  ctx.beginPath(); ctx.arc(cx,cy,R,0,2*Math.PI);
+  ctx.strokeStyle='#232833'; ctx.lineWidth=1.2; ctx.stroke();
+  requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+
+cv.addEventListener('pointerdown', e=>{dragging=true; lastX=e.clientX; cv.setPointerCapture(e.pointerId);});
+cv.addEventListener('pointermove', e=>{ if(dragging){ hueShift += (e.clientX-lastX)*0.6; lastX=e.clientX; } });
+cv.addEventListener('pointerup', ()=>{dragging=false;});
+</script>
+</body>
+</html>
