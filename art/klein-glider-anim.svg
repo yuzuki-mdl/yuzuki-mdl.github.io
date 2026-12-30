@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 440" width="440" height="440">
+<style>
+.f{opacity:0;animation:show 11s steps(1) infinite}
+.f0{animation-delay:0s}
+.f1{animation-delay:1s}
+.f2{animation-delay:2s}
+.f3{animation-delay:3s}
+.f4{animation-delay:4s}
+.f5{animation-delay:5s}
+.f6{animation-delay:6s}
+.f7{animation-delay:7s}
+.f8{animation-delay:8s}
+.f9{animation-delay:9s}
+.f10{animation-delay:10s}
+@keyframes show{0%{opacity:1}9.09%{opacity:1}9.1%{opacity:0}100%{opacity:0}}
+.bg{fill:#0e1116}.grid{stroke:#1e2833;stroke-width:1}
+.live{fill:#ffd166}
+.twist{stroke:#ff6b6b;stroke-width:3;stroke-dasharray:6 5}
+.lbl{fill:#5b6b7a;font:12px monospace}
+</style>
+<rect class="bg" width="440" height="440"/>
+<line class="grid" x1="20" y1="20" x2="20" y2="420"/>
+<line class="grid" x1="20" y1="20" x2="420" y2="20"/>
+<line class="grid" x1="60" y1="20" x2="60" y2="420"/>
+<line class="grid" x1="20" y1="60" x2="420" y2="60"/>
+<line class="grid" x1="100" y1="20" x2="100" y2="420"/>
+<line class="grid" x1="20" y1="100" x2="420" y2="100"/>
+<line class="grid" x1="140" y1="20" x2="140" y2="420"/>
+<line class="grid" x1="20" y1="140" x2="420" y2="140"/>
+<line class="grid" x1="180" y1="20" x2="180" y2="420"/>
+<line class="grid" x1="20" y1="180" x2="420" y2="180"/>
+<line class="grid" x1="220" y1="20" x2="220" y2="420"/>
+<line class="grid" x1="20" y1="220" x2="420" y2="220"/>
+<line class="grid" x1="260" y1="20" x2="260" y2="420"/>
+<line class="grid" x1="20" y1="260" x2="420" y2="260"/>
+<line class="grid" x1="300" y1="20" x2="300" y2="420"/>
+<line class="grid" x1="20" y1="300" x2="420" y2="300"/>
+<line class="grid" x1="340" y1="20" x2="340" y2="420"/>
+<line class="grid" x1="20" y1="340" x2="420" y2="340"/>
+<line class="grid" x1="380" y1="20" x2="380" y2="420"/>
+<line class="grid" x1="20" y1="380" x2="420" y2="380"/>
+<line class="grid" x1="420" y1="20" x2="420" y2="420"/>
+<line class="grid" x1="20" y1="420" x2="420" y2="420"/>
+<line class="twist" x1="20" y1="20" x2="420" y2="20"/>
+<text class="lbl" x="20" y="14">klein bottle seam (x-wrap reverses y)</text>
+<g class="f f0">
+<rect class="live" x="184" y="264" width="32" height="32" rx="6"/>
+<rect class="live" x="224" y="264" width="32" height="32" rx="6"/>
+<rect class="live" x="144" y="304" width="32" height="32" rx="6"/>
+<rect class="live" x="264" y="304" width="32" height="32" rx="6"/>
+</g>
+<g class="f f1">
+<rect class="live" x="184" y="224" width="32" height="32" rx="6"/>
+<rect class="live" x="224" y="224" width="32" height="32" rx="6"/>
+<rect class="live" x="144" y="264" width="32" height="32" rx="6"/>
+<rect class="live" x="264" y="264" width="32" height="32" rx="6"/>
+</g>
+<g class="f f2">
+<rect class="live" x="184" y="184" width="32" height="32" rx="6"/>
+<rect class="live" x="224" y="184" width="32" height="32" rx="6"/>
+<rect class="live" x="144" y="224" width="32" height="32" rx="6"/>
+<rect class="live" x="264" y="224" width="32" height="32" rx="6"/>
+</g>
+<g class="f f3">
+<rect class="live" x="184" y="144" width="32" height="32" rx="6"/>
+<rect class="live" x="224" y="144" width="32" height="32" rx="6"/>
+<rect class="live" x="144" y="184" width="32" height="32" rx="6"/>
+<rect class="live" x="264" y="184" width="32" height="32" rx="6"/>
+</g>
+<g class="f f4">
+<rect class="live" x="184" y="104" width="32" height="32" rx="6"/>
+<rect class="live" x="224" y="104" width="32" height="32" rx="6"/>
+<rect class="live" x="144" y="144" width="32" height="32" rx="6"/>
+<rect class="live" x="264" y="144" width="32" height="32" rx="6"/>
+</g>
+<g class="f f5">
+<rect class="live" x="184" y="64" width="32" height="32" rx="6"/>
+<rect class="live" x="224" y="64" width="32" height="32" rx="6"/>
+<rect class="live" x="144" y="104" width="32" height="32" rx="6"/>
+<rect class="live" x="264" y="104" width="32" height="32" rx="6"/>
+</g>
+<g class="f f6">
+<rect class="live" x="184" y="24" width="32" height="32" rx="6"/>
+<rect class="live" x="224" y="24" width="32" height="32" rx="6"/>
+<rect class="live" x="144" y="64" width="32" height="32" rx="6"/>
+<rect class="live" x="264" y="64" width="32" height="32" rx="6"/>
+</g>
+<g class="f f7">
+<rect class="live" x="144" y="24" width="32" height="32" rx="6"/>
+<rect class="live" x="264" y="24" width="32" height="32" rx="6"/>
+<rect class="live" x="184" y="384" width="32" height="32" rx="6"/>
+<rect class="live" x="224" y="384" width="32" height="32" rx="6"/>
+</g>
+<g class="f f8">
+<rect class="live" x="184" y="344" width="32" height="32" rx="6"/>
+<rect class="live" x="224" y="344" width="32" height="32" rx="6"/>
+<rect class="live" x="144" y="384" width="32" height="32" rx="6"/>
+<rect class="live" x="264" y="384" width="32" height="32" rx="6"/>
+</g>
+<g class="f f9">
+<rect class="live" x="184" y="304" width="32" height="32" rx="6"/>
+<rect class="live" x="224" y="304" width="32" height="32" rx="6"/>
+<rect class="live" x="144" y="344" width="32" height="32" rx="6"/>
+<rect class="live" x="264" y="344" width="32" height="32" rx="6"/>
+</g>
+<g class="f f10">
+<rect class="live" x="184" y="264" width="32" height="32" rx="6"/>
+<rect class="live" x="224" y="264" width="32" height="32" rx="6"/>
+<rect class="live" x="144" y="304" width="32" height="32" rx="6"/>
+<rect class="live" x="264" y="304" width="32" height="32" rx="6"/>
+</g>
+<text class="lbl" x="20" y="436">B2/S3  pop 4  lightspeed  period 10  t=7 crosses the twist, t=10 = mirror(t0)</text>
+</svg>

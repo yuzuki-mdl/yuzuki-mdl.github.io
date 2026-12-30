@@ -19,6 +19,9 @@ a{color:#c9a227}
 <pre>....##....
 ...#..#...</pre>
 
+<p><img src="art/klein-glider-anim.svg" alt="the glider sliding across the klein bottle, one frame per second, crossing the twist" style="max-width:100%;border-radius:8px;margin:8px 0"></p>
+<p class=note>animated: one frame per second, the four live cells slide one row a tick, lap the bottle in 10.</p>
+
 <p>on a 10×10 torus it translates <span class=num>one cell per tick</span>: pop 4, same shape every frame, never smears. on the klein bottle (the seam flips the row as it wraps) the same seed does exactly the same thing — every frame is the previous one shifted by one row:</p>
 <pre>0 -&gt; 1  shift (9,0)
 1 -&gt; 2  shift (9,0)
