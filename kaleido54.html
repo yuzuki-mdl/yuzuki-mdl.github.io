@@ -27,14 +27,14 @@ const mm=(M,N)=>({a:ca(cm(M.a,N.a),cm(M.b,cc(N.b))), b:ca(cm(M.a,N.b),cm(M.b,cc(
 const mi=M=>({a:cc(M.a), b:[-M.b[0],-M.b[1]]});
 const ma=(M,z)=>cd(ca(cm(M.a,z),M.b), ca(cm(cc(M.b),z),cc(M.a)));
 // ---- generators A, B of the {5,4} von Dyck group (from vondyck.json) ----
-const A={a:[0.30901699437494745,0.9510565162951535], b:[0,0]};
-const B={a:[6.123233995736765e-17,1.1443243747948173], b:[-3.0814879110195774e-33,-0.5563077158817321]};
+const A={a:[0.8090169943749475, 0.5877852522924731], b:[0,0]};
+const B={a:[0.7071067811865476, 0.9732489894677304], b:[0,-0.6687403049764226]};
 const I={a:[1,0], b:[0,0]};
-// the group: a = rotation (order 5) about the pentagon centre, b = reflection across one edge.
+// the group: a = rotation (order 5) about the pentagon centre, b = rotation (order 4) about a vertex.
 // a maps the pentagon onto itself, so cells are cosets of the rotation subgroup.
 // the five edge-neighbours of a cell M are M * a^k * b, k = 0..4 (right-multiplication in the cell's own frame).
 const Arot=A, Bref=B;
-const vr=0.2594326317514174;
+const vr=0.39797542678479086;
 const verts=[];
 for(let k=0;k<5;k++){const ang=2*Math.PI*k/5; verts.push([vr*Math.cos(ang), vr*Math.sin(ang)]);}
 const stepM=[];
