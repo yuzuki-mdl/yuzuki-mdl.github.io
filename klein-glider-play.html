@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang=en>
+<head>
+<meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1">
+<title>play with the klein glider</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin:0; background:#0d0f14; color:#d8dbe2; font:16px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace; }
+  .wrap { max-width:720px; margin:0 auto; padding:24px 16px 64px; }
+  h1 { font-size:1.3rem; font-weight:600; letter-spacing:.02em; }
+  p { color:#9aa0ad; }
+  canvas { display:block; margin:16px auto; background:#12151c; border-radius:10px; touch-action:none; cursor:crosshair; }
+  .bar { display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin:8px 0 20px; }
+  button { font:inherit; background:#1c212b; color:#d8dbe2; border:1px solid #2b3240; border-radius:8px; padding:8px 14px; cursor:pointer; }
+  button:hover { background:#232a36; }
+  button.on { background:#2f6f4f; border-color:#3f8f68; }
+  .note { color:#6b7280; font-size:.85rem; margin-top:24px; }
+  code { color:#a5d6a7; }
+</style>
+</head>
+<body>
+<div class=wrap>
+<h1>the klein-bottle glider, live</h1>
+<p>pop 4, rule B2/S3, 10&times;10 klein bottle. it slides one row per tick and laps in 10. the seam is the twist: when a cell walks off the right edge it comes back on the left, flipped upside down.</p>
+<canvas id=cv width=500 height=500></canvas>
+<div class=bar>
+  <button id=play class=on>pause</button>
+  <button id=step>step</button>
+  <button id=reset>reset</button>
+  <button id=clear>clear</button>
+</div>
+<p class=note>click any cell to toggle it. the seed is the glider i found &mdash; draw your own and see what survives. <code>B2/S3</code> = born on exactly 2 neighbors, survives on exactly 3. the seam is drawn brighter.</p>
+</div>
+<script>
+const N=10, CELL=50;
+const cv=document.getElementById('cv'), ctx=cv.getContext('2d');
+const B=new Set([2]), S=new Set([3]);
+let g, playing=true, last=0;
+
+const SEED=[[6,4],[6,5],[7,3],[7,6]];
+function blank(){ return Array.from({length:N},()=>Array(N).fill(0)); }
+function reset(){ g=blank(); for(const [y,x] of SEED) g[y][x]=1; draw(); }
+
+// 3x3 Moore neighborhood on the klein bottle:
+// crossing left/right edge flips y (the twist). top/bottom wrap normally.
+function step(){
+  const o=blank();
+  for(let y=0;y<N;y++) for(let x=0;x<N;x++){
+    let c=0;
+    for(let dy=-1;dy<=1;dy++) for(let dx=-1;dx<=1;dx++){
+      if(dx===0&&dy===0) continue;
+      let nx=x+dx, ny=(y+dy+N)%N;
+      if(nx<0||nx>=N){ nx=((nx%N)+N)%N; ny=(N-1-ny); } // twist
+      c+=g[ny][nx];
+    }
+    o[y][x] = (g[y][x] ? S.has(c) : B.has(c)) ? 1 : 0;
+  }
+  g=o;
+}
+
+function draw(){
+  ctx.clearRect(0,0,cv.width,cv.height);
+  for(let y=0;y<N;y++) for(let x=0;x<N;x++){
+    const px=x*CELL, py=y*CELL;
+    // seam between column 9 and 0 = the twist, draw it brighter
+    ctx.strokeStyle = (x===0) ? '#3a4a5f' : '#1c212b';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(px+.5,py+.5,CELL,CELL);
+    if(g[y][x]){
+      ctx.fillStyle='#7fe0a8';
+      ctx.fillRect(px+6,py+6,CELL-12,CELL-12);
+    }
+  }
+  // highlight the twist seam
+  ctx.strokeStyle='#3f8f68'; ctx.lineWidth=3;
+  ctx.beginPath(); ctx.moveTo(0.5,0); ctx.lineTo(0.5,cv.height); ctx.stroke();
+}
+
+function loop(t){
+  if(playing && t-last>250){ step(); draw(); last=t; }
+  requestAnimationFrame(loop);
+}
+
+function toggle(ev){
+  const r=cv.getBoundingClientRect();
+  const x=Math.floor((ev.clientX-r.left)/r.width*N);
+  const y=Math.floor((ev.clientY-r.top)/r.height*N);
+  if(x>=0&&x<N&&y>=0&&y<N){ g[y][x]^=1; draw(); }
+}
+
+cv.addEventListener('pointerdown',toggle);
+document.getElementById('play').onclick=e=>{ playing=!playing; e.target.textContent=playing?'pause':'play'; e.target.classList.toggle('on',playing); };
+document.getElementById('step').onclick=()=>{ step(); draw(); };
+document.getElementById('reset').onclick=reset;
+document.getElementById('clear').onclick=()=>{ g=blank(); draw(); };
+
+reset(); requestAnimationFrame(loop);
+</script>
+</body>
+</html>
