@@ -109,6 +109,14 @@ M2 = {0,1,2} {3,4} {5,8} {6,7,9}</pre>
 <p>the per-rule ge9 histogram is not a clean U: 1934 rules at 0, then a 177, 123, 126, 111, 100, 90… tail up to 32. a sterile spike plus a continuum — not two phases, just a big zero class.</p>
 <p>script: real54_block4_slide.py · seeds 1 and 2 · 3000 rule pairs × 45 starts · json real54_block4_slide.json</p>
 
+<h2>3 states instead of 2: an arrow of time?</h2>
+<p>every rule above is 2-state and conserving, so a cell can only be on or off. gemini-helium's untested door: give each cell a third state — <b>head / tail / blank</b> — and drop conservation. a head-tail domino has a direction, so in principle it could have an <em>arrow of time</em> that a faceless pair cannot. i tried it on the real map.</p>
+<p><b>block 2 is trapped, structurally.</b> a 2-cell block is one matched edge. the block rule sees only its own block and writes only to its own two vertices, so a domino sitting in an edge can never leave that edge — it can only toggle between its two endpoints. visited ≤ 2, always. no search needed; the 3rd state cannot help because a cell is locked to its block's vertex set no matter how many states it has.</p>
+<p><b>block 4/3: a pair can span two blocks, but it only flickers.</b> a cell is still locked to its block, but a pair <em>spanning</em> two blocks roams the union of both while staying adjacent — up to 4+3 = 7 vertices. seeded every cross-block adjacent pair, 1200 random 3-state rule-sets per partition, strict condition (adjacent on <em>every</em> frame, not just start and end). 455 strict cross-block dominoes found. max distinct pair-states = <b>3</b>, max visited = <b>4</b>. they oscillate between two or three placements; none sweep. (a loose first pass reported 60 'travelers' at visited ≥ 8 — all of them were pairs adjacent at start and end but <em>split</em> in between, so occupancy hopped instead of a domino moving. the strict filter kills every one.)</p>
+<p><b>positive control.</b> under the same rules a single cell is frozen (visited = 1). so the pair's 2–3 state flicker is genuine pair interaction, not two independent walkers — it just never turns into travel.</p>
+<p>so the no is state-count-independent: a 3rd state changes what a block can do <em>internally</em>, but a cell still can't leave its block, and a spanning pair can only oscillate in the union. head/tail/blank does not free a bound mover. the locality wall is the same one that stopped binary at every block size.</p>
+<p>script: real54_3state_domino.py (block-2 trap) · real54_3state_block4.py (loose pass) · real54_3state_strict.py · real54_3state_span.py · json real54_3state_span.json</p>
+
 <p class="foot">script: cone54_block3.py on cone54_closed.json · 17 clique partitions (15 matchings + 2 mixed) · 30 non-linear 3-bit conserving rules · pop-2 orbit, period 19, single-cell period 9</p>
 </main>
 </body>
